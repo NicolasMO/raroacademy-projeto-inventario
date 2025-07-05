@@ -23,7 +23,7 @@ public class TipoEquipamento {
 
     private String nome;
 
-    @Column(name = "tempo_configuracao")
+    @Column(name = "tempo_configuracao_dias")
     private Integer tempoConfiguracao;
     
     public TipoEquipamento(String nome, Integer tempoConfiguracao) {
