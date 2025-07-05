@@ -3,6 +3,8 @@ package br.com.raroacademy.projetofinal.model.equipamento;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,6 +18,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
@@ -23,6 +26,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @AllArgsConstructor
+@NoArgsConstructor
 public class Equipamento {
 	
 	 @Id
@@ -48,9 +52,11 @@ public class Equipamento {
 	 @JoinColumn(name = "tipo_equipamento_id")
 	 private TipoEquipamento tipoEquipamento;
 	 
+	 // Verificar depois como remover essa annotation JSON
+	 @JsonManagedReference
 	 @ManyToMany
 	 @JoinTable(
-	     name = "equipamento_especificacao",
+	     name = "equipamentos_especificacoes",
 	     joinColumns = @JoinColumn(name = "numero_serie"),
 	     inverseJoinColumns = @JoinColumn(name = "especificacao_id")
 	 )
