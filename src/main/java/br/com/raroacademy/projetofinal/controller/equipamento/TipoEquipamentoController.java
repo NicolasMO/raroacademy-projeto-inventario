@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.CadastroTipoEquipamentoDTO;
 import br.com.raroacademy.projetofinal.service.equipamento.TipoEquipamentoService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/tipo-equipamento")
@@ -18,7 +19,7 @@ public class TipoEquipamentoController {
     private TipoEquipamentoService tipoEquipamentoService;
 
     @PostMapping
-    public ResponseEntity<?> cadastrar(@RequestBody CadastroTipoEquipamentoDTO dto) {
+    public ResponseEntity<?> cadastrar(@Valid @RequestBody CadastroTipoEquipamentoDTO dto) {
         var novoTipoEquip = tipoEquipamentoService.criar(dto);
         return ResponseEntity.ok(novoTipoEquip);
     }
