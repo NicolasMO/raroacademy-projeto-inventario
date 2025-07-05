@@ -4,22 +4,22 @@ import java.time.LocalDate;
 import java.util.List;
 
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "equipamento")
+@Table(name = "equipamentos")
 @Getter
 @Setter
 @AllArgsConstructor
@@ -48,6 +48,11 @@ public class Equipamento {
 	 @JoinColumn(name = "tipo_equipamento_id")
 	 private TipoEquipamento tipoEquipamento;
 	 
-	 @OneToMany(mappedBy = "equipamento", cascade = CascadeType.ALL, orphanRemoval = true)
+	 @ManyToMany
+	 @JoinTable(
+	     name = "equipamento_especificacao",
+	     joinColumns = @JoinColumn(name = "numero_serie"),
+	     inverseJoinColumns = @JoinColumn(name = "especificacao_id")
+	 )
 	 private List<Especificacao> especificacoes;
 }

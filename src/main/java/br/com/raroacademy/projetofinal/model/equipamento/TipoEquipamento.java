@@ -12,7 +12,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "tipo_equipamento")
+@Table(name = "tipos_equipamentos")
 public class TipoEquipamento {
 
     @Id
@@ -23,4 +23,9 @@ public class TipoEquipamento {
 
     @Column(name = "tempo_configuracao")
     private Integer tempoConfiguracao;
+    
+    public TipoEquipamento(String nome, Integer tempoConfiguracao) {
+    	this.nome = nome;
+    	this.tempoConfiguracao = tempoConfiguracao;
+    }
 }

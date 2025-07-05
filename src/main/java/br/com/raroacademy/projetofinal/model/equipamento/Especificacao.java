@@ -1,11 +1,12 @@
 package br.com.raroacademy.projetofinal.model.equipamento;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +14,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "especificacao")
+@Table(name = "especificacoes")
 public class Especificacao {
 
     @Id
@@ -23,8 +24,13 @@ public class Especificacao {
     private String descricao;
 
     private String valor;
-
-    @ManyToOne
-    @JoinColumn(name="equipamento_numero_serie")
-    private Equipamento equipamento;
+    
+    @ManyToMany(mappedBy = "especificacoes")
+    private List<Equipamento> equipamentos;
+    
+    // Construtor para cadastro    
+    public Especificacao(String descricao, String valor) {
+        this.descricao = descricao;
+        this.valor = valor;
+    }
 }
