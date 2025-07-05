@@ -1,4 +1,3 @@
 package br.com.raroacademy.projetofinal.dto.usuario;
 
-public class LoginRespostaDTO{
-}
+public record LoginRespostaDTO(String mensagem) {}
