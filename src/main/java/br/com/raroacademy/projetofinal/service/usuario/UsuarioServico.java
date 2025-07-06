@@ -9,6 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class UsuarioServico {
@@ -73,5 +74,9 @@ public class UsuarioServico {
 
         tokenRecuperacao.setUtilizado(true);
         tokenRepositorio.save(tokenRecuperacao);
+    }
+
+    public List<Usuario> listarTodos() {
+        return usuarioRepositorio.findAll();
     }
 }
