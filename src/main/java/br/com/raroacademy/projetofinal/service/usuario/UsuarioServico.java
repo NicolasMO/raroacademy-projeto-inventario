@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+
 @Service
 public class UsuarioServico {
 
@@ -41,5 +42,19 @@ public class UsuarioServico {
 
         TokenRecuperacaoSenha token = TokenRecuperacaoSenha.gerarPara(usuario);
         tokenRepositorio.save(token);
+
+        String corpo = String.format("""
+            <html>
+            <body>
+                <h2>Recuperação de senha</h2>
+                <p>Olá, %s!</p>
+                <p>Use o código abaixo para redefinir sua senha:</p>
+                <p style="font-size: 14px; font-weight: bold;">%s</p>
+                <p><em>Este código é válido por 2 horas.</em></p>
+            </body>
+            </html>
+        """, usuario.getNome(), token.getToken());
+
+        emailServico.enviarEmail(usuario.getEmail(), "Recuperação de Senha", corpo);
     }
 }
