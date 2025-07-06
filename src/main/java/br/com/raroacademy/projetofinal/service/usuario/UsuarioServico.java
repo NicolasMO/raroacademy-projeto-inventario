@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.service.usuario;
 
+import br.com.raroacademy.projetofinal.model.usuario.TokenRecuperacaoSenha;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.usuario.TokenRecuperacaoSenhaRepositorio;
 import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
@@ -31,5 +32,14 @@ public class UsuarioServico {
     public Usuario criar(Usuario usuario) {
         usuario.setSenha(codificador.encode(usuario.getSenha()));
         return usuarioRepositorio.save(usuario);
+    }
+
+    public void solicitarRecuperacaoSenha(String email) {
+        Usuario usuario = usuarioRepositorio
+                .findByEmail(email.toLowerCase())
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado."));
+
+        TokenRecuperacaoSenha token = TokenRecuperacaoSenha.gerarPara(usuario);
+        tokenRepositorio.save(token);
     }
 }
