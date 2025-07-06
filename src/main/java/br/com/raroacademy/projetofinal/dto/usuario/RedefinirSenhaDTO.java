@@ -1,4 +1,3 @@
 package br.com.raroacademy.projetofinal.dto.usuario;
 
-public class RedefinirSenhaDTO{
-}
+public record RedefinirSenhaDTO(String token, String novaSenha) {}
