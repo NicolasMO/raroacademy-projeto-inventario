@@ -1,0 +1,26 @@
+package br.com.raroacademy.projetofinal.controller.usuario;
+
+import br.com.raroacademy.projetofinal.model.usuario.Usuario;
+import br.com.raroacademy.projetofinal.service.usuario.UsuarioServico;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/usuarios")
+public class UsuarioController {
+
+    private final UsuarioServico usuarioServico;
+
+    @Autowired
+    public UsuarioController(UsuarioServico usuarioServico) {
+        this.usuarioServico = usuarioServico;
+    }
+
+    @PostMapping
+    public ResponseEntity<Usuario> criar(@RequestBody Usuario usuario) {
+        Usuario novoUsuario = usuarioServico.criar(usuario);
+        return ResponseEntity.status(HttpStatus.CREATED).body(novoUsuario);
+    }
+}
