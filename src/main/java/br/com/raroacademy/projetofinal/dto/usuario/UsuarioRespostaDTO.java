@@ -1,4 +1,4 @@
 package br.com.raroacademy.projetofinal.dto.usuario;
 
-public class UsuarioRespostaDTO {
+public record UsuarioRespostaDTO(Long id, String nome, String email) {
 }
