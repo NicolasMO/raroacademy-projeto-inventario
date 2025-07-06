@@ -3,9 +3,8 @@ package br.com.raroacademy.projetofinal.model.usuario;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.time.LocalDateTime;
-import java.util.UUID;
+
 
 @Entity
 @Getter
@@ -27,9 +26,16 @@ public class TokenRecuperacaoSenha {
 
     public static TokenRecuperacaoSenha gerarPara(Usuario usuario) {
         TokenRecuperacaoSenha t = new TokenRecuperacaoSenha();
-        t.setToken(UUID.randomUUID().toString());
+        t.setToken(gerarTokenCurto());
         t.setDataExpiracao(LocalDateTime.now().plusHours(2));
         t.setUsuario(usuario);
         return t;
     }
+
+    private static String gerarTokenCurto() {
+        byte[] randomBytes = new byte[12];
+        new java.security.SecureRandom().nextBytes(randomBytes);
+        return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes);
+    }
+
 }
