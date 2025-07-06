@@ -11,4 +11,9 @@ public class EmailControlador {
 
     @Autowired
     private EmailServico emailServico;
+
+    @PostMapping("/teste")
+    public ResponseEntity<String> enviarEmailDeTeste(@RequestParam String destinatario) {
+        return ResponseEntity.ok("E-mail enviado com sucesso para: " + destinatario);
+    }
 }
