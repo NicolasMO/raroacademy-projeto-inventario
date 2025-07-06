@@ -1,0 +1,5 @@
+package br.com.raroacademy.projetofinal.dto.usuario;
+
+public class EsqueciSenhaRequisicaoDTO{
+
+}
