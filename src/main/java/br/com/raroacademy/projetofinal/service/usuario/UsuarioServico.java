@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.service.usuario;
 
+import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRequisicaoDTO;
 import br.com.raroacademy.projetofinal.model.usuario.TokenRecuperacaoSenha;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.usuario.TokenRecuperacaoSenhaRepositorio;
@@ -78,5 +79,16 @@ public class UsuarioServico {
 
     public List<Usuario> listarTodos() {
         return usuarioRepositorio.findAll();
+    }
+
+    public Usuario atualizar(Long id, UsuarioRequisicaoDTO dto) {
+        Usuario usuario = usuarioRepositorio.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+
+        usuario.setNome(dto.nome());
+        usuario.setEmail(dto.email());
+        usuario.setSenha(codificador.encode(dto.senha()));
+
+        return usuarioRepositorio.save(usuario);
     }
 }
