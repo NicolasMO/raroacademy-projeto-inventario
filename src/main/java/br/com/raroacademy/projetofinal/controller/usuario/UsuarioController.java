@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.controller.usuario;
 
+import br.com.raroacademy.projetofinal.dto.usuario.EsqueciSenhaRequisicaoDTO;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.service.usuario.UsuarioServico;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,5 +23,11 @@ public class UsuarioController {
     public ResponseEntity<Usuario> criar(@RequestBody Usuario usuario) {
         Usuario novoUsuario = usuarioServico.criar(usuario);
         return ResponseEntity.status(HttpStatus.CREATED).body(novoUsuario);
+    }
+
+    @PostMapping("/esqueci-senha")
+    public ResponseEntity<String> esqueciSenha(@RequestBody EsqueciSenhaRequisicaoDTO dto) {
+        usuarioServico.solicitarRecuperacaoSenha(dto.email());
+        return ResponseEntity.ok("E-mail de recuperação enviado com sucesso.");
     }
 }
