@@ -60,7 +60,7 @@ public class UsuarioServico {
     }
 
     public void redefinirSenha(String token, String novaSenha) {
-        var tokenRecuperacao = tokenRepositorio.buscarPorToken(token)
+        var tokenRecuperacao = tokenRepositorio.findByToken(token)
                 .orElseThrow(() -> new RuntimeException("Token inválido."));
 
         if (tokenRecuperacao.isUtilizado() || tokenRecuperacao.getDataExpiracao().isBefore(LocalDateTime.now())) {
