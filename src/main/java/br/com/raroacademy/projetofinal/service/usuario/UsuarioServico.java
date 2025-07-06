@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 
 @Service
 public class UsuarioServico {
@@ -56,5 +57,21 @@ public class UsuarioServico {
         """, usuario.getNome(), token.getToken());
 
         emailServico.enviarEmail(usuario.getEmail(), "Recuperação de Senha", corpo);
+    }
+
+    public void redefinirSenha(String token, String novaSenha) {
+        var tokenRecuperacao = tokenRepositorio.buscarPorToken(token)
+                .orElseThrow(() -> new RuntimeException("Token inválido."));
+
+        if (tokenRecuperacao.isUtilizado() || tokenRecuperacao.getDataExpiracao().isBefore(LocalDateTime.now())) {
+            throw new RuntimeException("Token expirado ou já utilizado.");
+        }
+
+        Usuario usuario = tokenRecuperacao.getUsuario();
+        usuario.setSenha(codificador.encode(novaSenha));
+        usuarioRepositorio.save(usuario);
+
+        tokenRecuperacao.setUtilizado(true);
+        tokenRepositorio.save(tokenRecuperacao);
     }
 }
