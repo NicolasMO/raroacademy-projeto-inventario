@@ -68,4 +68,10 @@ public class UsuarioController {
 
         return ResponseEntity.ok(resposta);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+        usuarioServico.deletar(id);
+        return ResponseEntity.noContent().build();
+    }
 }
