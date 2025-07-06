@@ -2,6 +2,7 @@ package br.com.raroacademy.projetofinal.controller.usuario;
 
 import br.com.raroacademy.projetofinal.dto.usuario.EsqueciSenhaRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.usuario.RedefinirSenhaDTO;
+import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRespostaDTO;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.service.usuario.UsuarioServico;
@@ -50,5 +51,21 @@ public class UsuarioController {
                 .toList();
 
         return ResponseEntity.ok(usuarios);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UsuarioRespostaDTO> atualizar(
+            @PathVariable Long id,
+            @RequestBody UsuarioRequisicaoDTO dto) {
+
+        Usuario usuarioAtualizado = usuarioServico.atualizar(id, dto);
+
+        UsuarioRespostaDTO resposta = new UsuarioRespostaDTO(
+                (long) usuarioAtualizado.getId(),
+                usuarioAtualizado.getNome(),
+                usuarioAtualizado.getEmail()
+        );
+
+        return ResponseEntity.ok(resposta);
     }
 }
