@@ -18,4 +18,7 @@ public class TokenRecuperacaoSenha {
     private String token;
     private LocalDateTime dataExpiracao;
     private boolean utilizado = false;
+
+    @ManyToOne
+    private Usuario usuario;
 }
