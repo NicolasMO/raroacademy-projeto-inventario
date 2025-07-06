@@ -91,4 +91,11 @@ public class UsuarioServico {
 
         return usuarioRepositorio.save(usuario);
     }
+
+    public void deletar(Long id) {
+        if (!usuarioRepositorio.existsById(id)) {
+            throw new RuntimeException("Usuário não encontrado");
+        }
+        usuarioRepositorio.deleteById(id);
+    }
 }
