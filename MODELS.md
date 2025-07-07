@@ -5,6 +5,7 @@
 Classe que representa os dados dos usuários do sistema da Raro, utilizando informações de nome, e-mail, e senha (encriptograda) associadas a um identificador do tipo `Long`.
 
 ```
+@Table(name = "usuarios")
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,6 +27,7 @@ No diretório de ``Equipamento`` estão as classes com as informações das enti
 A classe ``Equipamento``, com seu número de série do tipo `String` como chave primária, representa os dados de cada equipamento específico.
 
 ```
+@Table(name = "equipamentos")
 public class Equipamento {
 	
 	 @Id
@@ -68,6 +70,7 @@ public class Equipamento {
 A classe é utilizada para associar um `Equipamento` ao seu respectivo ``TipoEquipamento``, tendo campos como nome para identificar qual o tipo (celular, computador, etc.) e o tempo de configuração do tipo de equipamento.
 
 ```
+@Table(name = "tipos_equipamentos")
 public class TipoEquipamento {
 
     @Id
@@ -91,6 +94,7 @@ public class TipoEquipamento {
 Classe implementada para representar uma ``Especificacao`` que um equipamento possa ter, identificando o que essa especificação é pela sua descrição, como Memória RAM (GB) ou Potência (W).
 
 ```
+@Table(name = "especificacoes")
 public class Especificacao {
 
     @Id
