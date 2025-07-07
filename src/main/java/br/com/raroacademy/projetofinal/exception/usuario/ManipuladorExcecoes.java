@@ -11,4 +11,9 @@ public class ManipuladorExcecoes {
     public ResponseEntity<String> tratarUsuarioNaoEncontrado(br.com.raroacademy.projetofinal.exception.usuario.UsuarioNaoEncontradoException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
+
+    @ExceptionHandler(br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException.class)
+    public ResponseEntity<String> tratarEmailJaCadastrado(br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
 }
