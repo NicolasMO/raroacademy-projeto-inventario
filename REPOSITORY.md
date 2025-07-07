@@ -4,6 +4,13 @@
 
 Encontra um usuário utilizando seu e-mail como parâmetro.
 
+```
+public interface UsuarioRepositorio extends JpaRepository<Usuario, Long> {
+    Optional<Usuario> findByEmail(String email);
+}
+
+```
+
 ## Equipamento
 
 A entidade de ``Equipamento`` possui, além de seu próprio repositório, as implementações para o tipo do equipamento e para a especificação.
@@ -24,7 +31,7 @@ A interface é implementada para buscar um ``TipoEquipamento`` de acordo com seu
 public interface TipoEquipamentoRepository extends JpaRepository<TipoEquipamento, Long>{}
 ```
 
-### TipoEquipamentoRepository
+### EspecificacaoRepository
 
 A interface é implementada para buscar uma ``Especificacao`` de acordo com seu identificador do tipo `Long`.
 
