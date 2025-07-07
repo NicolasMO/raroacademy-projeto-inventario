@@ -23,9 +23,10 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public ResponseEntity<Usuario> criar(@RequestBody Usuario usuario) {
-        Usuario novoUsuario = usuarioServico.criar(usuario);
-        return ResponseEntity.status(HttpStatus.CREATED).body(novoUsuario);
+    public ResponseEntity<UsuarioRespostaDTO> criar(@Valid @RequestBody UsuarioRequisicaoDTO dto) {
+        Usuario novoUsuario = usuarioServico.criarDTO(dto);
+        UsuarioRespostaDTO resposta = new UsuarioRespostaDTO(novoUsuario);
+        return ResponseEntity.created(URI.create("/usuarios/" + novoUsuario.getId())).body(resposta);
     }
 
     @PostMapping("/esqueci-senha")
@@ -43,11 +44,8 @@ public class UsuarioController {
     @GetMapping
     public ResponseEntity<List<UsuarioRespostaDTO>> listarTodos() {
         List<UsuarioRespostaDTO> usuarios = usuarioServico.listarTodos().stream()
-                .map(usuario -> new UsuarioRespostaDTO(
-                        (long) usuario.getId(),
-                        usuario.getNome(),
-                        usuario.getEmail()))
-                .toList();
+                .map(UsuarioRespostaDTO::new)
+                .collect(Collectors.toList());
 
         return ResponseEntity.ok(usuarios);
     }
