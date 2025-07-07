@@ -36,6 +36,13 @@ public class UsuarioServico {
     }
 
     public Usuario criar(Usuario usuario) {
+        String emailNormalizado = usuario.getEmail().toLowerCase();
+
+        if (usuarioRepositorio.findByEmail(emailNormalizado).isPresent()) {
+            throw new EmailJaCadastradoException("Já existe um usuário com este e-mail.");
+        }
+
+        usuario.setEmail(emailNormalizado);
         usuario.setSenha(codificador.encode(usuario.getSenha()));
         return usuarioRepositorio.save(usuario);
     }
