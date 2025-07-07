@@ -16,4 +16,9 @@ public class ManipuladorExcecoes {
     public ResponseEntity<String> tratarEmailJaCadastrado(br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
+
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<String> tratarOutrasExcecoes(RuntimeException ex) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Erro interno: " + ex.getMessage());
+    }
 }
