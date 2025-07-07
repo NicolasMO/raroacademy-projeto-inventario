@@ -1,17 +1,15 @@
 package br.com.raroacademy.projetofinal.controller.usuario;
 
-import br.com.raroacademy.projetofinal.dto.usuario.EsqueciSenhaRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.usuario.RedefinirSenhaDTO;
-import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.usuario.*;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.service.usuario.UsuarioServico;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import java.net.URI;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/usuarios")
@@ -31,12 +29,13 @@ public class UsuarioController {
     }
 
     @PostMapping("/esqueci-senha")
-    public ResponseEntity<String> esqueciSenha(@RequestBody EsqueciSenhaRequisicaoDTO dto) {
+    public ResponseEntity<String> esqueciSenha(@Valid @RequestBody EsqueciSenhaRequisicaoDTO dto) {
         usuarioServico.solicitarRecuperacaoSenha(dto.email());
         return ResponseEntity.ok("E-mail de recuperação enviado com sucesso.");
     }
+
     @PostMapping("/redefinir-senha")
-    public ResponseEntity<String> redefinirSenha(@RequestBody RedefinirSenhaDTO dto) {
+    public ResponseEntity<String> redefinirSenha(@Valid @RequestBody RedefinirSenhaDTO dto) {
         usuarioServico.redefinirSenha(dto.token(), dto.novaSenha());
         return ResponseEntity.ok("Senha redefinida com sucesso.");
     }
@@ -54,19 +53,9 @@ public class UsuarioController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UsuarioRespostaDTO> atualizar(
-            @PathVariable Long id,
-            @RequestBody UsuarioRequisicaoDTO dto) {
-
-        Usuario usuarioAtualizado = usuarioServico.atualizar(id, dto);
-
-        UsuarioRespostaDTO resposta = new UsuarioRespostaDTO(
-                (long) usuarioAtualizado.getId(),
-                usuarioAtualizado.getNome(),
-                usuarioAtualizado.getEmail()
-        );
-
-        return ResponseEntity.ok(resposta);
+    public ResponseEntity<UsuarioRespostaDTO> atualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequisicaoDTO dto) {
+        Usuario atualizado = usuarioServico.atualizar(id, dto);
+        return ResponseEntity.ok(new UsuarioRespostaDTO(atualizado));
     }
 
     @DeleteMapping("/{id}")
