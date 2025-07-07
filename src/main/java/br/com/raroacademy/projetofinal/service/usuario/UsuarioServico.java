@@ -108,4 +108,17 @@ public class UsuarioServico {
         }
         usuarioRepositorio.deleteById(id);
     }
+
+    public Usuario criarDTO(UsuarioRequisicaoDTO dto) {
+        if (usuarioRepositorio.findByEmail(dto.email()).isPresent()) {
+            throw new EmailJaCadastradoException("Já existe um usuário com este e-mail.");
+        }
+
+        Usuario usuario = new Usuario();
+        usuario.setNome(dto.nome());
+        usuario.setEmail(dto.email());
+        usuario.setSenha(codificador.encode(dto.senha()));
+
+        return usuarioRepositorio.save(usuario);
+    }
 }
