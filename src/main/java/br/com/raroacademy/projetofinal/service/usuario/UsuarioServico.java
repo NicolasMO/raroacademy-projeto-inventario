@@ -1,6 +1,8 @@
 package br.com.raroacademy.projetofinal.service.usuario;
 
 import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRequisicaoDTO;
+import br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException;
+import br.com.raroacademy.projetofinal.exception.usuario.UsuarioNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.usuario.TokenRecuperacaoSenha;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.usuario.TokenRecuperacaoSenhaRepositorio;
@@ -39,9 +41,10 @@ public class UsuarioServico {
     }
 
     public void solicitarRecuperacaoSenha(String email) {
-        Usuario usuario = usuarioRepositorio
-                .findByEmail(email.toLowerCase())
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado."));
+        String emailNormalizado = email.toLowerCase();
+
+        Usuario usuario = usuarioRepositorio.findByEmail(emailNormalizado)
+                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário com este e-mail não foi encontrado."));
 
         TokenRecuperacaoSenha token = TokenRecuperacaoSenha.gerarPara(usuario);
         tokenRepositorio.save(token);
@@ -83,10 +86,10 @@ public class UsuarioServico {
 
     public Usuario atualizar(Long id, UsuarioRequisicaoDTO dto) {
         Usuario usuario = usuarioRepositorio.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
 
         usuario.setNome(dto.nome());
-        usuario.setEmail(dto.email());
+        usuario.setEmail(dto.email().toLowerCase());
         usuario.setSenha(codificador.encode(dto.senha()));
 
         return usuarioRepositorio.save(usuario);
@@ -94,7 +97,7 @@ public class UsuarioServico {
 
     public void deletar(Long id) {
         if (!usuarioRepositorio.existsById(id)) {
-            throw new RuntimeException("Usuário não encontrado");
+            throw new UsuarioNaoEncontradoException("Usuário não encontrado.");
         }
         usuarioRepositorio.deleteById(id);
     }
