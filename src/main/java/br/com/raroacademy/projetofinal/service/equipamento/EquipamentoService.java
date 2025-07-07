@@ -3,6 +3,8 @@ package br.com.raroacademy.projetofinal.service.equipamento;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -57,4 +59,23 @@ public class EquipamentoService {
 
         return equipamentoRepository.save(novoEquipamento);
     }
+    
+    public void deletar(String numeroSerie) {
+    	// Verifica se existe um equipamento com aquele número de série para realizar exclusão, se não achar joga o erro
+        if (!equipamentoRepository.existsById(numeroSerie)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado");
+        }
+
+        equipamentoRepository.deleteById(numeroSerie);
+    }
+
+    public Equipamento buscarPorNumeroSerie(String numeroSerie) {
+        return equipamentoRepository.findById(numeroSerie)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado"));
+    }
+
+    public Page<Equipamento> listarPaginado(Pageable paginacao) {
+        return equipamentoRepository.findAll(paginacao);
+    }
+    
 }
