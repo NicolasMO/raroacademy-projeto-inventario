@@ -51,4 +51,16 @@ public class ManipuladorExcecoes {
 
         return ResponseEntity.badRequest().body(resposta);
     }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiErroResposta> tratarErrosGerais(Exception ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                "Erro interno",
+                "Ocorreu um erro inesperado",
+                Collections.singletonList(ex.getMessage())
+        );
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(resposta);
+    }
 }
