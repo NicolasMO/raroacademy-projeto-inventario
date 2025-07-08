@@ -1,11 +1,12 @@
-# Guia de Uso do Projeto
+# Projeto Final
 
-Este documento fornece instruções para inicializar, configurar e testar os endpoints do projeto usando o Postman.
-Siga os passos abaixo para garantir que tudo funcione corretamente.
+Documento inicial para organizar o projeto com as documentações de cada parte.
 
-### Pré-Requisitos
-Antes de testar a aplicação no Postman, primeiro é necessário subir o banco de dados pelo container Docker.
-
-Em Windows, com Docker e Docker Desktop instalado - Rode o comando `docker-compose up -d`
-
-Em Linux, com Docker instalado - Rode o comando `sudo docker-compose up`
+- Configuração do Docker: [DOCKER](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/blob/develop/CONFIG_DOCKER.md)
+- Repository: [REPOSITORY](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/blob/develop/REPOSITORY.md)
+- Models: [MODELS](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/model)
+- Services: [SERVICES](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/service)
+- Controllers: [CONTROLLERS](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/controller)
+- Configurations: [CONFIG](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/config)
+- Data Transfer Objects: [DTO](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/dto)
+- Enums: [ENUM](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/enums)
