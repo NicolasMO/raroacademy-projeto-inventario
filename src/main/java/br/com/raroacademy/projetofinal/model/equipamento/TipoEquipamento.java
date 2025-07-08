@@ -26,6 +26,9 @@ public class TipoEquipamento {
     @Column(name = "tempo_configuracao_dias")
     private Integer tempoConfiguracao;
     
+    @Column(name = "estoque_minimo")
+    private Integer estoqueMinimo;
+    
     public TipoEquipamento(String nome, Integer tempoConfiguracao) {
     	this.nome = nome;
     	this.tempoConfiguracao = tempoConfiguracao;
