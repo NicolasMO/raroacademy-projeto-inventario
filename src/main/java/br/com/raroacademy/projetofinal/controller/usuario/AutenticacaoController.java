@@ -35,6 +35,10 @@ public class AutenticacaoController {
             return ResponseEntity.status(401).body(new LoginRespostaDTO("Email ou senha inválidos"));
         }
 
+        if (!usuario.isAtivo()) {
+            return ResponseEntity.status(403).body(new LoginRespostaDTO("Conta ainda não confirmada."));
+        }
+
         return ResponseEntity.ok(new LoginRespostaDTO("Login realizado com sucesso"));
     }
 
