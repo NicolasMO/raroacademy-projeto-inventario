@@ -42,9 +42,58 @@ public class UsuarioServico {
             throw new EmailJaCadastradoException("Já existe um usuário com este e-mail.");
         }
 
-        usuario.setEmail(emailNormalizado);
-        usuario.setSenha(codificador.encode(usuario.getSenha()));
-        return usuarioRepositorio.save(usuario);
+        Usuario usuario = new Usuario();
+        usuario.setNome(dto.nome());
+        usuario.setEmail(dto.email().toLowerCase());
+        usuario.setSenha(codificador.encode(dto.senha()));
+        usuario.setAtivo(false);
+
+        usuarioRepositorio.save(usuario);
+
+        TokenUsuario token = new TokenUsuario(
+                UUID.randomUUID().toString(),
+                LocalDateTime.now().plusHours(2),
+                TipoToken.CONFIRMACAO_CADASTRO,
+                usuario
+        );
+        tokenUsuarioRepository.save(token);
+
+        String link = "http://localhost:8080/usuarios/confirmar?token=" + token.getToken();
+        String corpo = String.format("""
+            <html>
+            <body>
+                <h2>Confirmação de Cadastro</h2>
+                <p>Olá, %s!</p>
+                <p>Confirme seu cadastro clicando no link abaixo:</p>
+                <p><a href="%s">Confirmar Cadastro</a></p>
+                <p><em>Este link expira em 2 horas.</em></p>
+            </body>
+            </html>
+        """, usuario.getNome(), link);
+
+        emailServico.enviarEmail(usuario.getEmail(), "Confirmação de Cadastro", corpo);
+
+        return usuario;
+    }
+
+    public void confirmarCadastro(String token) {
+        TokenUsuario t = tokenUsuarioRepository.findByToken(token)
+                .orElseThrow(() -> new RuntimeException("Token inválido."));
+
+        if (t.isUtilizado() || t.getDataExpiracao().isBefore(LocalDateTime.now())) {
+            throw new RuntimeException("Token expirado ou já utilizado.");
+        }
+
+        if (!t.getTipo().equals(TipoToken.CONFIRMACAO_CADASTRO)) {
+            throw new RuntimeException("Tipo de token inválido para confirmação de cadastro.");
+        }
+
+        Usuario usuario = t.getUsuario();
+        usuario.setAtivo(true);
+        usuarioRepositorio.save(usuario);
+
+        t.setUtilizado(true);
+        tokenUsuarioRepository.save(t);
     }
 
     public void solicitarRecuperacaoSenha(String email) {
