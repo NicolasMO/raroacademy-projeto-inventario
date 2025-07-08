@@ -3,8 +3,11 @@ package br.com.raroacademy.projetofinal.exception.usuario;
 import br.com.raroacademy.projetofinal.dto.erro.ApiErroResposta;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class ManipuladorExcecoes {
@@ -31,8 +34,21 @@ public class ManipuladorExcecoes {
             return ResponseEntity.badRequest().body(resposta);
         }
 
-    @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<String> tratarOutrasExcecoes(RuntimeException ex) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Erro interno: " + ex.getMessage());
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ApiErroResposta> tratarValidacoes(MethodArgumentNotValidException ex) {
+        List<String> erros = ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(e -> e.getField() + ": " + e.getDefaultMessage())
+                .collect(Collectors.toList());
+
+        ApiErroResposta resposta = new ApiErroResposta(
+                HttpStatus.BAD_REQUEST.value(),
+                "Erro de validação",
+                "Campos inválidos detectados",
+                erros
+        );
+
+        return ResponseEntity.badRequest().body(resposta);
     }
 }
