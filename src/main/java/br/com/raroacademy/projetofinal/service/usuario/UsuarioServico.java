@@ -84,6 +84,10 @@ public class UsuarioServico {
             throw new RuntimeException("Token expirado ou já utilizado.");
         }
 
+        if (!tokenRecuperacao.getTipo().equals(TipoToken.RECUPERACAO_SENHA)) {
+            throw new RuntimeException("Tipo de token inválido para redefinição de senha.");
+        }
+
         Usuario usuario = tokenRecuperacao.getUsuario();
         usuario.setSenha(codificador.encode(novaSenha));
         usuarioRepositorio.save(usuario);
