@@ -18,4 +18,19 @@ public class ApiErroResposta {
         this.dataHora = LocalDateTime.now();
         this.detalhes = detalhes;
     }
+
+    public int getStatus() { return status; }
+    public void setStatus(int status) { this.status = status; }
+
+    public String getErro() { return erro; }
+    public void setErro(String erro) { this.erro = erro; }
+
+    public String getMensagem() { return mensagem; }
+    public void setMensagem(String mensagem) { this.mensagem = mensagem; }
+
+    public LocalDateTime getDataHora() { return dataHora; }
+    public void setDataHora(LocalDateTime dataHora) { this.dataHora = dataHora; }
+
+    public List<String> getDetalhes() { return detalhes; }
+    public void setDetalhes(List<String> detalhes) { this.detalhes = detalhes; }
 }
