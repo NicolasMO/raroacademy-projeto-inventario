@@ -3,7 +3,7 @@ package br.com.raroacademy.projetofinal.dto.equipamento;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record CadastroEspecificacaoDTO(
+public record EspecificacaoRequisicaoDTO(
         @NotNull @NotBlank(message = "A descrição é obrigatória")
         String descricao,
         

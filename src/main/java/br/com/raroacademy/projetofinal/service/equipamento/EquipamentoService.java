@@ -3,11 +3,16 @@ package br.com.raroacademy.projetofinal.service.equipamento;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import br.com.raroacademy.projetofinal.dto.equipamento.CadastroEquipamentoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRespostaDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
@@ -15,6 +20,7 @@ import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
+import jakarta.validation.constraints.NotNull;
 
 @Service
 public class EquipamentoService {
@@ -29,7 +35,7 @@ public class EquipamentoService {
     private EspecificacaoRepository especificacaoRepository;
 
 
-    public Equipamento criar(CadastroEquipamentoDTO dto) {
+    public void criar(EquipamentoRequisicaoDTO dto) {
     	
     	// Verifica se já existe aquele número de série cadastrado
     	if (equipamentoRepository.existsById(dto.numeroSerie())) {
@@ -37,15 +43,14 @@ public class EquipamentoService {
         }
     	
     	// buscar o tipo de equipamento
-        TipoEquipamento tipo = tipoEquipamentoRepository.findById(dto.tipoEquipamentoId())
-            .orElseThrow(() -> new IllegalArgumentException("Tipo de equipamento não encontrado"));
+        TipoEquipamento tipo = buscarTipoPorId(dto.tipoEquipamentoId());
 
         // buscar as especificacoes
         List<Especificacao> especificacoes = especificacaoRepository.findAllById(dto.especificacoesIds());
 
         // criar o objeto
         Equipamento novoEquipamento = new Equipamento(
-                dto.numeroSerie(),
+        		dto.numeroSerie(),
                 dto.modelo(),
                 dto.marca(),
                 dto.dataAquisicao(),
@@ -55,6 +60,72 @@ public class EquipamentoService {
                 especificacoes
         );
 
-        return equipamentoRepository.save(novoEquipamento);
+        equipamentoRepository.save(novoEquipamento);
     }
+
+    public EquipamentoRespostaDTO buscarPorNumeroSerie(String numeroSerie) {
+    	Equipamento equipamento = buscarEquipamentoPorNumSerie(numeroSerie);
+	    return converteDTO(equipamento);
+    }
+
+    public Page<EquipamentoRespostaDTO> listarTodos(Pageable pageable) {
+        return equipamentoRepository.findAll(pageable)
+        		.map(this::converteDTO);
+    }
+    
+    public EquipamentoRespostaDTO atualizar(String numeroSerie, EquipamentoAtualizarDTO dto) {
+        Equipamento equipamento = buscarEquipamentoPorNumSerie(numeroSerie);
+
+        TipoEquipamento tipo = buscarTipoPorId(dto.tipoEquipamentoId());
+
+        List<Especificacao> especificacoes = especificacaoRepository.findAllById(dto.especificacoesIds());
+
+        equipamento.setModelo(dto.modelo());
+        equipamento.setMarca(dto.marca());
+        equipamento.setTipoEquipamento(tipo);
+        equipamento.setEspecificacoes(especificacoes);
+
+        Equipamento atualizado = equipamentoRepository.save(equipamento);
+
+        return converteDTO(atualizado);
+    }
+    
+    public void deletar(String numeroSerie) {
+    	// Verifica se existe um equipamento com aquele número de série para realizar exclusão, se não achar joga o erro
+        Equipamento equipamento = buscarEquipamentoPorNumSerie(numeroSerie);
+
+        equipamentoRepository.delete(equipamento);
+    }
+    
+    private EquipamentoRespostaDTO converteDTO(Equipamento equipamento) {
+        List<EspecificacaoRespostaDTO> especificacoes = equipamento.getEspecificacoes()
+            .stream()
+            .map(e -> new EspecificacaoRespostaDTO(e.getDescricao(), e.getValor()))
+            .toList();
+
+        return new EquipamentoRespostaDTO(
+            equipamento.getNumeroSerie(),
+            equipamento.getModelo(),
+            equipamento.getMarca(),
+            equipamento.getDataAquisicao(),
+            equipamento.getTempoUso(),
+            equipamento.getStatus().toString(),
+            equipamento.getTipoEquipamento().getNome(),
+            especificacoes
+        );
+    }
+    
+
+	private Equipamento buscarEquipamentoPorNumSerie(String numeroSerie) {
+		Equipamento equipamento = equipamentoRepository.findById(numeroSerie)
+    			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado"));
+		return equipamento;
+	}
+
+	private TipoEquipamento buscarTipoPorId(@NotNull Long tipoEquipamentoId) {
+		TipoEquipamento tipo = tipoEquipamentoRepository.findById(tipoEquipamentoId)
+        		.orElseThrow(() -> new IllegalArgumentException("Tipo de equipamento não encontrado"));
+		return tipo;
+	}
+    
 }

@@ -1,9 +1,14 @@
 package br.com.raroacademy.projetofinal.service.equipamento;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
-import br.com.raroacademy.projetofinal.dto.equipamento.CadastroTipoEquipamentoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRespostaDTO;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 
@@ -13,8 +18,37 @@ public class TipoEquipamentoService {
     @Autowired
     private TipoEquipamentoRepository tipoEquipamentoRepository;
 
-    public TipoEquipamento criar(CadastroTipoEquipamentoDTO dto) {
+    public void criar(TipoEquipamentoRequisicaoDTO dto) {
         TipoEquipamento tipo = new TipoEquipamento(dto.nome(), dto.tempoConfiguracao());
-        return tipoEquipamentoRepository.save(tipo);
+        tipoEquipamentoRepository.save(tipo);
+    }
+
+    public TipoEquipamentoRespostaDTO buscarPorId(Long id) {
+        TipoEquipamento tipo = buscarTipoPorId(id);
+        return new TipoEquipamentoRespostaDTO(tipo.getNome(), tipo.getTempoConfiguracao());
+    }
+
+    public Page<TipoEquipamentoRespostaDTO> listarTodos(Pageable pageable) {
+        return tipoEquipamentoRepository.findAll(pageable)
+        		.map(tipo -> new TipoEquipamentoRespostaDTO(tipo.getNome(), tipo.getTempoConfiguracao()));
+    }
+    
+    public void atualizar(Long id, TipoEquipamentoRequisicaoDTO dto) {
+        TipoEquipamento tipo = buscarTipoPorId(id);
+
+        tipo.setNome(dto.nome());
+        tipo.setTempoConfiguracao(dto.tempoConfiguracao());
+
+        tipoEquipamentoRepository.save(tipo);
+    }
+
+    public void deletar(Long id) {
+        TipoEquipamento tipo = buscarTipoPorId(id);
+        tipoEquipamentoRepository.delete(tipo);
+    }
+    
+    private TipoEquipamento buscarTipoPorId(Long id) {
+        return tipoEquipamentoRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tipo de equipamento não encontrado"));
     }
 }
