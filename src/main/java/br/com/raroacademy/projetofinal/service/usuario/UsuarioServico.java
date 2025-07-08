@@ -3,6 +3,8 @@ package br.com.raroacademy.projetofinal.service.usuario;
 import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRequisicaoDTO;
 import br.com.raroacademy.projetofinal.enums.TipoToken;
 import br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException;
+import br.com.raroacademy.projetofinal.exception.usuario.TokenExpiradoOuUtilizadoException;
+import br.com.raroacademy.projetofinal.exception.usuario.TokenInvalidoException;
 import br.com.raroacademy.projetofinal.exception.usuario.UsuarioNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.usuario.TokenUsuario;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
@@ -127,10 +129,12 @@ public class UsuarioServico {
 
     public void redefinirSenha(String token, String novaSenha) {
         TokenUsuario tokenRecuperacao = tokenUsuarioRepository.findByToken(token)
-                .orElseThrow(() -> new RuntimeException("Token inválido."));
+                .orElseThrow(() -> new TokenInvalidoException("Este token não é válido."));
+
 
         if (tokenRecuperacao.isUtilizado() || tokenRecuperacao.getDataExpiracao().isBefore(LocalDateTime.now())) {
-            throw new RuntimeException("Token expirado ou já utilizado.");
+            throw new TokenExpiradoOuUtilizadoException("Este token está expirado ou já foi utilizado.");
+
         }
 
         if (!tokenRecuperacao.getTipo().equals(TipoToken.RECUPERACAO_SENHA)) {
