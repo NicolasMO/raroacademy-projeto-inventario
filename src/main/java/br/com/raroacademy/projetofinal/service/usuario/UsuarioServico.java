@@ -1,11 +1,12 @@
 package br.com.raroacademy.projetofinal.service.usuario;
 
 import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRequisicaoDTO;
+import br.com.raroacademy.projetofinal.enums.TipoToken;
 import br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException;
 import br.com.raroacademy.projetofinal.exception.usuario.UsuarioNaoEncontradoException;
-import br.com.raroacademy.projetofinal.model.usuario.TokenRecuperacaoSenha;
+import br.com.raroacademy.projetofinal.model.usuario.TokenUsuario;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
-import br.com.raroacademy.projetofinal.repository.usuario.TokenRecuperacaoSenhaRepositorio;
+import br.com.raroacademy.projetofinal.repository.usuario.TokenUsuarioRepository;
 import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -13,32 +14,31 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class UsuarioServico {
 
     private final UsuarioRepositorio usuarioRepositorio;
     private final PasswordEncoder codificador;
-    private final TokenRecuperacaoSenhaRepositorio tokenRepositorio;
+    private final TokenUsuarioRepository tokenUsuarioRepository;
     private final EmailServico emailServico;
 
     @Autowired
     public UsuarioServico(
             UsuarioRepositorio usuarioRepositorio,
             PasswordEncoder codificador,
-            TokenRecuperacaoSenhaRepositorio tokenRepositorio,
+            TokenUsuarioRepository tokenUsuarioRepository,
             EmailServico emailServico
     ) {
         this.usuarioRepositorio = usuarioRepositorio;
         this.codificador = codificador;
-        this.tokenRepositorio = tokenRepositorio;
+        this.tokenUsuarioRepository = tokenUsuarioRepository;
         this.emailServico = emailServico;
     }
 
-    public Usuario criar(Usuario usuario) {
-        String emailNormalizado = usuario.getEmail().toLowerCase();
-
-        if (usuarioRepositorio.findByEmail(emailNormalizado).isPresent()) {
+    public Usuario criarDTO(UsuarioRequisicaoDTO dto) {
+        if (usuarioRepositorio.findByEmail(dto.email()).isPresent()) {
             throw new EmailJaCadastradoException("Já existe um usuário com este e-mail.");
         }
 
@@ -53,8 +53,13 @@ public class UsuarioServico {
         Usuario usuario = usuarioRepositorio.findByEmail(emailNormalizado)
                 .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário com este e-mail não foi encontrado."));
 
-        TokenRecuperacaoSenha token = TokenRecuperacaoSenha.gerarPara(usuario);
-        tokenRepositorio.save(token);
+        TokenUsuario token = new TokenUsuario(
+                UUID.randomUUID().toString(),
+                LocalDateTime.now().plusHours(2),
+                TipoToken.RECUPERACAO_SENHA,
+                usuario
+        );
+        tokenUsuarioRepository.save(token);
 
         String corpo = String.format("""
             <html>
@@ -72,7 +77,7 @@ public class UsuarioServico {
     }
 
     public void redefinirSenha(String token, String novaSenha) {
-        var tokenRecuperacao = tokenRepositorio.findByToken(token)
+        TokenUsuario tokenRecuperacao = tokenUsuarioRepository.findByToken(token)
                 .orElseThrow(() -> new RuntimeException("Token inválido."));
 
         if (tokenRecuperacao.isUtilizado() || tokenRecuperacao.getDataExpiracao().isBefore(LocalDateTime.now())) {
@@ -84,7 +89,7 @@ public class UsuarioServico {
         usuarioRepositorio.save(usuario);
 
         tokenRecuperacao.setUtilizado(true);
-        tokenRepositorio.save(tokenRecuperacao);
+        tokenUsuarioRepository.save(tokenRecuperacao);
     }
 
     public List<Usuario> listarTodos() {
@@ -107,18 +112,5 @@ public class UsuarioServico {
             throw new UsuarioNaoEncontradoException("Usuário não encontrado.");
         }
         usuarioRepositorio.deleteById(id);
-    }
-
-    public Usuario criarDTO(UsuarioRequisicaoDTO dto) {
-        if (usuarioRepositorio.findByEmail(dto.email()).isPresent()) {
-            throw new EmailJaCadastradoException("Já existe um usuário com este e-mail.");
-        }
-
-        Usuario usuario = new Usuario();
-        usuario.setNome(dto.nome());
-        usuario.setEmail(dto.email());
-        usuario.setSenha(codificador.encode(dto.senha()));
-
-        return usuarioRepositorio.save(usuario);
     }
 }
