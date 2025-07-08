@@ -29,6 +29,12 @@ public class UsuarioController {
         return ResponseEntity.created(URI.create("/usuarios/" + novoUsuario.getId())).body(resposta);
     }
 
+    @GetMapping("/confirmar")
+    public ResponseEntity<String> confirmarCadastro(@RequestParam String token) {
+        usuarioServico.confirmarCadastro(token);
+        return ResponseEntity.ok("Cadastro confirmado com sucesso.");
+    }
+
     @PostMapping("/esqueci-senha")
     public ResponseEntity<String> esqueciSenha(@Valid @RequestBody EsqueciSenhaRequisicaoDTO dto) {
         usuarioServico.solicitarRecuperacaoSenha(dto.email());
@@ -57,8 +63,8 @@ public class UsuarioController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<String> deletar(@PathVariable Long id) {
         usuarioServico.deletar(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok("Usuário excluído com sucesso.");
     }
 }
