@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.model.usuario;
 
+import br.com.raroacademy.projetofinal.enums.TipoToken;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -20,4 +21,12 @@ public class TokenUsuario {
     @Column(nullable = false)
     private boolean utilizado = false;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TipoToken tipo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
+    
 }
