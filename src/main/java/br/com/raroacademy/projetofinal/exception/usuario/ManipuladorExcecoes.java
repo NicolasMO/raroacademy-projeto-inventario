@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.exception.usuario;
 
+import br.com.raroacademy.projetofinal.dto.erro.ApiErroResposta;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -7,9 +8,15 @@ import org.springframework.web.bind.annotation.*;
 @RestControllerAdvice
 public class ManipuladorExcecoes {
 
-    @ExceptionHandler(br.com.raroacademy.projetofinal.exception.usuario.UsuarioNaoEncontradoException.class)
-    public ResponseEntity<String> tratarUsuarioNaoEncontrado(br.com.raroacademy.projetofinal.exception.usuario.UsuarioNaoEncontradoException ex) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    @ExceptionHandler(UsuarioNaoEncontradoException.class)
+    public ResponseEntity<ApiErroResposta> tratarUsuarioNaoEncontrado(UsuarioNaoEncontradoException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+                HttpStatus.NOT_FOUND.value(),
+                "Usuário não encontrado",
+                ex.getMessage(),
+                null
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
 
     @ExceptionHandler(br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException.class)
