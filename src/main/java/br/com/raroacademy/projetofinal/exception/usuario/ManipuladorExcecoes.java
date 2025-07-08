@@ -1,6 +1,6 @@
 package br.com.raroacademy.projetofinal.exception.usuario;
 
-import br.com.raroacademy.projetofinal.dto.erro.ApiErroResposta;
+import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
