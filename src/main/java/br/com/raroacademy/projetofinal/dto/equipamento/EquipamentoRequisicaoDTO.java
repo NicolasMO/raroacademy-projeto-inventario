@@ -10,7 +10,7 @@ import br.com.raroacademy.projetofinal.config.desserializador.DesserializadorLon
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record CadastroEquipamentoDTO(
+public record EquipamentoRequisicaoDTO(
 		@NotNull @NotBlank
         String numeroSerie,
         
