@@ -39,13 +39,13 @@ public class GlobalExceptionHandler {
         List<String> erros = ex.getBindingResult()
                 .getFieldErrors()
                 .stream()
-                .map(e -> e.getField() + ": " + e.getDefaultMessage())
+                .map(e -> e.getDefaultMessage())
                 .collect(Collectors.toList());
 
         ApiErroResposta resposta = new ApiErroResposta(
                 HttpStatus.BAD_REQUEST.value(),
-                "Erro de validação",
-                "Campos inválidos detectados",
+                "Requisição inválida",
+                "Ocorreram erros nos dados enviados",
                 erros
         );
 
@@ -63,4 +63,27 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(resposta);
     }
+
+    @ExceptionHandler(TokenInvalidoException.class)
+    public ResponseEntity<ApiErroResposta> tratarTokenInvalido(TokenInvalidoException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+                HttpStatus.BAD_REQUEST.value(),
+                "Token inválido",
+                ex.getMessage(),
+                null
+        );
+        return ResponseEntity.badRequest().body(resposta);
+    }
+
+    @ExceptionHandler(TokenExpiradoOuUtilizadoException.class)
+    public ResponseEntity<ApiErroResposta> tratarTokenExpirado(TokenExpiradoOuUtilizadoException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+                HttpStatus.BAD_REQUEST.value(),
+                "Token expirado ou já utilizado",
+                ex.getMessage(),
+                null
+        );
+        return ResponseEntity.badRequest().body(resposta);
+    }
+
 }
