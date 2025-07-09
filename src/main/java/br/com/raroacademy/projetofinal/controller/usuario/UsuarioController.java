@@ -67,4 +67,9 @@ public class UsuarioController {
         usuarioServico.deletar(id);
         return ResponseEntity.ok("Usuário excluído com sucesso.");
     }
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioRespostaDTO> buscarPorId(@PathVariable Long id) {
+        Usuario usuario = usuarioServico.buscarPorId(id);
+        return ResponseEntity.ok(new UsuarioRespostaDTO(usuario));
+    }
 }

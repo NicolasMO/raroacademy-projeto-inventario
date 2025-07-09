@@ -169,4 +169,8 @@ public class UsuarioServico {
         }
         usuarioRepositorio.deleteById(id);
     }
+    public Usuario buscarPorId(Long id) {
+        return usuarioRepositorio.findById(id)
+                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
+    }
 }
