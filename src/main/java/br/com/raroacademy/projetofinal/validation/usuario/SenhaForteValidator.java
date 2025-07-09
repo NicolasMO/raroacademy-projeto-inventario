@@ -26,6 +26,12 @@ public class SenhaForteValidator implements ConstraintValidator<SenhaForte, Stri
             senhaValida = false;
         }
 
+        if (!senha.matches(".*[A-Z].*")) {
+            contexto.buildConstraintViolationWithTemplate(
+                    "A senha deve conter pelo menos uma letra maiúscula."
+            ).addConstraintViolation();
+            senhaValida = false;
+        }
         return senhaValida;
     }
 }
