@@ -12,6 +12,12 @@ public class SenhaForteValidator implements ConstraintValidator<SenhaForte, Stri
         boolean senhaValida = true;
         contexto.disableDefaultConstraintViolation();
 
+        if (senha.length() < 8) {
+            contexto.buildConstraintViolationWithTemplate(
+                    "A senha deve ter no mínimo 8 caracteres."
+            ).addConstraintViolation();
+            senhaValida = false;
+        }
         return senhaValida;
     }
 }
