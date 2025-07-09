@@ -32,6 +32,14 @@ public class SenhaForteValidator implements ConstraintValidator<SenhaForte, Stri
             ).addConstraintViolation();
             senhaValida = false;
         }
+
+        if (!senha.matches(".*\\d.*")) {
+            contexto.buildConstraintViolationWithTemplate(
+                    "A senha deve conter pelo menos um número."
+            ).addConstraintViolation();
+            senhaValida = false;
+        }
+
         return senhaValida;
     }
 }
