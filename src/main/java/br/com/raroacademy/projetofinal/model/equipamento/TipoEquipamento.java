@@ -29,8 +29,9 @@ public class TipoEquipamento {
     @Column(name = "estoque_minimo")
     private Integer estoqueMinimo;
     
-    public TipoEquipamento(String nome, Integer tempoConfiguracao) {
+    public TipoEquipamento(String nome, Integer tempoConfiguracao, Integer estoqueMinimo) {
     	this.nome = nome;
     	this.tempoConfiguracao = tempoConfiguracao;
+    	this.estoqueMinimo = estoqueMinimo;
     }
 }

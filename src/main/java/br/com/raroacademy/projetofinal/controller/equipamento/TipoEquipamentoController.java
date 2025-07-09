@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.estoque.AtualizarEstoqueMinimoDTO;
 import br.com.raroacademy.projetofinal.service.equipamento.TipoEquipamentoService;
 import jakarta.validation.Valid;
 
@@ -53,6 +55,12 @@ public class TipoEquipamentoController {
     public ResponseEntity<String> atualizar(@PathVariable Long id, @Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
         tipoEquipamentoService.atualizar(id, dto);
         return ResponseEntity.ok("Tipo de Equipamento atualizado com sucesso!");
+    }
+    
+    @PatchMapping("/{id}/estoque-minimo")
+    public ResponseEntity<String> atualizarEstoqueMinimo(@PathVariable Long id, @RequestBody @Valid AtualizarEstoqueMinimoDTO dto) {
+        tipoEquipamentoService.atualizarEstoqueMinimo(id, dto);
+        return ResponseEntity.ok("Estoque mínimo atualizado com sucesso!");
     }
 
     @DeleteMapping("/{id}")
