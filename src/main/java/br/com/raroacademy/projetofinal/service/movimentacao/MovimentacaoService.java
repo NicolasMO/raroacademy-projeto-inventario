@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Optional;
+
 @Service
 public class MovimentacaoService {
 
@@ -90,6 +92,25 @@ public class MovimentacaoService {
                         mov.getDataDevolucao(),
                         mov.getDataDevolucaoPrevista()
                 ));
+    }
+
+    public MovimentacaoRespostaDTO buscarPorId(Long id) {
+        Movimentacao movimentacao = buscaMovimentacaoPorId(id);
+
+        return new MovimentacaoRespostaDTO(
+                movimentacao.getId(),
+                movimentacao.getEquipamento().getNumeroSerie(),
+                movimentacao.getDataEnvio(),
+                movimentacao.getDataEntrega(),
+                movimentacao.getDataEntregaPrevista(),
+                movimentacao.getDataDevolucao(),
+                movimentacao.getDataDevolucaoPrevista()
+        );
+    }
+
+    public Movimentacao buscaMovimentacaoPorId(Long id) {
+        return movimentacaoRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada"));
     }
 
     public void deletar(Long id) {
