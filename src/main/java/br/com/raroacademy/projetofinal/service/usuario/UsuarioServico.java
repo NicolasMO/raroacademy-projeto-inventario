@@ -79,30 +79,28 @@ public class UsuarioServico {
     }
 
     public void confirmarCadastro(String token) {
-        TokenUsuario t = tokenUsuarioRepository.findByToken(token)
-                .orElseThrow(() -> new TokenInvalidoException("Token invalido."));
+        TokenUsuario tokenUsuario = tokenUsuarioRepository.findByToken(token).orElseThrow(() -> new TokenInvalidoException("Token invalido."));
 
-        if (t.isUtilizado() || t.getDataExpiracao().isBefore(LocalDateTime.now())) {
+        if (tokenUsuario.isUtilizado() || tokenUsuario.getDataExpiracao().isBefore(LocalDateTime.now())) {
             throw new TokenExpiradoOuUtilizadoException("Token expirado ou já utilizado.");
         }
 
-        if (!t.getTipo().equals(TipoToken.CONFIRMACAO_CADASTRO)) {
+        if (!tokenUsuario.getTipo().equals(TipoToken.CONFIRMACAO_CADASTRO)) {
             throw new RuntimeException("Tipo de token inválido para confirmação de cadastro.");
         }
 
-        Usuario usuario = t.getUsuario();
+        Usuario usuario = tokenUsuario.getUsuario();
         usuario.setAtivo(true);
         usuarioRepositorio.save(usuario);
 
-        t.setUtilizado(true);
-        tokenUsuarioRepository.save(t);
+        tokenUsuario.setUtilizado(true);
+        tokenUsuarioRepository.save(tokenUsuario);
     }
 
     public void solicitarRecuperacaoSenha(String email) {
         String emailNormalizado = email.toLowerCase();
 
-        Usuario usuario = usuarioRepositorio.findByEmail(emailNormalizado)
-                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário com este e-mail não foi encontrado."));
+        Usuario usuario = usuarioRepositorio.findByEmail(emailNormalizado).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário com este e-mail não foi encontrado."));
 
         TokenUsuario token = new TokenUsuario(
                 UUID.randomUUID().toString(),
@@ -128,9 +126,7 @@ public class UsuarioServico {
     }
 
     public void redefinirSenha(String token, String novaSenha) {
-        TokenUsuario tokenRecuperacao = tokenUsuarioRepository.findByToken(token)
-                .orElseThrow(() -> new TokenInvalidoException("Este token não é válido."));
-
+        TokenUsuario tokenRecuperacao = tokenUsuarioRepository.findByToken(token).orElseThrow(() -> new TokenInvalidoException("Este token não é válido."));
 
         if (tokenRecuperacao.isUtilizado() || tokenRecuperacao.getDataExpiracao().isBefore(LocalDateTime.now())) {
             throw new TokenExpiradoOuUtilizadoException("Este token está expirado ou já foi utilizado.");
@@ -153,8 +149,7 @@ public class UsuarioServico {
     }
 
     public Usuario atualizar(Long id, UsuarioRequisicaoDTO dto) {
-        Usuario usuario = usuarioRepositorio.findById(id)
-                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
+        Usuario usuario = usuarioRepositorio.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
 
         usuario.setNome(dto.nome());
         usuario.setEmail(dto.email().toLowerCase());
@@ -170,7 +165,6 @@ public class UsuarioServico {
         usuarioRepositorio.deleteById(id);
     }
     public Usuario buscarPorId(Long id) {
-        return usuarioRepositorio.findById(id)
-                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
+        return usuarioRepositorio.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
     }
 }
