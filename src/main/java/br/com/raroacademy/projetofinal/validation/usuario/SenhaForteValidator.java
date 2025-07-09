@@ -18,6 +18,14 @@ public class SenhaForteValidator implements ConstraintValidator<SenhaForte, Stri
             ).addConstraintViolation();
             senhaValida = false;
         }
+
+        if (senha.length() > 255) {
+            contexto.buildConstraintViolationWithTemplate(
+                    "A senha deve ter no máximo 255 caracteres."
+            ).addConstraintViolation();
+            senhaValida = false;
+        }
+
         return senhaValida;
     }
 }
