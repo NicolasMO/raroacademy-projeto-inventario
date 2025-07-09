@@ -73,17 +73,17 @@ public class UsuarioServico {
             </html>
         """, usuario.getNome(), link);
 
-        emailServico.enviarEmail(usuario.getEmail(), "Confirmação de Cadastro", corpo);
+        emailServico.enviarEmail(usuario.getEmail(), "Ative sua conta", corpo);
 
         return usuario;
     }
 
     public void confirmarCadastro(String token) {
         TokenUsuario t = tokenUsuarioRepository.findByToken(token)
-                .orElseThrow(() -> new RuntimeException("Token inválido."));
+                .orElseThrow(() -> new TokenInvalidoException("Token invalido."));
 
         if (t.isUtilizado() || t.getDataExpiracao().isBefore(LocalDateTime.now())) {
-            throw new RuntimeException("Token expirado ou já utilizado.");
+            throw new TokenExpiradoOuUtilizadoException("Token expirado ou já utilizado.");
         }
 
         if (!t.getTipo().equals(TipoToken.CONFIRMACAO_CADASTRO)) {
@@ -115,7 +115,7 @@ public class UsuarioServico {
         String corpo = String.format("""
             <html>
             <body>
-                <h2>Recuperação de senha</h2>
+                <h2>Recuperação de Senha</h2>
                 <p>Olá, %s!</p>
                 <p>Use o código abaixo para redefinir sua senha:</p>
                 <p style="font-size: 14px; font-weight: bold;">%s</p>
@@ -124,7 +124,7 @@ public class UsuarioServico {
             </html>
         """, usuario.getNome(), token.getToken());
 
-        emailServico.enviarEmail(usuario.getEmail(), "Recuperação de Senha", corpo);
+        emailServico.enviarEmail(usuario.getEmail(), "Recupere sua senha", corpo);
     }
 
     public void redefinirSenha(String token, String novaSenha) {
@@ -134,7 +134,6 @@ public class UsuarioServico {
 
         if (tokenRecuperacao.isUtilizado() || tokenRecuperacao.getDataExpiracao().isBefore(LocalDateTime.now())) {
             throw new TokenExpiradoOuUtilizadoException("Este token está expirado ou já foi utilizado.");
-
         }
 
         if (!tokenRecuperacao.getTipo().equals(TipoToken.RECUPERACAO_SENHA)) {
