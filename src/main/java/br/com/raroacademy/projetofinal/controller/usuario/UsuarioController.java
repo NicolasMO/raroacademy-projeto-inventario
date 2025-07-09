@@ -49,11 +49,15 @@ public class UsuarioController {
 
     @GetMapping
     public ResponseEntity<List<UsuarioRespostaDTO>> listarTodos() {
-        List<UsuarioRespostaDTO> usuarios = usuarioServico.listarTodos().stream()
-                .map(UsuarioRespostaDTO::new)
-                .collect(Collectors.toList());
+        List<UsuarioRespostaDTO> usuarios = usuarioServico.listarTodos().stream().map(UsuarioRespostaDTO::new).collect(Collectors.toList());
 
         return ResponseEntity.ok(usuarios);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioRespostaDTO> buscarPorId(@PathVariable Long id) {
+        Usuario usuario = usuarioServico.buscarPorId(id);
+        return ResponseEntity.ok(new UsuarioRespostaDTO(usuario));
     }
 
     @PutMapping("/{id}")
@@ -67,9 +71,5 @@ public class UsuarioController {
         usuarioServico.deletar(id);
         return ResponseEntity.ok("Usuário excluído com sucesso.");
     }
-    @GetMapping("/{id}")
-    public ResponseEntity<UsuarioRespostaDTO> buscarPorId(@PathVariable Long id) {
-        Usuario usuario = usuarioServico.buscarPorId(id);
-        return ResponseEntity.ok(new UsuarioRespostaDTO(usuario));
-    }
+
 }
