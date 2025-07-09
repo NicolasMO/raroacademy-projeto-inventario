@@ -22,6 +22,8 @@ public class EnderecoColaborador {
     @JoinColumn(name = "colaborador_id", nullable = false)
     private Colaborador colaborador_id;
 
+    private String cep;
+
     private String tipo_endereco;
 
     private String logradouro;
@@ -31,8 +33,6 @@ public class EnderecoColaborador {
     private String uf;
 
     private String estado;
-
-    private String cep;
 
     private String regiao;
 

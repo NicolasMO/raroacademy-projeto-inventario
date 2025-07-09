@@ -3,6 +3,7 @@ package br.com.raroacademy.projetofinal.model.colaborador;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -16,7 +17,7 @@ public class Colaborador {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     private String nome;
 
@@ -26,6 +27,8 @@ public class Colaborador {
 
     private String telefone;
 
+    @OneToMany(mappedBy = "colaborador", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<EnderecoColaborador> enderecos = new ArrayList<>();
 
     private Date data_admissao;
 
