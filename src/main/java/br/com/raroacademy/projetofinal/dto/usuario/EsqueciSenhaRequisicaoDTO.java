@@ -4,5 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public record EsqueciSenhaRequisicaoDTO(
-        @NotBlank @Email String email
+        @NotBlank(message = "O campo 'email' é obrigatório.")
+        @Email(message = "Formato de e-mail inválido.")
+        String email
 ) {}
