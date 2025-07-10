@@ -26,12 +26,12 @@ public class EspecificacaoService {
 
 	public EspecificacaoRespostaDTO buscarPorId(Long id) {
 	    Especificacao espec = buscarEspecificacaoPorId(id);
-	    return new EspecificacaoRespostaDTO(espec.getDescricao(), espec.getValor());
+	    return new EspecificacaoRespostaDTO(espec.getId(), espec.getDescricao(), espec.getValor());
 	}
 
 	public Page<EspecificacaoRespostaDTO> listarTodos(Pageable paginacao) {
 		return especificacaoRepository.findAll(paginacao)
-	            .map(espec -> new EspecificacaoRespostaDTO(espec.getDescricao(), espec.getValor()));
+	            .map(espec -> new EspecificacaoRespostaDTO(espec.getId(), espec.getDescricao(), espec.getValor()));
 	}
 	
 	public void atualizar(Long id, @Valid EspecificacaoRequisicaoDTO dto) {

@@ -26,12 +26,12 @@ public class TipoEquipamentoService {
 
     public TipoEquipamentoRespostaDTO buscarPorId(Long id) {
         TipoEquipamento tipo = buscarTipoPorId(id);
-        return new TipoEquipamentoRespostaDTO(tipo.getNome(), tipo.getTempoConfiguracao(), tipo.getEstoqueMinimo());
+        return new TipoEquipamentoRespostaDTO(tipo.getId(), tipo.getNome(), tipo.getTempoConfiguracao(), tipo.getEstoqueMinimo());
     }
 
     public Page<TipoEquipamentoRespostaDTO> listarTodos(Pageable pageable) {
         return tipoEquipamentoRepository.findAll(pageable)
-        		.map(tipo -> new TipoEquipamentoRespostaDTO(tipo.getNome(), tipo.getTempoConfiguracao(), tipo.getEstoqueMinimo()));
+        		.map(tipo -> new TipoEquipamentoRespostaDTO(tipo.getId(), tipo.getNome(), tipo.getTempoConfiguracao(), tipo.getEstoqueMinimo()));
     }
     
     public void atualizar(Long id, TipoEquipamentoRequisicaoDTO dto) {
