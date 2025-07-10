@@ -73,7 +73,7 @@ public class EstoqueService {
                 equip.getStatus(),
                 tipo.getNome(),
                 equip.getEspecificacoes().stream()
-                    .map(espec -> new EspecificacaoRespostaDTO(espec.getDescricao(), espec.getValor()))
+                    .map(espec -> new EspecificacaoRespostaDTO(espec.getId(), espec.getDescricao(), espec.getValor()))
                     .collect(Collectors.toList())
             ))
             .collect(Collectors.toList());

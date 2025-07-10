@@ -100,7 +100,7 @@ public class EquipamentoService {
     private EquipamentoRespostaDTO mapearParaDTO(Equipamento equipamento) {
         List<EspecificacaoRespostaDTO> especificacoes = equipamento.getEspecificacoes()
             .stream()
-            .map(e -> new EspecificacaoRespostaDTO(e.getDescricao(), e.getValor()))
+            .map(espec -> new EspecificacaoRespostaDTO(espec.getId(), espec.getDescricao(), espec.getValor()))
             .toList();
 
         return new EquipamentoRespostaDTO(
