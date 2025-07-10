@@ -10,5 +10,7 @@ public record TipoEquipamentoRequisicaoDTO(
         
         @NotNull
         @Min(value = 0, message = "O tempo de configuração deve ser 0 ou maior.") 
-        Integer tempoConfiguracao
+        Integer tempoConfiguracao,
+        
+        Integer estoqueMinimo
 ) {}
