@@ -1,22 +1,12 @@
 package br.com.raroacademy.projetofinal.dto.colaborador;
 
-public record EnderecoDTO(
-        Long id,
-
-        Long colaborador_id,
-
-        String cep,
-
-        String tipo_endereco,
-
+public record EnderecoRespostaDTO(
         String logradouro,
-
         String bairro,
-
         String uf,
-
         String estado,
-
+        String cep,
         String regiao
+
 ) {
 }

@@ -1,0 +1,29 @@
+package br.com.raroacademy.projetofinal.controller.colaborador;
+
+import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
+import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
+import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/colaborador")
+public class ColaboradorController {
+
+    @Autowired
+    private ColaboradorService service;
+
+    @PostMapping
+    public void criar(@RequestBody ColaboradorRequisicaoDTO colaboradorRequisicaoDTO){
+        service.salvarColaborador(colaboradorRequisicaoDTO);
+    }
+
+    @GetMapping("/{id}")
+    public Colaborador buscaPorId(@PathVariable Long id){
+        return service.buscarPorId(id);
+    }
+
+
+}
