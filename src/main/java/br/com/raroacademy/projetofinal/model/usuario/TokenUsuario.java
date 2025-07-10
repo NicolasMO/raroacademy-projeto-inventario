@@ -9,7 +9,7 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "tokens_usuario")
+@Table(name = "tokens")
 @Getter
 @Setter
 @NoArgsConstructor

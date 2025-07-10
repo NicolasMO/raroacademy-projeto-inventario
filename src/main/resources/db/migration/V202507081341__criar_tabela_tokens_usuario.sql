@@ -1,4 +1,4 @@
-CREATE TABLE tokens_usuario (
+CREATE TABLE tokens (
     id SERIAL PRIMARY KEY,
     token VARCHAR(255) NOT NULL,
     data_expiracao TIMESTAMP NOT NULL,
