@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public record MovimentacaoRespostaDTO(
         Long id,
         String equipamentoId,
-//        Long colaboradorId,
+        Long colaboradorId,
         LocalDate dataEnvio,
         LocalDate dataEntrega,
         LocalDate dataEntregaPrevista,

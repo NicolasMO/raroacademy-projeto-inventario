@@ -9,22 +9,19 @@ import java.time.LocalDate;
 
 public record MovimentacaoRequisicaoDTO(
         @NotNull @NotBlank
-        @JsonDeserialize(using = DesserializadorLong.class)
         String numeroSerie,
 
-        @NotNull @NotBlank
-        @JsonDeserialize(using = DesserializadorLong.class)
+        @NotNull
         Long colaboradorId,
 
-//        @NotNull
-//        LocalDate dataEnvio,
+        LocalDate dataEnvio,
 
-//        LocalDate dataEntrega,
+        LocalDate dataEntrega,
 
         @NotNull
         LocalDate dataEntregaPrevista,
 
-//        LocalDate dataDevolucao,
+        LocalDate dataDevolucao,
 
         @NotNull
         LocalDate dataDevolucaoPrevista

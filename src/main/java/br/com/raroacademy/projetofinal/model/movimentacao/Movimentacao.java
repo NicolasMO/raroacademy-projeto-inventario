@@ -1,28 +1,32 @@
 package br.com.raroacademy.projetofinal.model.movimentacao;
 
+import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "movimentacao")
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Movimentacao {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToMany
-    @JoinColumn(name = "numeroSerie")
+    @OneToOne
+    @JoinColumn(name = "numero_serie")
     private Equipamento equipamento;
 
-//    @OneToOne
-//    @JoinColumn(name = "id")
-//    private Colaborador colaborador;
+    @OneToOne
+    @JoinColumn(name = "colaborador_id")
+    private Colaborador colaborador;
 
     @Column(name = "data_envio")
     private LocalDate dataEnvio;
@@ -41,7 +45,7 @@ public class Movimentacao {
 
     public Movimentacao(
             Equipamento equipamento,
-//            Colaborador colaborador,
+            Colaborador colaborador,
             LocalDate dataEnvio,
             LocalDate dataEntrega,
             LocalDate dataEntregaPrevista,
@@ -49,7 +53,7 @@ public class Movimentacao {
             LocalDate dataDevolucaoPrevista
     ) {
         this.equipamento = equipamento;
-//        this.colaborador = colaborador;
+        this.colaborador = colaborador;
         this.dataEnvio = dataEnvio;
         this.dataEntrega = dataEntrega;
         this.dataEntregaPrevista = dataEntregaPrevista;

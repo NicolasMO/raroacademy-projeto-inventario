@@ -1,8 +1,10 @@
 package br.com.raroacademy.projetofinal.service.movimentacao;
 
 import br.com.raroacademy.projetofinal.dto.movimentacao.*;
+import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.movimentacao.Movimentacao;
+import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.movimentacao.MovimentacaoRepository;
 import org.springframework.data.domain.Page;
@@ -12,7 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Optional;
+import java.util.List;
 
 @Service
 public class MovimentacaoService {
@@ -23,8 +25,8 @@ public class MovimentacaoService {
     @Autowired
     private EquipamentoRepository equipamentoRepository;
 
-//    @Autowired
-//    private ColaboradorRepository colaboradorRepository;
+    @Autowired
+    private ColaboradorRepository colaboradorRepository;
 
     public void criar(MovimentacaoRequisicaoDTO dto) {
 
@@ -32,17 +34,19 @@ public class MovimentacaoService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado");
         }
 
-//        if(!colaboradorRepository.existsBydId(dto.colaboradorId())) {
-//            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado");
-//        }
+        if(!colaboradorRepository.existsById(dto.colaboradorId())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado");
+        }
 
-        Equipamento equipamento = equipamentoRepository.getById(dto.numeroSerie());
+        Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado"));
 
-//        Colaborador colaborador = colaboradorRepository.getById(dto.colaboradorId());
+        Colaborador colaborador = colaboradorRepository.findById(dto.colaboradorId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
 
         Movimentacao movimentacao = new Movimentacao(
                 equipamento,
-//                dto.colaboradorId(),
+                colaborador,
                 null,
                 null,
                 dto.dataEntregaPrevista(),
@@ -85,7 +89,7 @@ public class MovimentacaoService {
                 .map(mov -> new MovimentacaoRespostaDTO(
                         mov.getId(),
                         mov.getEquipamento().getNumeroSerie(),
-//                        mov.getColaborador().getId,
+                        mov.getColaborador().getId(),
                         mov.getDataEnvio(),
                         mov.getDataEntrega(),
                         mov.getDataEntregaPrevista(),
@@ -100,6 +104,7 @@ public class MovimentacaoService {
         return new MovimentacaoRespostaDTO(
                 movimentacao.getId(),
                 movimentacao.getEquipamento().getNumeroSerie(),
+                movimentacao.getColaborador().getId(),
                 movimentacao.getDataEnvio(),
                 movimentacao.getDataEntrega(),
                 movimentacao.getDataEntregaPrevista(),
