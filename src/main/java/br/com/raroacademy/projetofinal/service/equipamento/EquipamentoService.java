@@ -65,12 +65,12 @@ public class EquipamentoService {
 
     public EquipamentoRespostaDTO buscarPorNumeroSerie(String numeroSerie) {
     	Equipamento equipamento = buscarEquipamentoPorNumSerie(numeroSerie);
-	    return converteDTO(equipamento);
+	    return mapearParaDTO(equipamento);
     }
 
     public Page<EquipamentoRespostaDTO> listarTodos(Pageable pageable) {
         return equipamentoRepository.findAll(pageable)
-        		.map(this::converteDTO);
+        		.map(this::mapearParaDTO);
     }
     
     public EquipamentoRespostaDTO atualizar(String numeroSerie, EquipamentoAtualizarDTO dto) {
@@ -87,7 +87,7 @@ public class EquipamentoService {
 
         Equipamento atualizado = equipamentoRepository.save(equipamento);
 
-        return converteDTO(atualizado);
+        return mapearParaDTO(atualizado);
     }
     
     public void deletar(String numeroSerie) {
@@ -97,10 +97,10 @@ public class EquipamentoService {
         equipamentoRepository.delete(equipamento);
     }
     
-    private EquipamentoRespostaDTO converteDTO(Equipamento equipamento) {
+    private EquipamentoRespostaDTO mapearParaDTO(Equipamento equipamento) {
         List<EspecificacaoRespostaDTO> especificacoes = equipamento.getEspecificacoes()
             .stream()
-            .map(e -> new EspecificacaoRespostaDTO(e.getDescricao(), e.getValor()))
+            .map(espec -> new EspecificacaoRespostaDTO(espec.getId(), espec.getDescricao(), espec.getValor()))
             .toList();
 
         return new EquipamentoRespostaDTO(
@@ -109,7 +109,7 @@ public class EquipamentoService {
             equipamento.getMarca(),
             equipamento.getDataAquisicao(),
             equipamento.getTempoUso(),
-            equipamento.getStatus().toString(),
+            equipamento.getStatus(),
             equipamento.getTipoEquipamento().getNome(),
             especificacoes
         );

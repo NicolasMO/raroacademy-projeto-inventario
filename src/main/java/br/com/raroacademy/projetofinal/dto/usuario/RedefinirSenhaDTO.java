@@ -1,3 +1,12 @@
 package br.com.raroacademy.projetofinal.dto.usuario;
 
-public record RedefinirSenhaDTO(String token, String novaSenha) {}
+import br.com.raroacademy.projetofinal.validation.usuario.SenhaForte;
+import jakarta.validation.constraints.NotBlank;
+
+public record RedefinirSenhaDTO(
+        @NotBlank(message = "O token é obrigatório.")
+        String token,
+
+        @SenhaForte
+        String novaSenha
+) {}
