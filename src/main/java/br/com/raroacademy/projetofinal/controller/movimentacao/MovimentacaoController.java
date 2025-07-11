@@ -41,18 +41,18 @@ public class MovimentacaoController {
     @PutMapping("/{id}/data-envio")
     public ResponseEntity<String> atualizarDataEnvio(@PathVariable Long id, @Valid @RequestBody MovimentacaoAtualizarEnvioDTO dto) {
         movimentacaoService.atualizaDataEnvio(id, dto);
-        return ResponseEntity.ok("Movimentação alterada com sucesso");
+        return ResponseEntity.ok("Data de envio alterada com sucesso");
     }
 
     @PutMapping("/{id}/data-entrega")
     public ResponseEntity<String> atualizarDataEntrega(@PathVariable Long id, @Valid @RequestBody MovimentacaoAtualizarEntregaDTO dto) {
         movimentacaoService.atualizaDataEntrega(id, dto);
-        return ResponseEntity.ok("Movimentação alterada com sucesso");
+        return ResponseEntity.ok("Data de entrega alterada com sucesso");
     }
 
     @PutMapping("/{id}/data-devolucao")
     public ResponseEntity<String> atualizarDataDevolucao(@PathVariable Long id, @Valid @RequestBody MovimentacaoAtualizarDevolucaoDTO dto) {
         movimentacaoService.atualizaDataDevolucao(id, dto);
-        return ResponseEntity.ok("Movimentação alterada com sucesso");
+        return ResponseEntity.ok("Data de devolução alterada com sucesso");
     }
 }

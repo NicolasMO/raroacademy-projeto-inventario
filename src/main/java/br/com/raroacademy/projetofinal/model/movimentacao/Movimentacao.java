@@ -39,8 +39,17 @@ public class Movimentacao {
     @Column(name = "data_devolucao_prevista")
     private LocalDate dataDevolucaoPrevista;
 
-    public Movimentacao(Equipamento equipamento, LocalDate dataEnvio, LocalDate dataEntrega, LocalDate dataEntregaPrevista, LocalDate dataDevolucao, LocalDate dataDevolucaoPrevista) {
+    public Movimentacao(
+            Equipamento equipamento,
+//            Colaborador colaborador,
+            LocalDate dataEnvio,
+            LocalDate dataEntrega,
+            LocalDate dataEntregaPrevista,
+            LocalDate dataDevolucao,
+            LocalDate dataDevolucaoPrevista
+    ) {
         this.equipamento = equipamento;
+//        this.colaborador = colaborador;
         this.dataEnvio = dataEnvio;
         this.dataEntrega = dataEntrega;
         this.dataEntregaPrevista = dataEntregaPrevista;
