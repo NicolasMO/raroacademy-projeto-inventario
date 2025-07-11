@@ -1,6 +1,6 @@
 package br.com.raroacademy.projetofinal.dto.colaborador;
 
-import java.util.Date;
+import java.sql.Date;
 import java.util.List;
 
 public record ColaboradorRespostaDTO(
@@ -11,7 +11,7 @@ public record ColaboradorRespostaDTO(
         String telefone,
         Date dataAdmissao,
         Date dataDemissao,
-        List<EnderecoRespostaDTO> enderecos
+        EnderecoRespostaDTO enderecos
 
 ) {
 }

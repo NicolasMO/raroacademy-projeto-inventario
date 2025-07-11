@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.br.CPF;
 
-import java.util.Date;
+import java.sql.Date;
 
 
 public record ColaboradorRequisicaoDTO(
@@ -25,7 +25,7 @@ public record ColaboradorRequisicaoDTO(
         @NotNull
         Date data_admissao,
 
-         Date data_demissao
+        Date data_demissao
 
 
 ) {

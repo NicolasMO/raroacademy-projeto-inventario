@@ -1,6 +1,7 @@
 package br.com.raroacademy.projetofinal.controller.colaborador;
 
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRespostaDTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,9 +22,13 @@ public class ColaboradorController {
     }
 
     @GetMapping("/{id}")
-    public Colaborador buscaPorId(@PathVariable Long id){
+    public ColaboradorRespostaDTO buscaPorId(@PathVariable Long id){
         return service.buscarPorId(id);
     }
 
+    @GetMapping
+    public List<Colaborador> buscarTodosColaboradores(){
+        return service.buscarTodosColaboradores();
+    }
 
 }

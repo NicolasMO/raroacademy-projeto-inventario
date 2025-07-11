@@ -3,8 +3,8 @@ package br.com.raroacademy.projetofinal.model.colaborador;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.sql.Date;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -31,10 +31,10 @@ public class Colaborador {
     @Column(length = 11)
     private String telefone;
 
-    @Column(nullable = false)
+    @Column(name = "data_admissao",nullable = false)
     private Date data_admissao;
 
-
+    @Column(name = "data_demissao")
     private Date data_demissao;
 
     @OneToMany(mappedBy = "colaborador", cascade = CascadeType.ALL, orphanRemoval = true)

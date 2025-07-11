@@ -2,6 +2,7 @@ package br.com.raroacademy.projetofinal.service.colaborador;
 
 import br.com.raroacademy.projetofinal.client.ViaCepClient;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRespostaDTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.colaborador.EnderecoColaborador;
 import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
@@ -60,10 +61,17 @@ public class ColaboradorService {
         enderecoColaboradorRepository.save(endereco);
     }
 
-    public  Colaborador buscarPorId(Long id){
-        return entityManager.find(Colaborador.class, id);
+    public  ColaboradorRespostaDTO buscarPorId(Long id){
+        return entityManager.find(ColaboradorRespostaDTO.class, id);
     }
-
+    @Transactional
+    public List<Colaborador> buscarTodosColaboradores(){
+     //   String jplq = """
+     //           SELECT c FROM Colaborador c
+     //           """;
+     //   return entityManager.createQuery(jplq, ColaboradorRespostaDTO.class).getResultList();
+        return colaboradorRepository.findAll();
+    }
 
 
    //public void salvar(ColaboradorRequisicaoDTO colaboradorRequisicaoDTO){
