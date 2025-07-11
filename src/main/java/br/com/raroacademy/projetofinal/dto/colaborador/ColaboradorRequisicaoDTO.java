@@ -17,6 +17,8 @@ public record ColaboradorRequisicaoDTO(
         String email,
         @NotBlank @CPF
         String cpf,
+        @NotBlank @NotNull
+        String cargo,
         @NotBlank
         String telefone,
 

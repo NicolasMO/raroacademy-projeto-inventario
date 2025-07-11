@@ -10,5 +10,11 @@ import java.util.List;
 
 @Repository
 public interface ColaboradorRepository extends JpaRepository<Colaborador, Long> {
+   // @Query("""
+     //            SELECT c
+      //          FROM Colaborador c
+      //         LEFT JOIN FETCH c.enderecos
+      //      """)
+   // List<Colaborador> buscarTodosColaboradores();
 
 }

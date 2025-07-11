@@ -3,18 +3,23 @@ package br.com.raroacademy.projetofinal.service.colaborador;
 import br.com.raroacademy.projetofinal.client.ViaCepClient;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.EnderecoRespostaDTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.colaborador.EnderecoColaborador;
 import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
 import br.com.raroacademy.projetofinal.repository.colaborador.EnderecoColaboradorRepository;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Component
@@ -38,6 +43,7 @@ public class ColaboradorService {
         colaborador.setNome(reqDTO.nome());
         colaborador.setEmail(reqDTO.email());
         colaborador.setCpf(reqDTO.cpf());
+        colaborador.setCargo(reqDTO.cargo());
         colaborador.setTelefone(reqDTO.telefone());
         colaborador.setData_admissao(reqDTO.data_admissao());
         colaborador.setData_demissao(reqDTO.data_demissao());
@@ -56,7 +62,6 @@ public class ColaboradorService {
         endereco.setLogradouro(enderecoViaCep.logradouro());
         endereco.setTipoEndereco(reqDTO.endereco().tipo_endereco());
         endereco.setRegiao(enderecoViaCep.regiao());
-        System.out.println(colaborador.getData_admissao());
 
         enderecoColaboradorRepository.save(endereco);
     }
@@ -66,11 +71,22 @@ public class ColaboradorService {
     }
     @Transactional
     public List<Colaborador> buscarTodosColaboradores(){
-     //   String jplq = """
-     //           SELECT c FROM Colaborador c
-     //           """;
-     //   return entityManager.createQuery(jplq, ColaboradorRespostaDTO.class).getResultList();
+        //   String jplq = """
+        //           SELECT c FROM Colaborador c
+        //           """;
+        //   return entityManager.createQuery(jplq, ColaboradorRespostaDTO.class).getResultList();
         return colaboradorRepository.findAll();
+    }
+
+    @Transactional
+    public void deletarPorId(Long id) {
+        Colaborador colaborador = entityManager.find(Colaborador.class, id);
+
+        if (colaborador == null) {
+            throw new EntityNotFoundException("Colaborador com ID " + id + " não encontrado.");
+        }
+
+        entityManager.remove(colaborador);
     }
 
 

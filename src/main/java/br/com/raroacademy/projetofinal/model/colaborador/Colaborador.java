@@ -28,7 +28,10 @@ public class Colaborador {
     @Column(length = 11, nullable = false, unique = true)
     private String cpf;
 
-    @Column(length = 11)
+    @Column(length = 150, nullable = false)
+    private String cargo;
+
+    @Column(length = 15, nullable = false)
     private String telefone;
 
     @Column(name = "data_admissao",nullable = false)
@@ -37,7 +40,7 @@ public class Colaborador {
     @Column(name = "data_demissao")
     private Date data_demissao;
 
-    @OneToMany(mappedBy = "colaborador", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<EnderecoColaborador> enderecos = new ArrayList<>();
+    @OneToOne(mappedBy = "colaborador", cascade = CascadeType.ALL, orphanRemoval = true)
+    private EnderecoColaborador endereco;
 }
 

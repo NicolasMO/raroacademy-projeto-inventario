@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "enderecos_colaborador")
+@Table(name = "endereco_colaborador")
 @Getter
 @Setter
 @AllArgsConstructor
@@ -41,7 +41,7 @@ public class EnderecoColaborador {
     private String regiao;
 
     @JsonIgnore
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "colaborador_id", nullable = false)
     private Colaborador colaborador;
 }

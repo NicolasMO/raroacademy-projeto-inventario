@@ -5,6 +5,7 @@ import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRespostaDTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,6 +30,12 @@ public class ColaboradorController {
     @GetMapping
     public List<Colaborador> buscarTodosColaboradores(){
         return service.buscarTodosColaboradores();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletarPorId(@PathVariable Long id) {
+        service.deletarPorId(id);
+        return ResponseEntity.ok("Colaborador excluído com sucesso!");
     }
 
 }
