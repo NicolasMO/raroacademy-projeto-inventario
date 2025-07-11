@@ -2,10 +2,7 @@ package br.com.raroacademy.projetofinal.service.usuario;
 
 import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRequisicaoDTO;
 import br.com.raroacademy.projetofinal.enums.TipoToken;
-import br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException;
-import br.com.raroacademy.projetofinal.exception.usuario.TokenExpiradoOuUtilizadoException;
-import br.com.raroacademy.projetofinal.exception.usuario.TokenInvalidoException;
-import br.com.raroacademy.projetofinal.exception.usuario.UsuarioNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.usuario.*;
 import br.com.raroacademy.projetofinal.model.usuario.TokenUsuario;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.usuario.TokenUsuarioRepository;
@@ -137,6 +134,11 @@ public class UsuarioServico {
         }
 
         Usuario usuario = tokenRecuperacao.getUsuario();
+
+        if (codificador.matches(novaSenha, usuario.getSenha())) {
+            throw new SenhaRepetidaException("A nova senha não pode ser igual à senha atual.");
+        }
+
         usuario.setSenha(codificador.encode(novaSenha));
         usuarioRepositorio.save(usuario);
 
