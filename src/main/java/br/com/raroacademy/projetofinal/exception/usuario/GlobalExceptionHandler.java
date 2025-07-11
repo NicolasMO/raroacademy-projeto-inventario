@@ -86,4 +86,15 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(resposta);
     }
 
+    @ExceptionHandler(SenhaRepetidaException.class)
+    public ResponseEntity<ApiErroResposta> tratarSenhaRepetida(SenhaRepetidaException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+                HttpStatus.BAD_REQUEST.value(),
+                "Senha inválida",
+                ex.getMessage(),
+                List.of("Escolha uma senha diferente da anterior.")
+        );
+        return ResponseEntity.badRequest().body(resposta);
+    }
+
 }
