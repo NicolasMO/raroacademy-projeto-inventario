@@ -42,7 +42,7 @@ public class MovimentacaoService {
 
         Movimentacao movimentacao = new Movimentacao(
                 equipamento,
-                dto.colaboradorId(),
+//                dto.colaboradorId(),
                 null,
                 null,
                 dto.dataEntregaPrevista(),
