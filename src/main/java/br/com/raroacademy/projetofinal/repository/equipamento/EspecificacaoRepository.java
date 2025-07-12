@@ -5,4 +5,6 @@ import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 
 public interface EspecificacaoRepository extends JpaRepository<Especificacao, Long> {
 	
+	boolean existsByDescricaoAndValor(String descricao, String valor);
+
 }
