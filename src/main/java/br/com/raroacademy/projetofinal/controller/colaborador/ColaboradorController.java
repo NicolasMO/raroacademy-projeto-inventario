@@ -1,10 +1,12 @@
 package br.com.raroacademy.projetofinal.controller.colaborador;
 
+import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorAtualizacaoParcialDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRespostaDTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,13 +26,13 @@ public class ColaboradorController {
     }
 
     @GetMapping("/{id}")
-    public ColaboradorRespostaDTO buscaPorId(@PathVariable Long id){
-        return service.buscarPorId(id);
+    public ResponseEntity<ColaboradorRespostaDTO> buscaPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(service.buscarPorId(id));
     }
 
     @GetMapping
-    public List<Colaborador> buscarTodosColaboradores(){
-        return service.buscarTodosColaboradores();
+    public ResponseEntity<Page<ColaboradorRespostaDTO>> buscarTodosColaboradores() {
+        return ResponseEntity.ok(service.buscarTodosColaboradoresPaginados());
     }
 
     @DeleteMapping("/{id}")
@@ -40,15 +42,20 @@ public class ColaboradorController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<String> atualizar(@Valid @PathVariable Long id, @RequestBody ColaboradorRequisicaoDTO dto) {
+    public ResponseEntity<String> atualizar( @PathVariable Long id, @RequestBody @Valid ColaboradorRequisicaoDTO dto ) {
         service.atualizarPorId(id, dto);
         return ResponseEntity.ok("Colaborador atualizado com sucesso!");
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<String> atualizarParcial(@Valid @PathVariable Long id, @RequestBody ColaboradorRequisicaoDTO dto) {
+    public ResponseEntity<String> atualizarParcial(  @PathVariable Long id,@Valid @RequestBody ColaboradorAtualizacaoParcialDTO dto) {
         service.atualizarParcial(id, dto);
         return ResponseEntity.ok("Colaborador atualizado parcialmente!");
+    }
+
+    @GetMapping("/inativos")
+    public ResponseEntity<Page<ColaboradorRespostaDTO>> listarInativos() {
+        return ResponseEntity.ok(service.buscarColaboradoresInativos());
     }
 
 }

@@ -18,14 +18,17 @@ public record ColaboradorRequisicaoDTO(
         String email,
 
         @NotBlank(message = "O CPF é obrigatório.")
-        @CPF(message = "CPF inválido.")
+        @CPF(message = "CPF inválido. Insira o CPF sem pontuação")
         String cpf,
 
         @NotBlank(message = "O cargo é obrigatório.")
         String cargo,
 
         @NotBlank(message = "O telefone é obrigatório.")
-        @Pattern(regexp = "\\(\\d{2}\\) \\d{4,5}-\\d{4}", message = "Formato do telefone inválido. Ex: (61) 99999-0000")
+        @Pattern(
+                regexp = "\\(\\d{2}\\) (\\d{4}|\\d{5})-\\d{4}",
+                message = "Formato do telefone inválido. Use (61) 9999-0000 ou (61) 99999-0000"
+        )
         String telefone,
 
         @NotNull(message = "O endereço é obrigatório.")
