@@ -1,6 +1,7 @@
 package br.com.raroacademy.projetofinal.model.colaborador;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.sql.Date;
@@ -20,6 +21,7 @@ public class Colaborador {
     private Long id;
 
     @Column(nullable = false)
+    @NotNull(message = "O nome não pode ser nulo!")
     private String nome;
 
     @Column(length = 50, nullable = false, unique = true)

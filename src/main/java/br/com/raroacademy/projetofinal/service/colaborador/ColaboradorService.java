@@ -37,6 +37,12 @@ public class ColaboradorService {
     @PersistenceContext
     private EntityManager entityManager;
 
+    private String limparCep(String cep) {
+        if (cep == null) return null;
+        return cep.replaceAll("\\D", "");
+    }
+
+
     @Transactional
     public void salvarColaborador(ColaboradorRequisicaoDTO reqDTO) {
         Colaborador colaborador = new Colaborador();
@@ -50,8 +56,9 @@ public class ColaboradorService {
 
         colaborador = colaboradorRepository.save(colaborador);
 
+        String cepLimpo = limparCep(reqDTO.endereco().cep());
         String cep = reqDTO.endereco().cep();
-        var enderecoViaCep = viaCepClient.getEndereco(cep);
+        var enderecoViaCep = viaCepClient.getEndereco(cepLimpo);
 
         EnderecoColaborador endereco = new EnderecoColaborador();
         endereco.setColaborador(colaborador);
@@ -67,8 +74,10 @@ public class ColaboradorService {
     }
 
     public  ColaboradorRespostaDTO buscarPorId(Long id){
+
         return entityManager.find(ColaboradorRespostaDTO.class, id);
     }
+
     @Transactional
     public List<Colaborador> buscarTodosColaboradores(){
         //   String jplq = """
@@ -89,39 +98,51 @@ public class ColaboradorService {
         entityManager.remove(colaborador);
     }
 
+    @Transactional
+    public void atualizarPorId(Long id, ColaboradorRequisicaoDTO reqDTO) {
+        Colaborador colaborador = colaboradorRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador com ID " + id + " não encontrado."));
 
-   //public void salvar(ColaboradorRequisicaoDTO colaboradorRequisicaoDTO){
-   //    Colaborador colaborador = new Colaborador();
-   //    colaborador.setNome(colaboradorRequisicaoDTO.nome());
-   //    colaborador.setEmail(colaboradorRequisicaoDTO.email());
-   //    colaborador.setCpf(colaboradorRequisicaoDTO.cpf());
-   //    colaborador.setTelefone(colaboradorRequisicaoDTO.telefone());
-   //    colaborador.setDataAdmissao(colaboradorRequisicaoDTO.data_admissao());
-   //    Colaborador teste = colaboradorRepository.save(colaborador);
-   //    System.out.println(colaboradorRequisicaoDTO.endereco());
+        colaborador.setNome(reqDTO.nome());
+        colaborador.setEmail(reqDTO.email());
+        colaborador.setCpf(reqDTO.cpf());
+        colaborador.setCargo(reqDTO.cargo());
+        colaborador.setTelefone(reqDTO.telefone());
+        colaborador.setData_admissao(reqDTO.data_admissao());
+        colaborador.setData_demissao(reqDTO.data_demissao());
 
+        colaboradorRepository.save(colaborador);
+    }
 
-   //  EnderecoColaborador endereco = new EnderecoColaborador();
-   //  endereco.setColaborador(teste);
-   //  endereco.setCep(colaboradorRequisicaoDTO.endereco().cep());
-   //  endereco.setTipoEndereco(colaboradorRequisicaoDTO.endereco().tipo_endereco());
-   //  endereco.setLogradouro(colaboradorRequisicaoDTO.endereco().logradouro());
-   //  endereco.setBairro(colaboradorRequisicaoDTO.endereco().bairro());
-   //  endereco.setUf(colaboradorRequisicaoDTO.endereco().uf());
-   //  endereco.setEstado(colaboradorRequisicaoDTO.endereco().estado());
-   //  endereco.setRegiao(colaboradorRequisicaoDTO.endereco().regiao());
+    @Transactional
+    public void atualizarParcial(Long id, ColaboradorRequisicaoDTO dto) {
+        Colaborador colaborador = colaboradorRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador com ID " + id + " não encontrado."));
 
-   //  enderecoColaboradorRepository.save(endereco);
-   //}
+        if (dto.nome() != null && !dto.nome().isBlank()) {
+            colaborador.setNome(dto.nome());
+        }
+        if (dto.email() != null && !dto.email().isBlank()) {
+            colaborador.setEmail(dto.email());
+        }
+        if (dto.cargo() != null && !dto.cargo().isBlank()) {
+            colaborador.setCargo(dto.cargo());
+        }
+        if (dto.cpf() != null && !dto.cpf().isBlank()) {
+            colaborador.setCpf(dto.cpf());
+        }
+        if (dto.telefone() != null && !dto.telefone().isBlank()) {
+            colaborador.setTelefone(dto.telefone());
+        }
+        if (dto.data_admissao() != null) {
+            colaborador.setData_admissao(dto.data_admissao());
+        }
+        if (dto.data_demissao() != null) {
+            colaborador.setData_demissao(dto.data_demissao());
+        }
 
-    //public Colaborador buscarPorId(Long id) {
-    //    return colaboradorRepository.findById(id)
-    //            .orElseThrow(() -> new RuntimeException("Colaborador não encontrado"));
-    //}
-//
-    //public List<Colaborador> listarTodos() {
-    //    return null;
-    //}
+        colaboradorRepository.save(colaborador);
+    }
 
 
 }
