@@ -2,6 +2,7 @@ package br.com.raroacademy.projetofinal.service.equipamento;
 
 import java.util.List;
 
+import br.com.raroacademy.projetofinal.service.estoque.EstoqueService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -34,6 +35,9 @@ public class EquipamentoService {
     @Autowired
     private EspecificacaoRepository especificacaoRepository;
 
+    @Autowired
+    private EstoqueService estoqueService;
+
 
     public void criar(EquipamentoRequisicaoDTO dto) {
     	
@@ -61,6 +65,9 @@ public class EquipamentoService {
         );
 
         equipamentoRepository.save(novoEquipamento);
+
+        estoqueService.verificarEstoquePorTipo(tipo.getId());
+
     }
 
     public EquipamentoRespostaDTO buscarPorNumeroSerie(String numeroSerie) {
@@ -93,8 +100,11 @@ public class EquipamentoService {
     public void deletar(String numeroSerie) {
     	// Verifica se existe um equipamento com aquele número de série para realizar exclusão, se não achar joga o erro
         Equipamento equipamento = buscarEquipamentoPorNumSerie(numeroSerie);
+        TipoEquipamento tipo = equipamento.getTipoEquipamento();
 
         equipamentoRepository.delete(equipamento);
+
+        estoqueService.verificarEstoquePorTipo(tipo.getId());
     }
     
     private EquipamentoRespostaDTO mapearParaDTO(Equipamento equipamento) {
