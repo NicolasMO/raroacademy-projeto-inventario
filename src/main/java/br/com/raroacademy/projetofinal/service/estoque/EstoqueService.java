@@ -4,6 +4,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import br.com.raroacademy.projetofinal.model.usuario.Usuario;
+import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
+import br.com.raroacademy.projetofinal.service.usuario.EmailServico;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,6 +28,15 @@ public class EstoqueService {
 
 	@Autowired
 	private EstoqueRepository estoqueRepository;
+
+    @Autowired
+    private EmailServico emailServico;
+
+    @Autowired
+    private UsuarioRepositorio usuarioRepositorio;
+
+    @Autowired
+    private TipoEquipamentoRepository tipoEquipamentoRepository;
 
     public List<EstoqueGeralRespostaDTO> obterEstoqueGeral(String tipoEquipamento, List<STATUS_EQUIPAMENTO> status) {
         return estoqueRepository.listarEstoquePorTipoEStatus(tipoEquipamento, status);
@@ -95,4 +108,32 @@ public class EstoqueService {
         );
     }
 
+    private void verificarEEnviarAlertaEstoqueBaixo(String tipoEquipamento, Long quantidadeAtual, Integer estoqueMinimo) {
+        if (quantidadeAtual <= estoqueMinimo) {
+            String assunto = "Alerta de Estoque Baixo";
+            String corpo = "<p>O estoque do equipamento <strong>" + tipoEquipamento + "</strong> está abaixo do mínimo necessário.</p>" +
+                    "<p><strong>Quantidade atual:</strong> " + quantidadeAtual + "</p>" +
+                    "<p><strong>Estoque mínimo:</strong> " + estoqueMinimo + "</p>";
+
+            List<Usuario> usuarios = usuarioRepositorio.findAll();
+
+            for (Usuario usuario : usuarios) {
+                try {
+                    emailServico.enviarEmail(usuario.getEmail(), assunto, corpo);
+                } catch (Exception e) {
+                    System.err.println("Erro ao enviar e-mail para: " + usuario.getEmail() + " - " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    public void verificarEstoquePorTipo(Long tipoEquipamentoId) {
+        TipoEquipamento tipo = tipoEquipamentoRepository.findById(tipoEquipamentoId).orElseThrow(() -> new IllegalArgumentException("Tipo de equipamento não encontrado"));
+
+        Long totalDisponivel = estoqueRepository.countByTipoEquipamentoIdAndStatusIn(
+                tipo.getId(), List.of(STATUS_EQUIPAMENTO.DISPONIVEL)
+        );
+
+        verificarEEnviarAlertaEstoqueBaixo(tipo.getNome(), totalDisponivel, tipo.getEstoqueMinimo());
+    }
 }
