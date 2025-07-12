@@ -1,12 +1,17 @@
 package br.com.raroacademy.projetofinal.service.movimentacao;
 
+import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.movimentacao.*;
+import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
+import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.movimentacao.Movimentacao;
 import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.movimentacao.MovimentacaoRepository;
+import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +33,9 @@ public class MovimentacaoService {
     @Autowired
     private ColaboradorRepository colaboradorRepository;
 
+    @Autowired
+    private EquipamentoService equipamentoService;
+
     public void criar(MovimentacaoRequisicaoDTO dto) {
 
         if(!equipamentoRepository.existsById(dto.numeroSerie())) {
@@ -43,6 +51,15 @@ public class MovimentacaoService {
 
         Colaborador colaborador = colaboradorRepository.findById(dto.colaboradorId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
+
+        EquipamentoAtualizarDTO atualizarDTO = new EquipamentoAtualizarDTO(
+                equipamento.getModelo(),
+                equipamento.getMarca(),
+                equipamento.getTipoEquipamento().getId(),
+                equipamento.getEspecificacoes().stream().map(Especificacao::getId).toList()
+        );
+
+        equipamentoService.atualizar(equipamento.getNumeroSerie(), atualizarDTO, STATUS_EQUIPAMENTO.ALOCADO);
 
         Movimentacao movimentacao = new Movimentacao(
                 equipamento,
