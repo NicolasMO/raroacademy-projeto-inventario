@@ -126,4 +126,14 @@ public class EstoqueService {
             }
         }
     }
+
+    public void verificarEstoquePorTipo(Long tipoEquipamentoId) {
+        TipoEquipamento tipo = tipoEquipamentoRepository.findById(tipoEquipamentoId).orElseThrow(() -> new IllegalArgumentException("Tipo de equipamento não encontrado"));
+
+        Long totalDisponivel = estoqueRepository.countByTipoEquipamentoIdAndStatusIn(
+                tipo.getId(), List.of(STATUS_EQUIPAMENTO.DISPONIVEL)
+        );
+
+        verificarEEnviarAlertaEstoqueBaixo(tipo.getNome(), totalDisponivel, tipo.getEstoqueMinimo());
+    }
 }
