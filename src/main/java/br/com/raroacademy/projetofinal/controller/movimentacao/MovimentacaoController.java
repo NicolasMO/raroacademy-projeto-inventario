@@ -55,4 +55,10 @@ public class MovimentacaoController {
         movimentacaoService.atualizaDataDevolucao(id, dto);
         return ResponseEntity.ok("Data de devolução alterada com sucesso");
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletar(@PathVariable Long id) {
+        movimentacaoService.deletar(id);
+        return ResponseEntity.ok("Movimentação excluída com sucesso");
+    }
 }
