@@ -117,6 +117,13 @@ public class EstoqueService {
 
             List<Usuario> usuarios = usuarioRepositorio.findAll();
 
+            for (Usuario usuario : usuarios) {
+                try {
+                    emailServico.enviarEmail(usuario.getEmail(), assunto, corpo);
+                } catch (Exception e) {
+                    System.err.println("Erro ao enviar e-mail para: " + usuario.getEmail() + " - " + e.getMessage());
+                }
+            }
         }
     }
 }
