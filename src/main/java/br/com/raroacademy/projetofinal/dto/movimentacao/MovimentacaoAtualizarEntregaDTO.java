@@ -6,8 +6,5 @@ import java.time.LocalDate;
 
 public record MovimentacaoAtualizarEntregaDTO(
         @NotNull
-        Long id,
-
-        @NotNull
         LocalDate dataEntrega
 ) {}
