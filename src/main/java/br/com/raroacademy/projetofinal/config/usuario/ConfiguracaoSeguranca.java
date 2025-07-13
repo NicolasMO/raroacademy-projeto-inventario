@@ -8,9 +8,26 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class ConfiguracaoSeguranca {
 
+    private static final String[] ROTAS_PUBLICAS = {
+            "/autenticacao/login",
+            "/usuarios",
+            "/usuarios/confirmar",
+            "/usuarios/esqueci-senha",
+            "/usuarios/redefinir-senha"
+    };
+
     @Bean
-    public SecurityFilterChain cadeiaDeFiltrosDeSeguranca(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+    public SecurityFilterChain configurarSeguranca(HttpSecurity http) throws Exception {
+        http
+                .csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(auth -> {
+                    auth.requestMatchers(ROTAS_PUBLICAS).permitAll();
+                    auth.anyRequest().authenticated();
+                })
+                .formLogin(form -> form.disable())
+                .httpBasic(basic -> basic.disable())
+                .exceptionHandling(ex -> ex.authenticationEntryPoint(this::tratarNaoAutenticado));
+
         return http.build();
     }
 }
