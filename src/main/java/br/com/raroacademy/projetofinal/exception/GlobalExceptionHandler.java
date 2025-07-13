@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
+import br.com.raroacademy.projetofinal.exception.entrega.NenhumaEntregaEncontradaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoDuplicadaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoNaoEncontradaException;
@@ -213,5 +214,17 @@ public class GlobalExceptionHandler {
             List.of(ex.getMessage())
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(resposta);
+    }
+    
+    // Exceptions de entregas
+    @ExceptionHandler(NenhumaEntregaEncontradaException.class)
+    public ResponseEntity<ApiErroResposta> tratarNenhumaEntrega(NenhumaEntregaEncontradaException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+            HttpStatus.NOT_FOUND.value(),
+            "Nenhuma entrega encontrada",
+            ex.getMessage(),
+            List.of(ex.getMessage())
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
 }

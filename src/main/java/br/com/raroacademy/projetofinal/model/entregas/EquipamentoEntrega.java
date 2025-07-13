@@ -1,6 +1,7 @@
 package br.com.raroacademy.projetofinal.model.entregas;
 
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import jakarta.persistence.CascadeType;
@@ -42,7 +43,7 @@ public class EquipamentoEntrega {
     private TipoEquipamento tipoEquipamento;
 
     @OneToMany(mappedBy = "equipamentoEntrega", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<EquipamentoEntregaEspecificacao> especificacoes;
+    private Set<EquipamentoEntregaEspecificacao> especificacoes = new HashSet<>()															;
     
     @Column(nullable = false)
     private boolean entregue = false;

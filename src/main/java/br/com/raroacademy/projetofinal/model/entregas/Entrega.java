@@ -1,7 +1,8 @@
 package br.com.raroacademy.projetofinal.model.entregas;
 
 import java.time.LocalDate;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import br.com.raroacademy.projetofinal.enums.STATUS_ENTREGA;
 import jakarta.persistence.CascadeType;
@@ -41,6 +42,6 @@ public class Entrega {
     private STATUS_ENTREGA status;
 
     @OneToMany(mappedBy = "entrega", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<EquipamentoEntrega> equipamentos;
+    private Set<EquipamentoEntrega> equipamentos = new HashSet<>();
 
 }
