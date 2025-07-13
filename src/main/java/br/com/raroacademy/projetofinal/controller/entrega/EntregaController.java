@@ -1,10 +1,10 @@
 package br.com.raroacademy.projetofinal.controller.entrega;
 
 import java.time.LocalDate;
-import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.raroacademy.projetofinal.dto.entrega.EntregaRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.entrega.EntregaRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.entrega.EntregaRespostaPaginaDTO;
 import br.com.raroacademy.projetofinal.service.entrega.EntregaService;
 import jakarta.validation.Valid;
 
@@ -35,12 +36,6 @@ public class EntregaController {
         return ResponseEntity.ok("Entrega solicitada com sucesso!");
     }
     
-    @GetMapping
-    public ResponseEntity<List<EntregaRespostaDTO>> listarEntregas() {
-        List<EntregaRespostaDTO> entregas = entregaService.listarTodasEntregas();
-        return ResponseEntity.ok(entregas);
-    }
-    
     @GetMapping("/periodo")
     public ResponseEntity<Page<EntregaRespostaDTO>> listarEntregasPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
@@ -52,13 +47,27 @@ public class EntregaController {
     }
     
     @GetMapping("/previsao")
-    public ResponseEntity<List<EntregaRespostaDTO>> listarPrevisaoEntrega(
+    public EntregaRespostaPaginaDTO listar(
             @RequestParam LocalDate inicio,
-            @RequestParam LocalDate fim) {
-        List<EntregaRespostaDTO> resultado = entregaService.listarPrevisaoEntrega(inicio, fim);
-        if (resultado.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
-        return ResponseEntity.ok(resultado);
+            @RequestParam LocalDate fim,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+            ) 
+    {     
+        Pageable pageable = PageRequest.of(page, size);
+        return entregaService.listarPrevisaoEntrega(inicio, fim, pageable);
     }
+    
+    @GetMapping("/previsao/tipo")
+    public ResponseEntity<EntregaRespostaPaginaDTO> listarPorTipoEPeriodo(
+            @RequestParam("tipo") String tipoEquipamento,
+            @RequestParam("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+            @RequestParam("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
+            Pageable paginacao
+            ) 
+    {    
+        EntregaRespostaPaginaDTO resposta = entregaService.listarPrevisaoEntregaPorTipo(tipoEquipamento, inicio, fim, paginacao);
+        return ResponseEntity.ok(resposta);
+    }
+
 }

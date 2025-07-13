@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import br.com.raroacademy.projetofinal.dto.entrega.EntregaRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.entrega.EntregaRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.entrega.EntregaRespostaPaginaDTO;
 import br.com.raroacademy.projetofinal.dto.entrega.EquipamentoEntregaDTO;
 import br.com.raroacademy.projetofinal.dto.entrega.EquipamentoEntregaEspecificacaoDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_ENTREGA;
@@ -26,7 +27,6 @@ import br.com.raroacademy.projetofinal.model.entregas.EquipamentoEntregaEspecifi
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.repository.entrega.EntregaRepository;
-import br.com.raroacademy.projetofinal.repository.entrega.EquipamentoEntregaRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
@@ -42,9 +42,6 @@ public class EntregaService {
 
 	@Autowired
 	private EspecificacaoRepository especificacaoRepository;
-
-	@Autowired
-	private EquipamentoEntregaRepository equipamentoEntregaRepository;
 
 	@Autowired
 	private EquipamentoRepository equipamentoRepository;
@@ -94,26 +91,6 @@ public class EntregaService {
 		entregaRepository.save(entrega);
 	}
 
-	public List<EntregaRespostaDTO> listarTodasEntregas() {
-		List<Entrega> entregas = entregaRepository.findAll();
-
-		return entregas.stream()
-				.map(entrega -> new EntregaRespostaDTO(entrega.getId(), entrega.getDataSolicitacao(),
-						entrega.getDataPrevisaoEntrega(), entrega.getDataEntrega(), entrega.getStatus().name(),
-						entrega.getEquipamentos().stream().map(
-								equip -> new EquipamentoEntregaDTO(
-										equip.getModelo(),
-										equip.getMarca(), 
-										equip.getTipoEquipamento().getNome(), 
-										equip.isEntregue(),
-										equip.getEspecificacoes().stream()
-											.map(espec -> new EquipamentoEntregaEspecificacaoDTO(espec.getDescricao(),
-													espec.getValor()))
-											.collect(Collectors.toList())))
-									.collect(Collectors.toList())))
-				.collect(Collectors.toList());
-	}
-
 	public Page<EntregaRespostaDTO> listarEntregasPorPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {
 		if (ChronoUnit.DAYS.between(inicio, fim) > 90) {
 			throw new IllegalArgumentException("O intervalo de datas não pode ser maior que 90 dias.");
@@ -141,21 +118,71 @@ public class EntregaService {
 									.collect(Collectors.toList())));
 	}
 
-	public List<EntregaRespostaDTO> listarPrevisaoEntrega(LocalDate inicio, LocalDate fim) {
+	public EntregaRespostaPaginaDTO listarPrevisaoEntrega(LocalDate inicio, LocalDate fim, Pageable paginacao) {
 		validarIntervaloDatas(inicio, fim);
 
-		List<Entrega> entregas = entregaRepository.findEntregasComEquipamentosPendentes(inicio, fim);
+	    Page<Entrega> entregas = entregaRepository.findEntregasComEquipamentosPendentes(inicio, fim, paginacao);
 
-		List<EntregaRespostaDTO> resultado = entregas.stream()
-		        .map(this::converterParaEntregaRespostaDTO)
-		        .filter(entregaDTO -> !entregaDTO.equipamentos().isEmpty())
-		        .collect(Collectors.toList());
+	    List<EntregaRespostaDTO> entregasDTO = entregas.stream()
+	            .map(this::converterParaEntregaRespostaDTO)
+	            .filter(entregaDTO -> !entregaDTO.equipamentos().isEmpty())
+	            .collect(Collectors.toList());
 
-		    if (resultado.isEmpty()) {
-		        throw new IllegalArgumentException("Não foram encontradas entregas com equipamentos pendentes no período informado.");
-		    }
+	    if (entregasDTO.isEmpty()) {
+	        throw new IllegalArgumentException("Não foram encontradas entregas com equipamentos pendentes no período informado.");
+	    }
 
-		    return resultado;
+	    long totalSolicitados = entregaRepository.contarTotalEquipamentosSolicitados(inicio, fim);
+	    long totalEntregues = entregaRepository.contarTotalEquipamentosEntregues(inicio, fim);
+	    long totalPendentes = totalSolicitados - totalEntregues;
+
+	    return new EntregaRespostaPaginaDTO(
+	        totalSolicitados,
+	        totalEntregues,
+	        totalPendentes,
+	        entregasDTO,
+	        entregas.getNumber(),
+	        entregas.getTotalPages(),
+	        entregas.getTotalElements()
+	    );
+	}
+	
+	public EntregaRespostaPaginaDTO listarPrevisaoEntregaPorTipo(String tipoEquipamento, LocalDate inicio,
+			LocalDate fim, Pageable paginacao) {
+		validarIntervaloDatas(inicio, fim);
+
+	    TipoEquipamento tipo = tipoEquipamentoRepository
+	        .findByNomeIgnoreCase(tipoEquipamento)
+	        .orElseThrow(() -> new TipoEquipamentoNaoEncontradoException("Tipo de equipamento '" + tipoEquipamento + "' não encontrado."));
+
+	    Page<Entrega> entregas = entregaRepository.findEntregasPorTipoEquipamento(tipo, inicio, fim, paginacao);
+
+	    List<EntregaRespostaDTO> entregasDTO = entregas.stream()
+	        .map(this::converterParaEntregaRespostaDTO)
+	        .map(dto -> {
+	            List<EquipamentoEntregaDTO> filtrados = dto.equipamentos().stream()
+	                .filter(e -> e.tipoEquipamento().equalsIgnoreCase(tipo.getNome()))
+	                .collect(Collectors.toList());
+	            return new EntregaRespostaDTO(
+	                dto.id(), dto.dataSolicitacao(), dto.dataPrevisaoEntrega(),
+	                dto.dataEntrega(), dto.status(), filtrados);
+	        })
+	        .filter(dto -> !dto.equipamentos().isEmpty())
+	        .collect(Collectors.toList());
+
+	    long totalSolicitados = entregaRepository.contarTotalPorTipo(tipo, inicio, fim);
+	    long totalEntregues = entregaRepository.contarEntreguesPorTipo(tipo, inicio, fim);
+	    long totalPendentes = totalSolicitados - totalEntregues;
+
+	    return new EntregaRespostaPaginaDTO(
+	        totalSolicitados,
+	        totalEntregues,
+	        totalPendentes,
+	        entregasDTO,
+	        entregas.getNumber(),
+	        entregas.getTotalPages(),
+	        entregas.getTotalElements()
+	    );
 	}
 
 	private EntregaRespostaDTO converterParaEntregaRespostaDTO(Entrega entrega) {
