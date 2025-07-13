@@ -11,22 +11,22 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import br.com.raroacademy.projetofinal.model.entregas.Entrega;
+import feign.Param;
 
 @Repository
 public interface EntregaRepository extends JpaRepository<Entrega, Long> {
-	
-	@Query("SELECT DISTINCT e FROM Entrega e "
-			+ "LEFT JOIN FETCH e.equipamentos eq "
-			+ "LEFT JOIN FETCH eq.especificacoes")
-	List<Entrega> findAllComEquipamentosEEspecificacoes();
-
-	@EntityGraph(attributePaths = {"equipamentos", "equipamentos.especificacoes"})
-	@Query("SELECT e FROM Entrega e")
-	Page<Entrega> findAllComEquipamentos(Pageable pageable);
 	
 	@EntityGraph(attributePaths = {"equipamentos", "equipamentos.especificacoes"})
     Page<Entrega> findAll(Pageable pageable);
 
 	@EntityGraph(attributePaths = {"equipamentos", "equipamentos.tipoEquipamento", "equipamentos.especificacoes"})
 	Page<Entrega> findByDataSolicitacaoBetween(LocalDate inicio, LocalDate fim, Pageable pageable);
+	
+	@Query("SELECT DISTINCT e FROM Entrega e " +
+		       "JOIN FETCH e.equipamentos eq " +
+		       "JOIN FETCH eq.especificacoes espec " +
+		       "WHERE e.dataPrevisaoEntrega BETWEEN :inicio AND :fim " +
+		       "AND eq.entregue = false")
+	List<Entrega> findEntregasComEquipamentosPendentes(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
+
 }

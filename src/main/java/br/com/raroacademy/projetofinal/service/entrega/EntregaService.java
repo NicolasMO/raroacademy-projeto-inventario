@@ -33,156 +33,173 @@ import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRep
 
 @Service
 public class EntregaService {
-	
+
 	@Autowired
-    private EntregaRepository entregaRepository;
+	private EntregaRepository entregaRepository;
 
-    @Autowired
-    private TipoEquipamentoRepository tipoEquipamentoRepository;
-    
-    @Autowired
-    private EspecificacaoRepository especificacaoRepository;
-    
-    @Autowired
-    private EquipamentoEntregaRepository equipamentoEntregaRepository;
-    
-    @Autowired
-    private EquipamentoRepository equipamentoRepository;
-    
-    public void solicitarEntrega(EntregaRequisicaoDTO dto) {
-    	Entrega entrega = new Entrega();
-    	entrega.setDataSolicitacao(dto.dataSolicitacao());
-    	entrega.setStatus(STATUS_ENTREGA.SOLICITADO);
-    	entrega.setDataPrevisaoEntrega(dto.dataSolicitacao().plusDays(7));
-    	
-    	Set<EquipamentoEntrega> equipamentos = new HashSet<>();
-    	
-    	for (EquipamentoEntregaDTO equipDTO : dto.equipamentos()) {
-    		TipoEquipamento tipoEquipamento = tipoEquipamentoRepository
-    				.findByNomeIgnoreCase(equipDTO.tipoEquipamento())
-    				.orElseThrow(() -> new TipoEquipamentoNaoEncontradoException(null));
-    		
-    		EquipamentoEntrega equipamentoEntrega = new EquipamentoEntrega();
-            equipamentoEntrega.setEntrega(entrega);
-            equipamentoEntrega.setModelo(equipDTO.modelo());
-            equipamentoEntrega.setMarca(equipDTO.marca());
-            equipamentoEntrega.setTipoEquipamento(tipoEquipamento);
-            equipamentoEntrega.setEntregue(false);
-            
-            Set<EquipamentoEntregaEspecificacao> especificacoes = equipDTO.especificacoes().stream()
-            	    .map(especDTO -> {
-            	        Especificacao especExistente = especificacaoRepository
-            	            .findByDescricaoIgnoreCaseAndValorIgnoreCase(especDTO.descricao(), especDTO.valor())
-            	            .orElseThrow(() -> new EspecificacaoNaoEncontradaException("Especificação '" + especDTO.descricao() + ": " + especDTO.valor() + "' não encontrada."));
+	@Autowired
+	private TipoEquipamentoRepository tipoEquipamentoRepository;
 
-            	        EquipamentoEntregaEspecificacao espec = new EquipamentoEntregaEspecificacao();
-            	        espec.setDescricao(especExistente.getDescricao());
-            	        espec.setValor(especExistente.getValor());
-            	        espec.setEquipamentoEntrega(equipamentoEntrega);
-            	        return espec;
-            	    }).collect(Collectors.toSet());
-            
-            equipamentoEntrega.setEspecificacoes(especificacoes);
+	@Autowired
+	private EspecificacaoRepository especificacaoRepository;
 
-            equipamentos.add(equipamentoEntrega);
-    	}
-    	
-    	entrega.setEquipamentos(equipamentos);
+	@Autowired
+	private EquipamentoEntregaRepository equipamentoEntregaRepository;
 
-        entregaRepository.save(entrega);
-    }
-    
-    public List<EntregaRespostaDTO> listarTodasEntregas() {
-        List<Entrega> entregas = entregaRepository.findAll();
+	@Autowired
+	private EquipamentoRepository equipamentoRepository;
 
-        return entregas.stream().map(entrega -> new EntregaRespostaDTO(
-                entrega.getId(),
-                entrega.getDataSolicitacao(),
-                entrega.getDataPrevisaoEntrega(),
-                entrega.getDataEntrega(),
-                entrega.getStatus().name(),
-                entrega.getEquipamentos().stream().map(equip -> new EquipamentoEntregaDTO(
-                        equip.getModelo(),
-                        equip.getMarca(),
-                        equip.getTipoEquipamento().getNome(),
-                        equip.isEntregue(),
-                        equip.getEspecificacoes().stream().map(espec -> new EquipamentoEntregaEspecificacaoDTO(
-                                espec.getDescricao(),
-                                espec.getValor()
-                        )).collect(Collectors.toList())
-                )).collect(Collectors.toList())
-        )).collect(Collectors.toList());
-    }
+	public void solicitarEntrega(EntregaRequisicaoDTO dto) {
+		Entrega entrega = new Entrega();
+		entrega.setDataSolicitacao(dto.dataSolicitacao());
+		entrega.setStatus(STATUS_ENTREGA.SOLICITADO);
+		entrega.setDataPrevisaoEntrega(dto.dataSolicitacao().plusDays(7));
 
-    public Page<EntregaRespostaDTO> listarEntregasPorPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {
-    	if (ChronoUnit.DAYS.between(inicio, fim) > 90) {
-            throw new IllegalArgumentException("O intervalo de datas não pode ser maior que 90 dias.");
-        }
+		Set<EquipamentoEntrega> equipamentos = new HashSet<>();
 
-        Page<Entrega> pagina = entregaRepository
-            .findByDataSolicitacaoBetween(inicio, fim, pageable);
-        
-        if (pagina.isEmpty()) {
-            throw new NenhumaEntregaEncontradaException("Não há entregas no período informado.");
-        }
+		for (EquipamentoEntregaDTO equipDTO : dto.equipamentos()) {
+			TipoEquipamento tipoEquipamento = tipoEquipamentoRepository.findByNomeIgnoreCase(equipDTO.tipoEquipamento())
+					.orElseThrow(() -> new TipoEquipamentoNaoEncontradoException(null));
 
-        return pagina.map(entrega -> new EntregaRespostaDTO(
-            entrega.getId(),
-            entrega.getDataSolicitacao(),
-            entrega.getDataPrevisaoEntrega(),
-            entrega.getDataEntrega(),
-            entrega.getStatus().name(),
-            entrega.getEquipamentos().stream().map(equip -> new EquipamentoEntregaDTO(
-                equip.getModelo(),
-                equip.getMarca(),
-                equip.getTipoEquipamento().getNome(),
-                equip.isEntregue(),
-                equip.getEspecificacoes().stream().map(espec -> new EquipamentoEntregaEspecificacaoDTO(
-                    espec.getDescricao(), espec.getValor()
-                )).collect(Collectors.toList())
-            )).collect(Collectors.toList())
-        ));
-    }
-    /*
-    @Transactional
-    public void confirmarEntrega(EntregaConfirmarEquipamentoDTO dto) {
-        EquipamentoEntrega equipamentoEntrega = equipamentoEntregaRepository.findById(dto.idEquipamentoEntrega())
-            .orElseThrow(() -> new EntityNotFoundException("Equipamento não encontrado na entrega"));
+			EquipamentoEntrega equipamentoEntrega = new EquipamentoEntrega();
+			equipamentoEntrega.setEntrega(entrega);
+			equipamentoEntrega.setModelo(equipDTO.modelo());
+			equipamentoEntrega.setMarca(equipDTO.marca());
+			equipamentoEntrega.setTipoEquipamento(tipoEquipamento);
+			equipamentoEntrega.setEntregue(false);
 
-        if (equipamentoEntrega.isEntregue()) {
-            throw new BusinessException("Este equipamento já foi entregue");
-        }
+			Set<EquipamentoEntregaEspecificacao> especificacoes = equipDTO.especificacoes().stream().map(especDTO -> {
+				Especificacao especExistente = especificacaoRepository
+						.findByDescricaoIgnoreCaseAndValorIgnoreCase(especDTO.descricao(), especDTO.valor())
+						.orElseThrow(() -> new EspecificacaoNaoEncontradaException("Especificação '"
+								+ especDTO.descricao() 
+								+ ": " 
+								+ especDTO.valor() 
+								+ "' não encontrada."));
 
-        // Criar novo equipamento com número de série
-        Equipamento equipamento = new Equipamento();
-        equipamento.setNumeroSerie(dto.numeroSerie());
-        equipamento.setMarca(equipamentoEntrega.getMarca());
-        equipamento.setModelo(equipamentoEntrega.getModelo());
-        equipamento.setTipoEquipamento(equipamentoEntrega.getTipoEquipamento());
-        equipamento.setStatus(STATUS_EQUIPAMENTO.DISPONIVEL); // seu enum
-        equipamento.setDataAquisicao(LocalDate.now());
+				EquipamentoEntregaEspecificacao espec = new EquipamentoEntregaEspecificacao();
+				espec.setDescricao(especExistente.getDescricao());
+				espec.setValor(especExistente.getValor());
+				espec.setEquipamentoEntrega(equipamentoEntrega);
+				return espec;
+			}).collect(Collectors.toSet());
 
-        equipamentoRepository.save(equipamento);
+			equipamentoEntrega.setEspecificacoes(especificacoes);
 
-        // Salvar as especificações
-        for (EquipamentoEntregaEspecificacao especEntrega : equipamentoEntrega.getEspecificacoes()) {
-            Especificacao espec = especificacaoRepository
-                .findByDescricaoIgnoreCaseAndValorIgnoreCase(
-                    especEntrega.getDescricao(),
-                    especEntrega.getValor()
-                )
-                .orElseThrow(() -> new BusinessException("Especificação não encontrada"));
+			equipamentos.add(equipamentoEntrega);
+		}
 
-            EquipamentoEspecificacao equipamentoEspec = new EquipamentoEspecificacao();
-            equipamentoEspec.setEquipamento(equipamento);
-            equipamentoEspec.setEspecificacao(espec);
+		entrega.setEquipamentos(equipamentos);
 
-            equipamentoEspecificacaoRepository.save(equipamentoEspec);
-        }
+		entregaRepository.save(entrega);
+	}
 
-        // Atualiza como entregue
-        equipamentoEntrega.setEntregue(true);
-        equipamentoEntregaRepository.save(equipamentoEntrega);
-    }
-	*/
+	public List<EntregaRespostaDTO> listarTodasEntregas() {
+		List<Entrega> entregas = entregaRepository.findAll();
+
+		return entregas.stream()
+				.map(entrega -> new EntregaRespostaDTO(entrega.getId(), entrega.getDataSolicitacao(),
+						entrega.getDataPrevisaoEntrega(), entrega.getDataEntrega(), entrega.getStatus().name(),
+						entrega.getEquipamentos().stream().map(
+								equip -> new EquipamentoEntregaDTO(
+										equip.getModelo(),
+										equip.getMarca(), 
+										equip.getTipoEquipamento().getNome(), 
+										equip.isEntregue(),
+										equip.getEspecificacoes().stream()
+											.map(espec -> new EquipamentoEntregaEspecificacaoDTO(espec.getDescricao(),
+													espec.getValor()))
+											.collect(Collectors.toList())))
+									.collect(Collectors.toList())))
+				.collect(Collectors.toList());
+	}
+
+	public Page<EntregaRespostaDTO> listarEntregasPorPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {
+		if (ChronoUnit.DAYS.between(inicio, fim) > 90) {
+			throw new IllegalArgumentException("O intervalo de datas não pode ser maior que 90 dias.");
+		}
+
+		Page<Entrega> pagina = entregaRepository.findByDataSolicitacaoBetween(inicio, fim, pageable);
+
+		if (pagina.isEmpty()) {
+			throw new NenhumaEntregaEncontradaException("Não há entregas no período informado.");
+		}
+
+		return pagina
+				.map(entrega -> new EntregaRespostaDTO(entrega.getId(), entrega.getDataSolicitacao(),
+						entrega.getDataPrevisaoEntrega(), entrega.getDataEntrega(), entrega.getStatus().name(),
+						entrega.getEquipamentos().stream().map(
+								equip -> new EquipamentoEntregaDTO(
+										equip.getModelo(),
+										equip.getMarca(), 
+										equip.getTipoEquipamento().getNome(), 
+										equip.isEntregue(),
+										equip.getEspecificacoes().stream()
+											.map(espec -> new EquipamentoEntregaEspecificacaoDTO(espec.getDescricao(),
+													espec.getValor()))
+											.collect(Collectors.toList())))
+									.collect(Collectors.toList())));
+	}
+
+	public List<EntregaRespostaDTO> listarPrevisaoEntrega(LocalDate inicio, LocalDate fim) {
+		validarIntervaloDatas(inicio, fim);
+
+		List<Entrega> entregas = entregaRepository.findEntregasComEquipamentosPendentes(inicio, fim);
+
+		List<EntregaRespostaDTO> resultado = entregas.stream()
+		        .map(this::converterParaEntregaRespostaDTO)
+		        .filter(entregaDTO -> !entregaDTO.equipamentos().isEmpty())
+		        .collect(Collectors.toList());
+
+		    if (resultado.isEmpty()) {
+		        throw new IllegalArgumentException("Não foram encontradas entregas com equipamentos pendentes no período informado.");
+		    }
+
+		    return resultado;
+	}
+
+	private EntregaRespostaDTO converterParaEntregaRespostaDTO(Entrega entrega) {
+		List<EquipamentoEntregaDTO> equipamentosPendentes = entrega.getEquipamentos().stream()
+				.map(this::converterParaEquipamentoEntregaDTO)
+				.collect(Collectors.toList());
+
+		return new EntregaRespostaDTO(
+				entrega.getId(), 
+				entrega.getDataSolicitacao(), 
+				entrega.getDataPrevisaoEntrega(),
+				entrega.getDataEntrega(), 
+				entrega.getStatus().name(), 
+				equipamentosPendentes);
+	}
+
+	private EquipamentoEntregaDTO converterParaEquipamentoEntregaDTO(EquipamentoEntrega equip) {
+		List<EquipamentoEntregaEspecificacaoDTO> especificacoesDTO = equip.getEspecificacoes().stream()
+				.map(this::converterParaEquipamentoEntregaEspecificacaoDTO).collect(Collectors.toList());
+
+		return new EquipamentoEntregaDTO(
+				equip.getModelo(), 
+				equip.getMarca(), 
+				equip.getTipoEquipamento().getNome(),
+				equip.isEntregue(), 
+				especificacoesDTO);
+	}
+
+	private EquipamentoEntregaEspecificacaoDTO converterParaEquipamentoEntregaEspecificacaoDTO(
+			EquipamentoEntregaEspecificacao espec) {
+		return new EquipamentoEntregaEspecificacaoDTO(espec.getDescricao(), espec.getValor());
+	}
+	
+	private void validarIntervaloDatas(LocalDate inicio, LocalDate fim) {
+	    if (inicio == null || fim == null) {
+	        throw new IllegalArgumentException("Datas de início e fim devem ser informadas.");
+	    }
+	    if (fim.isBefore(inicio)) {
+	        throw new IllegalArgumentException("Data de fim não pode ser anterior à data de início.");
+	    }
+	    long dias = ChronoUnit.DAYS.between(inicio, fim);
+	    if (dias > 90) {
+	        throw new IllegalArgumentException("O intervalo máximo permitido é de 90 dias.");
+	    }
+	}
+
 }

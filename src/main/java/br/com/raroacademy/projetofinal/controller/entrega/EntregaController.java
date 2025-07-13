@@ -41,13 +41,24 @@ public class EntregaController {
         return ResponseEntity.ok(entregas);
     }
     
-    @GetMapping("/filtrar")
+    @GetMapping("/periodo")
     public ResponseEntity<Page<EntregaRespostaDTO>> listarEntregasPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
             @PageableDefault(size = 10, sort = "dataSolicitacao", direction = Sort.Direction.DESC) Pageable pageable) {
 
         Page<EntregaRespostaDTO> resultado = entregaService.listarEntregasPorPeriodo(inicio, fim, pageable);
+        return ResponseEntity.ok(resultado);
+    }
+    
+    @GetMapping("/previsao")
+    public ResponseEntity<List<EntregaRespostaDTO>> listarPrevisaoEntrega(
+            @RequestParam LocalDate inicio,
+            @RequestParam LocalDate fim) {
+        List<EntregaRespostaDTO> resultado = entregaService.listarPrevisaoEntrega(inicio, fim);
+        if (resultado.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
         return ResponseEntity.ok(resultado);
     }
 }
