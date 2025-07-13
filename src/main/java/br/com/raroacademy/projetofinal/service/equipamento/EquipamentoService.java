@@ -86,7 +86,7 @@ public class EquipamentoService {
         		.map(this::mapearParaDTO);
     }
     
-    public EquipamentoRespostaDTO atualizar(String numeroSerie, EquipamentoAtualizarDTO dto) {
+    public EquipamentoRespostaDTO atualizar(String numeroSerie, EquipamentoAtualizarDTO dto, STATUS_EQUIPAMENTO status) {
         Equipamento equipamento = buscarEquipamentoPorNumSerie(numeroSerie);
 
         TipoEquipamento tipo = buscarTipoPorId(dto.tipoEquipamentoId());
@@ -101,6 +101,7 @@ public class EquipamentoService {
         equipamento.setMarca(dto.marca());
         equipamento.setTipoEquipamento(tipo);
         equipamento.setEspecificacoes(especificacoes);
+        equipamento.setStatus(status);
 
         Equipamento atualizado = equipamentoRepository.save(equipamento);
 
