@@ -22,6 +22,10 @@ public class ServicoDetalhesDoUsuario implements UserDetailsService {
         Usuario usuario = usuarios.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuário com e-mail '" + email + "' não encontrado."));
 
-        return null;
+        return User.builder()
+                .username(usuario.getEmail())
+                .password(usuario.getSenha())
+                .roles("USUARIO")
+                .build();
     }
 }
