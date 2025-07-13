@@ -39,6 +39,11 @@ public class AutenticacaoController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new LoginRespostaDTO("Conta ainda não confirmada."));
         }
 
+        if (request.getUserPrincipal() != null) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(new LoginRespostaDTO("Usuário já está autenticado."));
+        }
+
         request.getSession(true);
         request.login(dadosLogin.email(), dadosLogin.senha());
 
