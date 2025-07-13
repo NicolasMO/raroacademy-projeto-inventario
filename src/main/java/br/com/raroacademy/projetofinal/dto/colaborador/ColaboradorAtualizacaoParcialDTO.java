@@ -8,11 +8,13 @@ import java.sql.Date;
 
 public record ColaboradorAtualizacaoParcialDTO(
 
+        @Pattern(regexp = "^[A-Za-zÀ-ÿ\\s]+$", message = "O nome deve conter apenas letras e espaços.")
         String nome,
         @Email
         String email,
-        @CPF
+        @CPF(message = "CPF inválido. Insira o CPF valido e sem pontuação,")
         String cpf,
+        @Pattern(regexp = "^[A-Za-zÀ-ÿ\\s]+$", message = "O cargo deve conter apenas letras e espaços.")
         String cargo,
 
         @Pattern(

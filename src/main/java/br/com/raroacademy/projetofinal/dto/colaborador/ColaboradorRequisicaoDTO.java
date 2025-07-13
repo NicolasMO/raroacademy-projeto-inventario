@@ -10,6 +10,7 @@ public record ColaboradorRequisicaoDTO(
 
         @NotBlank(message = "O nome é obrigatório.")
         @NotNull(message = "nome não pode ser nulo!")
+        @Pattern(regexp = "^[A-Za-zÀ-ÿ\\s]+$", message = "O nome deve conter apenas letras e espaços.")
         @Size(max = 150, message = "O nome deve ter no máximo 150 caracteres.")
         String nome,
 
@@ -18,10 +19,11 @@ public record ColaboradorRequisicaoDTO(
         String email,
 
         @NotBlank(message = "O CPF é obrigatório.")
-        @CPF(message = "CPF inválido. Insira o CPF sem pontuação")
+        @CPF(message = "CPF inválido. Insira o CPF valido e sem pontuação,")
         String cpf,
 
         @NotBlank(message = "O cargo é obrigatório.")
+        @Pattern(regexp = "^[A-Za-zÀ-ÿ\\s]+$", message = "O cargo deve conter apenas letras e espaços.")
         String cargo,
 
         @NotBlank(message = "O telefone é obrigatório.")
@@ -39,4 +41,5 @@ public record ColaboradorRequisicaoDTO(
         Date data_admissao,
 
         Date data_demissao
+
 ) {}

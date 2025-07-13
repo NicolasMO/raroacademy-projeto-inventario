@@ -42,7 +42,7 @@ public class Colaborador {
     @Column(name = "data_demissao")
     private Date data_demissao;
 
-    @Column(name = "status_ativo")
+    @Column(name = "status_ativo", nullable = false)
     private Boolean statusAtivo;
 
     @OneToOne(mappedBy = "colaborador", cascade = CascadeType.ALL, orphanRemoval = true)

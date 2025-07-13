@@ -75,6 +75,7 @@ public class ColaboradorService {
         colaborador.setTelefone(reqDTO.telefone());
         colaborador.setData_admissao(reqDTO.data_admissao());
         colaborador.setData_demissao(reqDTO.data_demissao());
+        colaborador.setStatusAtivo(true);
 
         EnderecoColaborador endereco = new EnderecoColaborador();
         endereco.setCep(cepLimpo);
@@ -263,6 +264,24 @@ public class ColaboradorService {
                     colaborador.getData_demissao(), enderecoDTO
             );
         });
+    }
+
+    @Transactional
+    public void desativarColaborador(Long id) {
+        Colaborador colaborador = colaboradorRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador com ID " + id + " não encontrado."));
+
+        colaborador.setStatusAtivo(false); //Desativa o colaborador
+        colaboradorRepository.save(colaborador);
+    }
+
+    @Transactional
+    public void ativarColaborador(Long id) {
+        Colaborador colaborador = colaboradorRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador com ID " + id + " não encontrado."));
+
+        colaborador.setStatusAtivo(true); // ativar o colaborador
+        colaboradorRepository.save(colaborador);
     }
 
 
