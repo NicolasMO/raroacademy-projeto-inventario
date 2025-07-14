@@ -1,5 +1,10 @@
 package br.com.raroacademy.projetofinal.controller.equipamento;
 
+import br.com.raroacademy.projetofinal.config.usuario.ConfiguracaoSeguranca;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -24,17 +29,27 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/tipos-equipamentos")
+@Tag(name = "TipoEquipamentoController", description = "Controlador para as operações de CRUD do tipo do equipamento")
+@SecurityRequirement(name = ConfiguracaoSeguranca.SECURITY)
 public class TipoEquipamentoController {
 
 	@Autowired
     private TipoEquipamentoService tipoEquipamentoService;
 	
 	@GetMapping("/{id}")
+    @Operation(summary = "Busca um tipo de equipamento", description = "Método para retornar um tipo de equipamento do sistema")
+    @ApiResponse(responseCode = "201", description = "Tipo retornado com sucesso")
+    @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<TipoEquipamentoRespostaDTO> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(tipoEquipamentoService.buscarPorId(id));
     }
 	
 	@GetMapping
+    @Operation(summary = "Busca tipos de equipamento de forma paginada", description = "Método para retornar um tipo de equipamento do sistema com paginação")
+    @ApiResponse(responseCode = "201", description = "Tipos retornados com sucesso")
+    @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<TipoEquipamentoRespostaDTO>> listarPaginado(
         @RequestParam(defaultValue = "0") int pagina,
         @RequestParam(defaultValue = "10") int tamanho
@@ -46,24 +61,40 @@ public class TipoEquipamentoController {
     }
 
     @PostMapping
+    @Operation(summary = "Busca tipos de equipamento", description = "Método para retornar um tipo de equipamento do sistema")
+    @ApiResponse(responseCode = "201", description = "Tipo cadastrado com sucesso")
+    @ApiResponse(responseCode = "400", description = "Tipo já cadastrado")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> cadastrar(@Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
         tipoEquipamentoService.criar(dto);
         return ResponseEntity.ok("Tipo de Equipamento cadastrado com sucesso!");
     }
     
     @PutMapping("/{id}")
+    @Operation(summary = "Altera um tipo de equipamento", description = "Método para alterar um tipo de equipamento no sistema")
+    @ApiResponse(responseCode = "201", description = "Tipo alterado com sucesso")
+    @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> atualizar(@PathVariable Long id, @Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
         tipoEquipamentoService.atualizar(id, dto);
         return ResponseEntity.ok("Tipo de Equipamento atualizado com sucesso!");
     }
     
     @PatchMapping("/{id}/estoque-minimo")
+    @Operation(summary = "Altera o estoque mínimo de um tipo de equipamento", description = "Método para alterar o estoque mínimo de um tipo de equipamento no sistema")
+    @ApiResponse(responseCode = "201", description = "Estoque mínimo alterado com sucesso")
+    @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> atualizarEstoqueMinimo(@PathVariable Long id, @RequestBody @Valid AtualizarEstoqueMinimoDTO dto) {
         tipoEquipamentoService.atualizarEstoqueMinimo(id, dto);
         return ResponseEntity.ok("Estoque mínimo atualizado com sucesso!");
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Deleta um tipo de equipamento", description = "Método para deletar um tipo de equipamento no sistema")
+    @ApiResponse(responseCode = "201", description = "Tipo deletado com sucesso")
+    @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> deletar(@PathVariable Long id) {
         tipoEquipamentoService.deletar(id);
         return ResponseEntity.ok("Tipo de Equipamento excluído com sucesso!");
