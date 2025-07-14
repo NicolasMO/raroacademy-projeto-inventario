@@ -42,4 +42,28 @@ public class ParametroService {
     public List<Parametro> listar() {
         return repositorio.findAll();
     }
+
+    public void atualizar(Long id, ParametroDTO dto) {
+        Parametro parametro = repositorio.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado."));
+
+        parametro.setTempoMedioReposicaoDias(dto.tempoMedioReposicaoDias());
+        parametro.setTempoMedioConsumoEstoqueDias(dto.tempoMedioConsumoEstoqueDias());
+        parametro.setTaxaMediaDefeituososPercentual(dto.taxaMediaDefeituososPercentual());
+
+        parametro.getTemposEnvio().clear();
+
+        List<TempoEnvioPorRegiao> novosTempos = new ArrayList<>();
+        for (TempoEnvioRegiaoDTO t : dto.temposEnvio()) {
+            TempoEnvioPorRegiao tempo = new TempoEnvioPorRegiao();
+            tempo.setRegiao(t.regiao());
+            tempo.setTempoEnvioDias(t.tempoEnvioDias());
+            tempo.setParametro(parametro);
+            novosTempos.add(tempo);
+        }
+
+        parametro.getTemposEnvio().addAll(novosTempos);
+
+        repositorio.save(parametro);
+    }
 }
