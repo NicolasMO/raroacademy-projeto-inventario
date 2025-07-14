@@ -20,6 +20,7 @@ public record ColaboradorRequisicaoDTO(
 
         @NotBlank(message = "O CPF é obrigatório.")
         @CPF(message = "CPF inválido. Insira o CPF valido e sem pontuação,")
+        @Size(max = 11, message = "O CPF sem pontuação deve ter 11 números", min = 11)
         String cpf,
 
         @NotBlank(message = "O cargo é obrigatório.")
@@ -39,7 +40,7 @@ public record ColaboradorRequisicaoDTO(
 
         @NotNull(message = "A data de admissão é obrigatória.")
         Date data_admissao,
-
+        @NotNull(message = "a data de demissão é obrigatória.")
         Date data_demissao
 
 ) {}
