@@ -33,4 +33,10 @@ public class ParametroController {
         service.atualizar(id, dto);
         return ResponseEntity.ok("Parâmetro atualizado com sucesso.");
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletar(@PathVariable Long id) {
+        service.deletar(id);
+        return ResponseEntity.ok("Parâmetro removido com sucesso.");
+    }
 }
