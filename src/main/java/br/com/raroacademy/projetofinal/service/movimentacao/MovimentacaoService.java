@@ -1,7 +1,6 @@
 package br.com.raroacademy.projetofinal.service.movimentacao;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.movimentacao.*;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
@@ -18,8 +17,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
-import java.util.List;
 
 @Service
 public class MovimentacaoService {
@@ -74,29 +71,29 @@ public class MovimentacaoService {
         movimentacaoRepository.save(movimentacao);
     }
 
-    public void atualizaDataEnvio(Long id, MovimentacaoAtualizarEnvioDTO dto) {
+    public void atualizaDataEnvio(Long id, MovimentacaoAtualizarDatasDTO dto) {
         Movimentacao movimentacao = movimentacaoRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada"));
 
-        movimentacao.setDataEnvio(dto.dataEnvio());
+        movimentacao.setDataEnvio(dto.data());
 
         movimentacaoRepository.save(movimentacao);
     }
 
-    public void atualizaDataEntrega(Long id, MovimentacaoAtualizarEntregaDTO dto) {
+    public void atualizaDataEntrega(Long id, MovimentacaoAtualizarDatasDTO dto) {
         Movimentacao movimentacao = movimentacaoRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada"));
 
-        movimentacao.setDataEntrega(dto.dataEntrega());
+        movimentacao.setDataEntrega(dto.data());
 
         movimentacaoRepository.save(movimentacao);
     }
 
-    public void atualizaDataDevolucao(Long id, MovimentacaoAtualizarDevolucaoDTO dto) {
+    public void atualizaDataDevolucao(Long id, MovimentacaoAtualizarDatasDTO dto) {
         Movimentacao movimentacao = movimentacaoRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada"));
 
-        movimentacao.setDataDevolucao(dto.dataDevolucao());
+        movimentacao.setDataDevolucao(dto.data());
 
         movimentacaoRepository.save(movimentacao);
     }

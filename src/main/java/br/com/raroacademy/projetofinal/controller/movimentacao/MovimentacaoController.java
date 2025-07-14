@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/movimentacao")
 @RequiredArgsConstructor
-@Tag(name = "movimentacao", description = "Controlador para a movimentação de equipamento para colaboradores")
+@Tag(name = "MovimentacaoController", description = "Controlador para a movimentação de equipamento para colaboradores")
 @SecurityRequirement(name = ConfiguracaoSeguranca.SECURITY)
 public class MovimentacaoController {
 
@@ -62,7 +62,7 @@ public class MovimentacaoController {
     @ApiResponse(responseCode = "200", description = "Movimentação alterada com sucesso")
     @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> atualizarDataEnvio(@PathVariable Long id, @Valid @RequestBody MovimentacaoAtualizarEnvioDTO dto) {
+    public ResponseEntity<String> atualizarDataEnvio(@PathVariable Long id, @Valid @RequestBody MovimentacaoAtualizarDatasDTO dto) {
         movimentacaoService.atualizaDataEnvio(id, dto);
         return ResponseEntity.ok("Data de envio alterada com sucesso");
     }
@@ -72,7 +72,7 @@ public class MovimentacaoController {
     @ApiResponse(responseCode = "200", description = "Movimentação alterada com sucesso")
     @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> atualizarDataEntrega(@PathVariable Long id, @Valid @RequestBody MovimentacaoAtualizarEntregaDTO dto) {
+    public ResponseEntity<String> atualizarDataEntrega(@PathVariable Long id, @Valid @RequestBody MovimentacaoAtualizarDatasDTO dto) {
         movimentacaoService.atualizaDataEntrega(id, dto);
         return ResponseEntity.ok("Data de entrega alterada com sucesso");
     }
@@ -82,7 +82,7 @@ public class MovimentacaoController {
     @ApiResponse(responseCode = "200", description = "Movimentação alterada com sucesso")
     @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> atualizarDataDevolucao(@PathVariable Long id, @Valid @RequestBody MovimentacaoAtualizarDevolucaoDTO dto) {
+    public ResponseEntity<String> atualizarDataDevolucao(@PathVariable Long id, @Valid @RequestBody MovimentacaoAtualizarDatasDTO dto) {
         movimentacaoService.atualizaDataDevolucao(id, dto);
         return ResponseEntity.ok("Data de devolução alterada com sucesso");
     }

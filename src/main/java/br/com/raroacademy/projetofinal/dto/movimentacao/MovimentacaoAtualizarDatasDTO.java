@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
-public record MovimentacaoAtualizarEnvioDTO(
+public record MovimentacaoAtualizarDatasDTO (
         @NotNull
-        LocalDate dataEnvio
+        LocalDate data
 ) {}
