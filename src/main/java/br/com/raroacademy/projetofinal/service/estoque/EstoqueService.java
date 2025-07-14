@@ -40,9 +40,6 @@ public class EstoqueService {
     @Autowired
     private UsuarioRepositorio usuarioRepositorio;
 
-    @Autowired
-    private TipoEquipamentoRepository tipoEquipamentoRepository;
-
     public List<EstoqueGeralRespostaDTO> obterEstoqueGeral(String tipoEquipamento, List<STATUS_EQUIPAMENTO> status) {
         return estoqueRepository.listarEstoquePorTipoEStatus(tipoEquipamento, status);
     }
