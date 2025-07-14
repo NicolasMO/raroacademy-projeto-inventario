@@ -67,10 +67,10 @@ public interface EntregaRepository extends JpaRepository<Entrega, Long> {
 	                            @Param("inicio") LocalDate inicio,
 	                            @Param("fim") LocalDate fim);
 	
-	@Query("SELECT COUNT(equip) FROM EquipamentoEntrega equip WHERE equip.entrega.dataPrevisaoEntrega BETWEEN :inicio AND :fim")
+	@Query("SELECT COUNT(equip) FROM EquipamentoEntrega equip WHERE equip.entrega.dataSolicitacao BETWEEN :inicio AND :fim")
 	long contarTotalEquipamentosSolicitados(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
 	
-	@Query("SELECT COUNT(equip) FROM EquipamentoEntrega equip WHERE equip.entregue = true AND equip.entrega.dataPrevisaoEntrega BETWEEN :inicio AND :fim")
+	@Query("SELECT COUNT(equip) FROM EquipamentoEntrega equip WHERE equip.entregue = true AND equip.entrega.dataSolicitacao BETWEEN :inicio AND :fim")
 	long contarTotalEquipamentosEntregues(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
 
 	

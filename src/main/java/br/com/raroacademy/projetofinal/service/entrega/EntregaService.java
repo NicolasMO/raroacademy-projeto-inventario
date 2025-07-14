@@ -57,6 +57,13 @@ public class EntregaService {
 	
 	@Autowired
 	private EntregaMapper entregaMapper;
+	
+	public EntregaRespostaDTO buscarPorId(Long id) {
+	    Entrega entrega = entregaRepository.findById(id)
+	        .orElseThrow(() -> new NenhumaEntregaEncontradaException("Entrega com ID " + id + " não encontrada."));
+
+	    return entregaMapper.paraEntregaRespostaDTO(entrega);
+	}
 
 	public void solicitarEntrega(EntregaRequisicaoDTO dto) {
 		Entrega entrega = new Entrega();
@@ -103,7 +110,7 @@ public class EntregaService {
 		entregaRepository.save(entrega);
 	}
 
-	public Page<EntregaRespostaDTO> listarEntregasPorPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {
+	public EntregaRespostaPaginaDTO listarEntregasPorPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {
 		validarIntervaloDatas(inicio, fim);
 
 		Page<Entrega> pagina = entregaRepository.findByDataSolicitacaoBetween(inicio, fim, pageable);
@@ -111,8 +118,24 @@ public class EntregaService {
 		if (pagina.isEmpty()) {
 			throw new NenhumaEntregaEncontradaException("Não há entregas no período informado.");
 		}
+		
+		List<EntregaRespostaDTO> entregasDTO = pagina
+	            .map(entregaMapper::paraEntregaRespostaDTO)
+	            .getContent();
+		
+		long totalSolicitados = entregaRepository.contarTotalEquipamentosSolicitados(inicio, fim);
+	    long totalEntregues = entregaRepository.contarTotalEquipamentosEntregues(inicio, fim);
+	    long totalPendentes = totalSolicitados - totalEntregues;
 
-		return pagina.map(entregaMapper::paraEntregaRespostaDTO);
+	    return entregaRespostaBuilder.montarPagina(
+	            totalSolicitados,
+	            totalEntregues,
+	            totalPendentes,
+	            entregasDTO,
+	            pagina.getNumber(),
+	            pagina.getTotalPages(),
+	            pagina.getTotalElements()
+	    );
 	}
 
 	public EntregaRespostaPaginaDTO listarPrevisaoEntregaPendente(LocalDate inicio, LocalDate fim, Pageable paginacao) {
@@ -122,15 +145,15 @@ public class EntregaService {
 
 	    List<EntregaRespostaDTO> entregasDTO = entregaRespostaBuilder.montarListaComFiltro(
 	    	    entregas.stream(),
-	    	    equip -> !equip.entregue()
+	    	    equipamento -> !equipamento.entregue()
 	    	);
 
 	    if (entregasDTO.isEmpty()) {
 	        throw new IllegalArgumentException("Não foram encontradas entregas com equipamentos pendentes no período informado.");
 	    }
 
-	    long totalSolicitados = entregaRespostaBuilder.contarEquipamentos(entregasDTO);
-	    long totalEntregues = entregaRespostaBuilder.contarEquipamentosFiltrados(entregasDTO, EquipamentoEntregaDTO::entregue);
+	    long totalSolicitados = entregaRepository.contarTotalEquipamentosSolicitados(inicio, fim);
+	    long totalEntregues = entregaRepository.contarTotalEquipamentosEntregues(inicio, fim);
 	    long totalPendentes = totalSolicitados - totalEntregues;
 
 	    return entregaRespostaBuilder.montarPagina(
@@ -156,15 +179,15 @@ public class EntregaService {
 
 	    List<EntregaRespostaDTO> entregasDTO = entregaRespostaBuilder.montarListaComFiltro(
                 entregas.stream(),
-                equip -> equip.tipoEquipamento().equalsIgnoreCase(tipo.getNome())
+                equipamento -> equipamento.tipoEquipamento().equalsIgnoreCase(tipo.getNome())
         );
 	    
 	    if (entregasDTO.isEmpty()) {
             throw new IllegalArgumentException("Não foram encontradas entregas com equipamentos do tipo informado no período.");
         }
 
-	    long totalSolicitados = entregaRepository.contarTotalPorTipo(tipo, inicio, fim);
-	    long totalEntregues = entregaRepository.contarEntreguesPorTipo(tipo, inicio, fim);
+	    long totalSolicitados = entregaRepository.contarTotalEquipamentosSolicitados(inicio, fim);
+	    long totalEntregues = entregaRepository.contarTotalEquipamentosEntregues(inicio, fim);
 	    long totalPendentes = totalSolicitados - totalEntregues;
 
 	    return entregaRespostaBuilder.montarPagina(
@@ -192,12 +215,14 @@ public class EntregaService {
             throw new IllegalArgumentException("Não foram encontradas entregas com equipamentos entregues no período informado.");
         }
 
-        long totalEquipamentos = entregaRespostaBuilder.contarEquipamentos(entregasDTO);
+        long totalSolicitados = entregaRepository.contarTotalEquipamentosSolicitados(inicio, fim);
+        long totalEntregues = entregaRepository.contarTotalEquipamentosEntregues(inicio, fim);
+        long totalPendentes = totalSolicitados - totalEntregues;
 
 	    return entregaRespostaBuilder.montarPagina(
-		    		totalEquipamentos,
-		    		totalEquipamentos,
-		    		0L,
+		    		totalSolicitados,
+		    		totalEntregues,
+		    		totalPendentes,
 		    		entregasDTO,
 		    		entregas.getNumber(),
 		    		entregas.getTotalPages(),
@@ -248,5 +273,6 @@ public class EntregaService {
 
 	    equipamentoRepository.save(equipamento);
 	}
+
 
 }

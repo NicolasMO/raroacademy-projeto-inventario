@@ -3,15 +3,14 @@ package br.com.raroacademy.projetofinal.controller.entrega;
 import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,6 +30,12 @@ public class EntregaController {
 
     @Autowired
     private EntregaService entregaService;
+    
+    @GetMapping("/{id}")
+    public ResponseEntity<EntregaRespostaDTO> buscarPorId(@PathVariable Long id) {
+        EntregaRespostaDTO resposta = entregaService.buscarPorId(id);
+        return ResponseEntity.ok(resposta);
+    }
 
     @PostMapping
     public ResponseEntity<String> criarEntrega(@RequestBody @Valid EntregaRequisicaoDTO dto) {
@@ -42,13 +47,16 @@ public class EntregaController {
      * 	Lista entregas que tiveram data de solicitação entre determinado periodo
      */
     @GetMapping("/periodo")
-    public ResponseEntity<Page<EntregaRespostaDTO>> listarEntregasPorPeriodo(
+    public ResponseEntity<EntregaRespostaPaginaDTO> listarEntregasPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
-            @PageableDefault(size = 10, sort = "dataSolicitacao", direction = Sort.Direction.ASC) Pageable pageable) {
-
-        Page<EntregaRespostaDTO> resultado = entregaService.listarEntregasPorPeriodo(inicio, fim, pageable);
-        return ResponseEntity.ok(resultado);
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+            ) 
+    {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "dataSolicitacao"));
+        EntregaRespostaPaginaDTO resposta = entregaService.listarEntregasPorPeriodo(inicio, fim, pageable);
+        return ResponseEntity.ok(resposta);
     }
     
     
@@ -56,7 +64,7 @@ public class EntregaController {
      * 	Lista os equipamentos que tem previsão de entrega entre determinado periodo
      */
     @GetMapping("/previsao/pendente")
-    public EntregaRespostaPaginaDTO listarPendentesPorDataPrevisaoEntrega(
+    public ResponseEntity<EntregaRespostaPaginaDTO> listarPendentesPorDataPrevisaoEntrega(
             @RequestParam LocalDate inicio,
             @RequestParam LocalDate fim,
             @RequestParam(defaultValue = "0") int page,
@@ -64,7 +72,8 @@ public class EntregaController {
             ) 
     {     
         Pageable pageable = PageRequest.of(page, size);
-        return entregaService.listarPrevisaoEntregaPendente(inicio, fim, pageable);
+        EntregaRespostaPaginaDTO resposta = entregaService.listarPrevisaoEntregaPendente(inicio, fim, pageable);
+        return ResponseEntity.ok(resposta);
     }
     
     /*
