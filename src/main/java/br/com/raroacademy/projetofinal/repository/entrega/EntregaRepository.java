@@ -1,6 +1,7 @@
 package br.com.raroacademy.projetofinal.repository.entrega;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -10,6 +11,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import br.com.raroacademy.projetofinal.model.entregas.Entrega;
+import br.com.raroacademy.projetofinal.model.entregas.EquipamentoEntrega;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import feign.Param;
 
@@ -31,6 +33,13 @@ public interface EntregaRepository extends JpaRepository<Entrega, Long> {
 	
 	@Query("SELECT DISTINCT e FROM Entrega e " +
 		       "JOIN FETCH e.equipamentos eq " +
+		       "JOIN FETCH eq.especificacoes espec " +
+		       "WHERE e.dataPrevisaoEntrega BETWEEN :inicio AND :fim " +
+		       "AND eq.entregue = true")
+	Page<Entrega> findEntregasComEquipamentosEntregues(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim, Pageable paginacao);
+	
+	@Query("SELECT DISTINCT e FROM Entrega e " +
+		       "JOIN FETCH e.equipamentos eq " +
 		       "JOIN FETCH eq.tipoEquipamento " +
 		       "JOIN FETCH eq.especificacoes " +
 		       "WHERE e.dataPrevisaoEntrega BETWEEN :inicio AND :fim " +
@@ -39,6 +48,10 @@ public interface EntregaRepository extends JpaRepository<Entrega, Long> {
 	                                             @Param("inicio") LocalDate inicio,
 	                                             @Param("fim") LocalDate fim,
 	                                             Pageable pageable);
+	
+	@Query("SELECT e FROM EquipamentoEntrega e WHERE e.id = :id")
+    Optional<EquipamentoEntrega> buscarEquipamentoEntregaPorId(@Param("id") Long id);
+	
 
 	@Query("SELECT COUNT(eq) FROM EquipamentoEntrega eq " +
 	       "WHERE eq.entrega.dataPrevisaoEntrega BETWEEN :inicio AND :fim " +
@@ -60,4 +73,5 @@ public interface EntregaRepository extends JpaRepository<Entrega, Long> {
 	@Query("SELECT COUNT(equip) FROM EquipamentoEntrega equip WHERE equip.entregue = true AND equip.entrega.dataPrevisaoEntrega BETWEEN :inicio AND :fim")
 	long contarTotalEquipamentosEntregues(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
 
+	
 }

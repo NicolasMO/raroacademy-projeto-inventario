@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public record EntregaRespostaDTO(
-		Long id,
+		Long idEntrega,
 	    LocalDate dataSolicitacao,
 	    LocalDate dataPrevisaoEntrega,
 	    LocalDate dataEntrega,

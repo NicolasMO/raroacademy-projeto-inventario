@@ -5,8 +5,7 @@ import jakarta.validation.constraints.NotNull;
 
 public record EntregaConfirmarEquipamentoDTO(
 		@NotNull
-		@NotBlank
-	    Long idEquipamentoEntrega,
+	    Long idEquipamento,
 	    
 	    @NotNull
 	    @NotBlank

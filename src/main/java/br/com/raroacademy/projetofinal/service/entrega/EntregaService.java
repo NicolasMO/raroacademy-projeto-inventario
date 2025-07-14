@@ -12,24 +12,30 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import br.com.raroacademy.projetofinal.dto.entrega.EntregaConfirmarEquipamentoDTO;
 import br.com.raroacademy.projetofinal.dto.entrega.EntregaRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.entrega.EntregaRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.entrega.EntregaRespostaPaginaDTO;
 import br.com.raroacademy.projetofinal.dto.entrega.EquipamentoEntregaDTO;
-import br.com.raroacademy.projetofinal.dto.entrega.EquipamentoEntregaEspecificacaoDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_ENTREGA;
+import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.exception.entrega.NenhumaEntregaEncontradaException;
+import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoNaoEncontradaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.mapper.entrega.EntregaMapper;
 import br.com.raroacademy.projetofinal.model.entregas.Entrega;
 import br.com.raroacademy.projetofinal.model.entregas.EquipamentoEntrega;
 import br.com.raroacademy.projetofinal.model.entregas.EquipamentoEntregaEspecificacao;
+import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.repository.entrega.EntregaRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
+import br.com.raroacademy.projetofinal.service.builder.entrega.EntregaRespostaBuilder;
+import jakarta.validation.Valid;
 
 @Service
 public class EntregaService {
@@ -39,12 +45,18 @@ public class EntregaService {
 
 	@Autowired
 	private TipoEquipamentoRepository tipoEquipamentoRepository;
+	
+	@Autowired
+	private EquipamentoRepository equipamentoRepository;
 
 	@Autowired
 	private EspecificacaoRepository especificacaoRepository;
 
 	@Autowired
-	private EquipamentoRepository equipamentoRepository;
+	private EntregaRespostaBuilder entregaRespostaBuilder;
+	
+	@Autowired
+	private EntregaMapper entregaMapper;
 
 	public void solicitarEntrega(EntregaRequisicaoDTO dto) {
 		Entrega entrega = new Entrega();
@@ -92,9 +104,7 @@ public class EntregaService {
 	}
 
 	public Page<EntregaRespostaDTO> listarEntregasPorPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {
-		if (ChronoUnit.DAYS.between(inicio, fim) > 90) {
-			throw new IllegalArgumentException("O intervalo de datas não pode ser maior que 90 dias.");
-		}
+		validarIntervaloDatas(inicio, fim);
 
 		Page<Entrega> pagina = entregaRepository.findByDataSolicitacaoBetween(inicio, fim, pageable);
 
@@ -102,52 +112,39 @@ public class EntregaService {
 			throw new NenhumaEntregaEncontradaException("Não há entregas no período informado.");
 		}
 
-		return pagina
-				.map(entrega -> new EntregaRespostaDTO(entrega.getId(), entrega.getDataSolicitacao(),
-						entrega.getDataPrevisaoEntrega(), entrega.getDataEntrega(), entrega.getStatus().name(),
-						entrega.getEquipamentos().stream().map(
-								equip -> new EquipamentoEntregaDTO(
-										equip.getModelo(),
-										equip.getMarca(), 
-										equip.getTipoEquipamento().getNome(), 
-										equip.isEntregue(),
-										equip.getEspecificacoes().stream()
-											.map(espec -> new EquipamentoEntregaEspecificacaoDTO(espec.getDescricao(),
-													espec.getValor()))
-											.collect(Collectors.toList())))
-									.collect(Collectors.toList())));
+		return pagina.map(entregaMapper::paraEntregaRespostaDTO);
 	}
 
-	public EntregaRespostaPaginaDTO listarPrevisaoEntrega(LocalDate inicio, LocalDate fim, Pageable paginacao) {
+	public EntregaRespostaPaginaDTO listarPrevisaoEntregaPendente(LocalDate inicio, LocalDate fim, Pageable paginacao) {
 		validarIntervaloDatas(inicio, fim);
 
 	    Page<Entrega> entregas = entregaRepository.findEntregasComEquipamentosPendentes(inicio, fim, paginacao);
 
-	    List<EntregaRespostaDTO> entregasDTO = entregas.stream()
-	            .map(this::converterParaEntregaRespostaDTO)
-	            .filter(entregaDTO -> !entregaDTO.equipamentos().isEmpty())
-	            .collect(Collectors.toList());
+	    List<EntregaRespostaDTO> entregasDTO = entregaRespostaBuilder.montarListaComFiltro(
+	    	    entregas.stream(),
+	    	    equip -> !equip.entregue()
+	    	);
 
 	    if (entregasDTO.isEmpty()) {
 	        throw new IllegalArgumentException("Não foram encontradas entregas com equipamentos pendentes no período informado.");
 	    }
 
-	    long totalSolicitados = entregaRepository.contarTotalEquipamentosSolicitados(inicio, fim);
-	    long totalEntregues = entregaRepository.contarTotalEquipamentosEntregues(inicio, fim);
+	    long totalSolicitados = entregaRespostaBuilder.contarEquipamentos(entregasDTO);
+	    long totalEntregues = entregaRespostaBuilder.contarEquipamentosFiltrados(entregasDTO, EquipamentoEntregaDTO::entregue);
 	    long totalPendentes = totalSolicitados - totalEntregues;
 
-	    return new EntregaRespostaPaginaDTO(
-	        totalSolicitados,
-	        totalEntregues,
-	        totalPendentes,
-	        entregasDTO,
-	        entregas.getNumber(),
-	        entregas.getTotalPages(),
-	        entregas.getTotalElements()
-	    );
+	    return entregaRespostaBuilder.montarPagina(
+	            totalSolicitados,
+	            totalEntregues,
+	            totalPendentes,
+	            entregasDTO,
+	            entregas.getNumber(),
+	            entregas.getTotalPages(),
+	            entregas.getTotalElements()
+	            );
 	}
 	
-	public EntregaRespostaPaginaDTO listarPrevisaoEntregaPorTipo(String tipoEquipamento, LocalDate inicio,
+	public EntregaRespostaPaginaDTO listarPrevisaaoEntregaPendentePorTipo(String tipoEquipamento, LocalDate inicio,
 			LocalDate fim, Pageable paginacao) {
 		validarIntervaloDatas(inicio, fim);
 
@@ -157,63 +154,55 @@ public class EntregaService {
 
 	    Page<Entrega> entregas = entregaRepository.findEntregasPorTipoEquipamento(tipo, inicio, fim, paginacao);
 
-	    List<EntregaRespostaDTO> entregasDTO = entregas.stream()
-	        .map(this::converterParaEntregaRespostaDTO)
-	        .map(dto -> {
-	            List<EquipamentoEntregaDTO> filtrados = dto.equipamentos().stream()
-	                .filter(e -> e.tipoEquipamento().equalsIgnoreCase(tipo.getNome()))
-	                .collect(Collectors.toList());
-	            return new EntregaRespostaDTO(
-	                dto.id(), dto.dataSolicitacao(), dto.dataPrevisaoEntrega(),
-	                dto.dataEntrega(), dto.status(), filtrados);
-	        })
-	        .filter(dto -> !dto.equipamentos().isEmpty())
-	        .collect(Collectors.toList());
+	    List<EntregaRespostaDTO> entregasDTO = entregaRespostaBuilder.montarListaComFiltro(
+                entregas.stream(),
+                equip -> equip.tipoEquipamento().equalsIgnoreCase(tipo.getNome())
+        );
+	    
+	    if (entregasDTO.isEmpty()) {
+            throw new IllegalArgumentException("Não foram encontradas entregas com equipamentos do tipo informado no período.");
+        }
 
 	    long totalSolicitados = entregaRepository.contarTotalPorTipo(tipo, inicio, fim);
 	    long totalEntregues = entregaRepository.contarEntreguesPorTipo(tipo, inicio, fim);
 	    long totalPendentes = totalSolicitados - totalEntregues;
 
-	    return new EntregaRespostaPaginaDTO(
-	        totalSolicitados,
-	        totalEntregues,
-	        totalPendentes,
-	        entregasDTO,
-	        entregas.getNumber(),
-	        entregas.getTotalPages(),
-	        entregas.getTotalElements()
-	    );
+	    return entregaRespostaBuilder.montarPagina(
+		        totalSolicitados,
+		        totalEntregues,
+		        totalPendentes,
+		        entregasDTO,
+		        entregas.getNumber(),
+		        entregas.getTotalPages(),
+		        entregas.getTotalElements()
+		        );
 	}
+	
+	public EntregaRespostaPaginaDTO listarEquipamentosEntregues(LocalDate inicio, LocalDate fim, Pageable paginacao) {
+	    validarIntervaloDatas(inicio, fim);
 
-	private EntregaRespostaDTO converterParaEntregaRespostaDTO(Entrega entrega) {
-		List<EquipamentoEntregaDTO> equipamentosPendentes = entrega.getEquipamentos().stream()
-				.map(this::converterParaEquipamentoEntregaDTO)
-				.collect(Collectors.toList());
+	    Page<Entrega> entregas = entregaRepository.findEntregasComEquipamentosEntregues(inicio, fim, paginacao);
 
-		return new EntregaRespostaDTO(
-				entrega.getId(), 
-				entrega.getDataSolicitacao(), 
-				entrega.getDataPrevisaoEntrega(),
-				entrega.getDataEntrega(), 
-				entrega.getStatus().name(), 
-				equipamentosPendentes);
-	}
+	    List<EntregaRespostaDTO> entregasDTO = entregaRespostaBuilder.montarListaComFiltro(
+                entregas.stream(),
+                EquipamentoEntregaDTO::entregue
+        );
 
-	private EquipamentoEntregaDTO converterParaEquipamentoEntregaDTO(EquipamentoEntrega equip) {
-		List<EquipamentoEntregaEspecificacaoDTO> especificacoesDTO = equip.getEspecificacoes().stream()
-				.map(this::converterParaEquipamentoEntregaEspecificacaoDTO).collect(Collectors.toList());
+        if (entregasDTO.isEmpty()) {
+            throw new IllegalArgumentException("Não foram encontradas entregas com equipamentos entregues no período informado.");
+        }
 
-		return new EquipamentoEntregaDTO(
-				equip.getModelo(), 
-				equip.getMarca(), 
-				equip.getTipoEquipamento().getNome(),
-				equip.isEntregue(), 
-				especificacoesDTO);
-	}
+        long totalEquipamentos = entregaRespostaBuilder.contarEquipamentos(entregasDTO);
 
-	private EquipamentoEntregaEspecificacaoDTO converterParaEquipamentoEntregaEspecificacaoDTO(
-			EquipamentoEntregaEspecificacao espec) {
-		return new EquipamentoEntregaEspecificacaoDTO(espec.getDescricao(), espec.getValor());
+	    return entregaRespostaBuilder.montarPagina(
+		    		totalEquipamentos,
+		    		totalEquipamentos,
+		    		0L,
+		    		entregasDTO,
+		    		entregas.getNumber(),
+		    		entregas.getTotalPages(),
+		    		entregas.getTotalElements()
+	    			);
 	}
 	
 	private void validarIntervaloDatas(LocalDate inicio, LocalDate fim) {
@@ -227,6 +216,37 @@ public class EntregaService {
 	    if (dias > 90) {
 	        throw new IllegalArgumentException("O intervalo máximo permitido é de 90 dias.");
 	    }
+	}
+
+	public void confirmarEquipamento(@Valid EntregaConfirmarEquipamentoDTO dto) {
+		
+		EquipamentoEntrega equipamentoEntrega = entregaRepository
+										.buscarEquipamentoEntregaPorId(dto.idEquipamento())
+										.orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento de entrega não encontrado."));
+		
+		if(equipamentoEntrega.isEntregue()) {
+			throw new IllegalStateException("Esse equipamento já foi dado baixa.");
+		}
+		
+		equipamentoEntrega.setEntregue(true);
+		
+		Equipamento equipamento = new Equipamento();
+	    equipamento.setNumeroSerie(dto.numeroSerie());
+	    equipamento.setMarca(equipamentoEntrega.getMarca());
+	    equipamento.setModelo(equipamentoEntrega.getModelo());
+	    equipamento.setTipoEquipamento(equipamentoEntrega.getTipoEquipamento());
+	    equipamento.setStatus(STATUS_EQUIPAMENTO.DISPONIVEL);
+	    equipamento.setDataAquisicao(LocalDate.now());
+	    
+	    Set<Especificacao> especificacoes = equipamentoEntrega.getEspecificacoes()
+	    							.stream().map(espec -> especificacaoRepository
+	    											.findByDescricaoIgnoreCaseAndValorIgnoreCase(espec.getDescricao(), espec.getValor())
+	    											.orElseThrow(() -> new EspecificacaoNaoEncontradaException("\"Especificação não encontrada: \" + e.getDescricao()")))
+	    							.collect(Collectors.toSet());
+	    
+	    equipamento.setEspecificacoes(especificacoes);
+
+	    equipamentoRepository.save(equipamento);
 	}
 
 }
