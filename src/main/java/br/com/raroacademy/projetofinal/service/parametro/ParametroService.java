@@ -1,7 +1,6 @@
 package br.com.raroacademy.projetofinal.service.parametro;
 
 
-
 import br.com.raroacademy.projetofinal.dto.parametro.ParametroDTO;
 import br.com.raroacademy.projetofinal.dto.parametro.TempoEnvioRegiaoDTO;
 import br.com.raroacademy.projetofinal.model.parametro.Parametro;
@@ -38,5 +37,9 @@ public class ParametroService {
 
         parametro.setTemposEnvio(tempos);
         repositorio.save(parametro);
+    }
+
+    public List<Parametro> listar() {
+        return repositorio.findAll();
     }
 }
