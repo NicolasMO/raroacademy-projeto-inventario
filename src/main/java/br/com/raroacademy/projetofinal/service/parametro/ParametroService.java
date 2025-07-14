@@ -1,4 +1,42 @@
 package br.com.raroacademy.projetofinal.service.parametro;
 
+
+
+import br.com.raroacademy.projetofinal.dto.parametro.ParametroDTO;
+import br.com.raroacademy.projetofinal.dto.parametro.TempoEnvioRegiaoDTO;
+import br.com.raroacademy.projetofinal.model.parametro.Parametro;
+import br.com.raroacademy.projetofinal.model.parametro.TempoEnvioPorRegiao;
+import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
+import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
 public class ParametroService {
+
+    @Autowired
+    private ParametroRepositorio repositorio;
+
+    @Transactional
+    public void criar(ParametroDTO dto) {
+        Parametro parametro = new Parametro();
+        parametro.setTempoMedioReposicaoDias(dto.tempoMedioReposicaoDias());
+        parametro.setTempoMedioConsumoEstoqueDias(dto.tempoMedioConsumoEstoqueDias());
+        parametro.setTaxaMediaDefeituososPercentual(dto.taxaMediaDefeituososPercentual());
+
+        List<TempoEnvioPorRegiao> tempos = new ArrayList<>();
+        for (TempoEnvioRegiaoDTO t : dto.temposEnvio()) {
+            TempoEnvioPorRegiao tempo = new TempoEnvioPorRegiao();
+            tempo.setRegiao(t.regiao());
+            tempo.setTempoEnvioDias(t.tempoEnvioDias());
+            tempo.setParametro(parametro);
+            tempos.add(tempo);
+        }
+
+        parametro.setTemposEnvio(tempos);
+        repositorio.save(parametro);
+    }
 }
