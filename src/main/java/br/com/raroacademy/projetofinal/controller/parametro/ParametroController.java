@@ -27,4 +27,10 @@ public class ParametroController {
     public ResponseEntity<List<Parametro>> listar() {
         return ResponseEntity.ok(service.listar());
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> atualizar(@PathVariable Long id, @Valid @RequestBody ParametroDTO dto) {
+        service.atualizar(id, dto);
+        return ResponseEntity.ok("Parâmetro atualizado com sucesso.");
+    }
 }
