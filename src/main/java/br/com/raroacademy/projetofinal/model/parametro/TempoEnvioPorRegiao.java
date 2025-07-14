@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.model.parametro;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,5 +24,6 @@ public class TempoEnvioPorRegiao {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parametro_id", nullable = false)
+    @JsonBackReference
     private Parametro parametro;
 }

@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.model.parametro;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -26,5 +27,6 @@ public class Parametro {
     private Double taxaMediaDefeituososPercentual;
 
     @OneToMany(mappedBy = "parametro", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
     private List<TempoEnvioPorRegiao> temposEnvio;
 }
