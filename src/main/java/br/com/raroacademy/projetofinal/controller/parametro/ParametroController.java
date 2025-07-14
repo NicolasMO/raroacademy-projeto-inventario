@@ -1,5 +1,24 @@
 package br.com.raroacademy.projetofinal.controller.parametro;
 
+import br.com.raroacademy.projetofinal.dto.parametro.ParametroDTO;
+import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/parametros")
 public class ParametroController {
-    
+
+    @Autowired
+    private ParametroService service;
+
+    @PostMapping
+    public ResponseEntity<String> criar(@Valid @RequestBody ParametroDTO dto) {
+        service.criar(dto);
+        return ResponseEntity.ok("Parâmetro criado com sucesso.");
+    }
 }
