@@ -2,6 +2,11 @@ package br.com.raroacademy.projetofinal.controller.estoque;
 
 import java.util.List;
 
+import br.com.raroacademy.projetofinal.config.usuario.ConfiguracaoSeguranca;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -18,12 +23,18 @@ import br.com.raroacademy.projetofinal.service.estoque.EstoqueService;
 
 @RestController
 @RequestMapping("/estoque")
+@Tag(name = "EstoqueController", description = "Controlador para listagem dos estoques dos tipos de equipamento")
+@SecurityRequirement(name = ConfiguracaoSeguranca.SECURITY)
 public class EstoqueController {
 	
 	@Autowired
 	private EstoqueService estoqueService;
 	
 	@GetMapping("/geral")
+	@Operation(summary = "Lista informando estoque", description = "Método para retornar os estoques atual e mínimo de um tipo do sistema")
+	@ApiResponse(responseCode = "201", description = "Estoque retornado com sucesso")
+	@ApiResponse(responseCode = "400", description = "Tipo de equipamento não encontrado")
+	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<List<EstoqueGeralRespostaDTO>> listarEstoqueGeral(
 			@RequestParam(required = false) String tipoEquipamento,
 			@RequestParam(required = false) List<STATUS_EQUIPAMENTO> status
@@ -34,6 +45,10 @@ public class EstoqueController {
     }
 	
 	@GetMapping("/detalhado")
+	@Operation(summary = "Lista informando estoque de forma paginada", description = "Método para retornar os estoques atual e mínimo de um tipo do sistema")
+	@ApiResponse(responseCode = "201", description = "Estoque paginado retornado com sucesso")
+	@ApiResponse(responseCode = "400", description = "Tipo de equipamento não encontrado")
+	@ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<EstoqueDetalhadoPaginaDTO> listarEstoqueDetalhado(
             @RequestParam(required = false) String tipoEquipamento,
             @RequestParam(required = false) List<STATUS_EQUIPAMENTO> status,
