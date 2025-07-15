@@ -13,13 +13,13 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
-import br.com.raroacademy.projetofinal.exception.entrega.NenhumaEntregaEncontradaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoDuplicadaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoNaoEncontradaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.NumeroSerieDuplicadoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoDuplicadoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.pedido.NenhumPedidoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException;
 import br.com.raroacademy.projetofinal.exception.usuario.SenhaRepetidaException;
 import br.com.raroacademy.projetofinal.exception.usuario.TokenExpiradoOuUtilizadoException;
@@ -217,11 +217,11 @@ public class GlobalExceptionHandler {
     }
     
     // Exceptions de entregas
-    @ExceptionHandler(NenhumaEntregaEncontradaException.class)
-    public ResponseEntity<ApiErroResposta> tratarNenhumaEntrega(NenhumaEntregaEncontradaException ex) {
+    @ExceptionHandler(NenhumPedidoEncontradoException.class)
+    public ResponseEntity<ApiErroResposta> tratarNenhumaEntrega(NenhumPedidoEncontradoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(
             HttpStatus.NOT_FOUND.value(),
-            "Nenhuma entrega encontrada",
+            "Nenhum pedido encontrado",
             ex.getMessage(),
             List.of(ex.getMessage())
         );

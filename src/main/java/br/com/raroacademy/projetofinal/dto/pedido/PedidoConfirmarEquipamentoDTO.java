@@ -1,9 +1,9 @@
-package br.com.raroacademy.projetofinal.dto.entrega;
+package br.com.raroacademy.projetofinal.dto.pedido;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record EntregaConfirmarEquipamentoDTO(
+public record PedidoConfirmarEquipamentoDTO(
 		@NotNull(message = "O ID do equipamento é obrigatório")
 	    Long idEquipamento,
 

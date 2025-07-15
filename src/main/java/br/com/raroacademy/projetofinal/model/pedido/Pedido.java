@@ -1,10 +1,10 @@
-package br.com.raroacademy.projetofinal.model.entregas;
+package br.com.raroacademy.projetofinal.model.pedido;
 
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-import br.com.raroacademy.projetofinal.enums.STATUS_ENTREGA;
+import br.com.raroacademy.projetofinal.enums.STATUS_PEDIDO;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -21,8 +21,8 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "entregas")
-public class Entrega {
+@Table(name = "pedidos")
+public class Pedido {
 	
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -39,9 +39,9 @@ public class Entrega {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private STATUS_ENTREGA status;
+    private STATUS_PEDIDO status;
 
-    @OneToMany(mappedBy = "entrega", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<EquipamentoEntrega> equipamentos = new HashSet<>();
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<EquipamentoPedido> equipamentos = new HashSet<>();
 
 }

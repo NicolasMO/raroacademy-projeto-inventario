@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.model.entregas;
+package br.com.raroacademy.projetofinal.model.pedido;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,8 +15,8 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "equipamento_entregas_especificacoes")
-public class EquipamentoEntregaEspecificacao {
+@Table(name = "equipamento_pedidos_especificacoes")
+public class EquipamentoPedidoEspecificacao {
 	
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,7 +29,7 @@ public class EquipamentoEntregaEspecificacao {
     private String valor;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "equipamento_entrega_id", nullable = false)
-    private EquipamentoEntrega equipamentoEntrega;
+    @JoinColumn(name = "equipamento_pedido_id", nullable = false)
+    private EquipamentoPedido equipamentoPedido;
     
 }

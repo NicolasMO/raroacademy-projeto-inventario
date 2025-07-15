@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.dto.entrega;
+package br.com.raroacademy.projetofinal.dto.pedido;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public record EquipamentoEntregaDTO(
+public record EquipamentoPedidoDTO(
 		Long equipamentoId,
 		
 	    @NotNull(message = "O modelo é obrigatório")
@@ -26,5 +26,5 @@ public record EquipamentoEntregaDTO(
 	    
 	    @NotNull(message = "A lista de especificações é obrigatória")
 	    @Size(min = 1, message = "Cada equipamento deve conter ao menos uma especificação")
-	    List<@Valid EquipamentoEntregaEspecificacaoDTO> especificacoes
+	    List<@Valid EquipamentoPedidoEspecificacaoDTO> especificacoes
 ) {}

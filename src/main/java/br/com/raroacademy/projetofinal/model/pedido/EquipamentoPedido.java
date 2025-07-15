@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.model.entregas;
+package br.com.raroacademy.projetofinal.model.pedido;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -21,16 +21,16 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "equipamento_entregas")
-public class EquipamentoEntrega {
+@Table(name = "equipamento_pedidos")
+public class EquipamentoPedido {
 
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "entrega_id", nullable = false)
-    private Entrega entrega;
+    @JoinColumn(name = "pedido_id", nullable = false)
+    private Pedido pedido;
 
     @Column(nullable = false, length = 50)
     private String modelo;
@@ -42,8 +42,8 @@ public class EquipamentoEntrega {
     @JoinColumn(name = "tipo_equipamento_id", nullable = false)
     private TipoEquipamento tipoEquipamento;
 
-    @OneToMany(mappedBy = "equipamentoEntrega", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<EquipamentoEntregaEspecificacao> especificacoes = new HashSet<>()															;
+    @OneToMany(mappedBy = "equipamentoPedido", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<EquipamentoPedidoEspecificacao> especificacoes = new HashSet<>()															;
     
     @Column(nullable = false)
     private boolean entregue = false;

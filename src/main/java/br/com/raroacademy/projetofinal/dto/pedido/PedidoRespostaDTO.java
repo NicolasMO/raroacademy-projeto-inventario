@@ -1,13 +1,13 @@
-package br.com.raroacademy.projetofinal.dto.entrega;
+package br.com.raroacademy.projetofinal.dto.pedido;
 
 import java.time.LocalDate;
 import java.util.List;
 
-public record EntregaRespostaDTO(
-		Long idEntrega,
+public record PedidoRespostaDTO(
+		Long idPedido,
 	    LocalDate dataSolicitacao,
 	    LocalDate dataPrevisaoEntrega,
 	    LocalDate dataEntrega,
 	    String status,
-	    List<EquipamentoEntregaDTO> equipamentos
+	    List<EquipamentoPedidoDTO> equipamentos
 ) {}
