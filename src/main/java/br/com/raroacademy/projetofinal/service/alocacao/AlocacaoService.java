@@ -33,7 +33,7 @@ public class AlocacaoService {
     @Autowired
     private EquipamentoService equipamentoService;
 
-    public void criar(AlocacaoRequisicaoDTO dto) {
+    public void cadastraPorColaboradorID(AlocacaoRequisicaoDTO dto) {
 
         if(!equipamentoRepository.existsById(dto.numeroSerie())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado");
