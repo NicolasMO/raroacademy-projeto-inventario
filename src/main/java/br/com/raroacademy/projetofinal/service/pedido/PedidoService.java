@@ -82,7 +82,6 @@ public class PedidoService {
 			equipamentoPedido.setModelo(equipDTO.modelo());
 			equipamentoPedido.setMarca(equipDTO.marca());
 			equipamentoPedido.setTipoEquipamento(tipoEquipamento);
-			equipamentoPedido.setEntregue(false);
 
 			Set<EquipamentoPedidoEspecificacao> especificacoes = equipDTO.especificacoes().stream().map(especDTO -> {
 				Especificacao especExistente = especificacaoRepository
