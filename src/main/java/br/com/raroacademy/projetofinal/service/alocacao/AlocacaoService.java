@@ -3,6 +3,7 @@ package br.com.raroacademy.projetofinal.service.alocacao;
 import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.*;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
@@ -35,16 +36,12 @@ public class AlocacaoService {
 
     public void cadastraPorColaboradorID(AlocacaoRequisicaoDTO dto) {
 
-        if(!equipamentoRepository.existsById(dto.numeroSerie())) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado");
-        }
-
         if(!colaboradorRepository.existsById(dto.colaboradorId())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado");
         }
 
         Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado"));
+                .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
 
         Colaborador colaborador = colaboradorRepository.findById(dto.colaboradorId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
