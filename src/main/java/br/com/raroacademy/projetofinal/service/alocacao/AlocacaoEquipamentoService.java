@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.service.movimentacao;
+package br.com.raroacademy.projetofinal.service.alocacao;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -14,9 +14,9 @@ import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamen
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoResumoProjection;
 import br.com.raroacademy.projetofinal.mapper.alocacao.AlocacaoEquipamentoMapper;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
-import br.com.raroacademy.projetofinal.model.movimentacao.AlocacaoEquipamento;
+import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.movimentacao.AlocacaoEquipamentoRepository;
+import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoEquipamentoRepository;
 import jakarta.transaction.Transactional;
 
 @Service

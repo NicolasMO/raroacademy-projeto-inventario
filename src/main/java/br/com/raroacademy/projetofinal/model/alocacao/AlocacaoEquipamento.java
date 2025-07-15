@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.model.movimentacao;
+package br.com.raroacademy.projetofinal.model.alocacao;
 
 import java.time.LocalDate;
 

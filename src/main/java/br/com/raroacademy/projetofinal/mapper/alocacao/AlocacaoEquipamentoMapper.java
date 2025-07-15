@@ -3,7 +3,7 @@ package br.com.raroacademy.projetofinal.mapper.alocacao;
 import org.springframework.stereotype.Component;
 
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRespostaDTO;
-import br.com.raroacademy.projetofinal.model.movimentacao.AlocacaoEquipamento;
+import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
 
 @Component
 public class AlocacaoEquipamentoMapper {

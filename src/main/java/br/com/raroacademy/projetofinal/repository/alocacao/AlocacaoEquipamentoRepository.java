@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.repository.movimentacao;
+package br.com.raroacademy.projetofinal.repository.alocacao;
 
 import java.time.LocalDate;
 
@@ -10,7 +10,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoResumoProjection;
-import br.com.raroacademy.projetofinal.model.movimentacao.AlocacaoEquipamento;
+import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
 
 @Repository
 public interface AlocacaoEquipamentoRepository extends JpaRepository<AlocacaoEquipamento, Long> {

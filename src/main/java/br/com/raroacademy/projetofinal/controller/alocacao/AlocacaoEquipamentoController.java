@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.controller.movimentacao;
+package br.com.raroacademy.projetofinal.controller.alocacao;
 
 import java.time.LocalDate;
 
@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRecebimentoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRelatorioDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRespostaDTO;
-import br.com.raroacademy.projetofinal.service.movimentacao.AlocacaoEquipamentoService;
+import br.com.raroacademy.projetofinal.service.alocacao.AlocacaoEquipamentoService;
 import jakarta.validation.Valid;
 
 @RestController

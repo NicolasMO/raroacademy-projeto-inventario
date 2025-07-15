@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.model.movimentacao;
+package br.com.raroacademy.projetofinal.model.alocacao;
 
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
@@ -10,11 +10,11 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "movimentacao")
+@Table(name = "alocacao")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class Movimentacao {
+public class Alocacao {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -43,7 +43,7 @@ public class Movimentacao {
     @Column(name = "data_devolucao_prevista")
     private LocalDate dataDevolucaoPrevista;
 
-    public Movimentacao(
+    public Alocacao(
             Equipamento equipamento,
             Colaborador colaborador,
             LocalDate dataEnvio,
