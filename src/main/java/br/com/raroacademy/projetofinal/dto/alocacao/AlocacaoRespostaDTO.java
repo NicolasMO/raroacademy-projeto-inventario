@@ -1,11 +1,11 @@
-package br.com.raroacademy.projetofinal.dto.movimentacao;
+package br.com.raroacademy.projetofinal.dto.alocacao;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.time.LocalDate;
 
 @Schema(description = "DTO de resposta ao cadastro da alocação")
-public record MovimentacaoRespostaDTO(
+public record AlocacaoRespostaDTO(
         @Schema(description = "Identificador da alocação cadastrada")
         Long id,
         @Schema(description = "Número de série do equipamento da alocação cadastrada")

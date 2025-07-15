@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.dto.movimentacao;
+package br.com.raroacademy.projetofinal.dto.alocacao;
 
 
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 @Schema(description = "DTO de requisição de cadastro da alocação")
-public record MovimentacaoRequisicaoDTO(
+public record AlocacaoRequisicaoDTO(
         @NotNull @NotBlank
         @Schema(description = "Número de série do equipamento sendo alocado")
         String numeroSerie,
