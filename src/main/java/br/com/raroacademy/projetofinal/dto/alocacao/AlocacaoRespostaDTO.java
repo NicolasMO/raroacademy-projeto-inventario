@@ -1,8 +1,8 @@
-package br.com.raroacademy.projetofinal.dto.movimentacao;
+package br.com.raroacademy.projetofinal.dto.alocacao;
 
 import java.time.LocalDate;
 
-public record MovimentacaoRespostaDTO(
+public record AlocacaoRespostaDTO(
         Long id,
         String equipamentoId,
         Long colaboradorId,

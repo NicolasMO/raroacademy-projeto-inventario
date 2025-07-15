@@ -1,13 +1,11 @@
-package br.com.raroacademy.projetofinal.dto.movimentacao;
+package br.com.raroacademy.projetofinal.dto.alocacao;
 
-import br.com.raroacademy.projetofinal.config.desserializador.DesserializadorLong;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
-public record MovimentacaoRequisicaoDTO(
+public record AlocacaoRequisicaoDTO(
         @NotNull @NotBlank
         String numeroSerie,
 

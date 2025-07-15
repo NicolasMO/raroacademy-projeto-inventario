@@ -1,16 +1,15 @@
-package br.com.raroacademy.projetofinal.service.movimentacao;
+package br.com.raroacademy.projetofinal.service.alocacao;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRespostaDTO;
-import br.com.raroacademy.projetofinal.dto.movimentacao.*;
+import br.com.raroacademy.projetofinal.dto.alocacao.*;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
-import br.com.raroacademy.projetofinal.model.movimentacao.Movimentacao;
+import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.movimentacao.MovimentacaoRepository;
+import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
 import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,13 +18,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
-
 @Service
-public class MovimentacaoService {
+public class AlocacaoService {
 
     @Autowired
-    private MovimentacaoRepository movimentacaoRepository;
+    private AlocacaoRepository alocacaoRepository;
 
     @Autowired
     private EquipamentoRepository equipamentoRepository;
@@ -36,7 +33,7 @@ public class MovimentacaoService {
     @Autowired
     private EquipamentoService equipamentoService;
 
-    public void criar(MovimentacaoRequisicaoDTO dto) {
+    public void criar(AlocacaoRequisicaoDTO dto) {
 
         if(!equipamentoRepository.existsById(dto.numeroSerie())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado");
@@ -61,7 +58,7 @@ public class MovimentacaoService {
 
         equipamentoService.atualizar(equipamento.getNumeroSerie(), atualizarDTO, STATUS_EQUIPAMENTO.ALOCADO);
 
-        Movimentacao movimentacao = new Movimentacao(
+        Alocacao alocacao = new Alocacao(
                 equipamento,
                 colaborador,
                 null,
@@ -71,39 +68,39 @@ public class MovimentacaoService {
                 dto.dataDevolucaoPrevista()
         );
 
-        movimentacaoRepository.save(movimentacao);
+        alocacaoRepository.save(alocacao);
     }
 
-    public void atualizaDataEnvio(Long id, MovimentacaoAtualizarEnvioDTO dto) {
-        Movimentacao movimentacao = movimentacaoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada"));
+    public void atualizaDataEnvio(Long id, AlocacaoAtualizarDatasDTO dto) {
+        Alocacao alocacao = alocacaoRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada"));
 
-        movimentacao.setDataEnvio(dto.dataEnvio());
+        alocacao.setDataEnvio(dto.data());
 
-        movimentacaoRepository.save(movimentacao);
+        alocacaoRepository.save(alocacao);
     }
 
-    public void atualizaDataEntrega(Long id, MovimentacaoAtualizarEntregaDTO dto) {
-        Movimentacao movimentacao = movimentacaoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada"));
+    public void atualizaDataEntrega(Long id, AlocacaoAtualizarDatasDTO dto) {
+        Alocacao alocacao = alocacaoRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada"));
 
-        movimentacao.setDataEntrega(dto.dataEntrega());
+        alocacao.setDataEntrega(dto.data());
 
-        movimentacaoRepository.save(movimentacao);
+        alocacaoRepository.save(alocacao);
     }
 
-    public void atualizaDataDevolucao(Long id, MovimentacaoAtualizarDevolucaoDTO dto) {
-        Movimentacao movimentacao = movimentacaoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada"));
+    public void atualizaDataDevolucao(Long id, AlocacaoAtualizarDatasDTO dto) {
+        Alocacao alocacao = alocacaoRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada"));
 
-        movimentacao.setDataDevolucao(dto.dataDevolucao());
+        alocacao.setDataDevolucao(dto.data());
 
-        movimentacaoRepository.save(movimentacao);
+        alocacaoRepository.save(alocacao);
     }
 
-    public Page<MovimentacaoRespostaDTO> listarTodas(Pageable paginacao) {
-        return movimentacaoRepository.findAll(paginacao)
-                .map(mov -> new MovimentacaoRespostaDTO(
+    public Page<AlocacaoRespostaDTO> listarTodas(Pageable paginacao) {
+        return alocacaoRepository.findAll(paginacao)
+                .map(mov -> new AlocacaoRespostaDTO(
                         mov.getId(),
                         mov.getEquipamento().getNumeroSerie(),
                         mov.getColaborador().getId(),
@@ -115,30 +112,30 @@ public class MovimentacaoService {
                 ));
     }
 
-    public MovimentacaoRespostaDTO buscarPorId(Long id) {
-        Movimentacao movimentacao = buscaMovimentacaoPorId(id);
+    public AlocacaoRespostaDTO buscarPorId(Long id) {
+        Alocacao alocacao = buscaAlocacaoPorId(id);
 
-        return new MovimentacaoRespostaDTO(
-                movimentacao.getId(),
-                movimentacao.getEquipamento().getNumeroSerie(),
-                movimentacao.getColaborador().getId(),
-                movimentacao.getDataEnvio(),
-                movimentacao.getDataEntrega(),
-                movimentacao.getDataEntregaPrevista(),
-                movimentacao.getDataDevolucao(),
-                movimentacao.getDataDevolucaoPrevista()
+        return new AlocacaoRespostaDTO(
+                alocacao.getId(),
+                alocacao.getEquipamento().getNumeroSerie(),
+                alocacao.getColaborador().getId(),
+                alocacao.getDataEnvio(),
+                alocacao.getDataEntrega(),
+                alocacao.getDataEntregaPrevista(),
+                alocacao.getDataDevolucao(),
+                alocacao.getDataDevolucaoPrevista()
         );
     }
 
-    public Movimentacao buscaMovimentacaoPorId(Long id) {
-        return movimentacaoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada"));
+    public Alocacao buscaAlocacaoPorId(Long id) {
+        return alocacaoRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada"));
     }
 
     public void deletar(Long id) {
-        if(!movimentacaoRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada");
+        if(!alocacaoRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada");
         }
-        movimentacaoRepository.deleteById(id);
+        alocacaoRepository.deleteById(id);
     }
 }
