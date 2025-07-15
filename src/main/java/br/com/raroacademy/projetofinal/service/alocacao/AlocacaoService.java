@@ -4,6 +4,7 @@ import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.*;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
@@ -11,6 +12,7 @@ import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
+import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,16 +31,15 @@ public class AlocacaoService {
     private EquipamentoRepository equipamentoRepository;
 
     @Autowired
+    private AlocacaoEquipamentoRepository alocacaoEquipamentoRepository;
+
+    @Autowired
     private ColaboradorRepository colaboradorRepository;
 
     @Autowired
     private EquipamentoService equipamentoService;
 
     public void cadastraPorColaboradorID(AlocacaoRequisicaoDTO dto) {
-
-        if(!colaboradorRepository.existsById(dto.colaboradorId())) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado");
-        }
 
         Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
                 .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
@@ -66,6 +67,17 @@ public class AlocacaoService {
         );
 
         alocacaoRepository.save(alocacao);
+
+        AlocacaoEquipamento alocacaoEquipamento = new AlocacaoEquipamento();
+        alocacaoEquipamento.setEquipamento(equipamento);
+        alocacaoEquipamento.setColaborador(colaborador);
+        alocacaoEquipamento.setDataEntregaPrevista(dto.dataEntregaPrevista());
+        alocacaoEquipamento.setDataDevolucaoPrevista(dto.dataDevolucaoPrevista());
+        alocacaoEquipamento.setDevolvido(false);
+        alocacaoEquipamento.setStatusEquipamento(STATUS_EQUIPAMENTO.ALOCADO);
+        alocacaoEquipamento.setObservacao("Registro gerado a partir da movimentação");
+
+        alocacaoEquipamentoRepository.save(alocacaoEquipamento);
     }
 
     public void atualizaDataEnvio(Long id, AlocacaoAtualizarDatasDTO dto) {
