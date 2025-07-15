@@ -2,12 +2,17 @@ package br.com.raroacademy.projetofinal.service.parametro;
 
 import br.com.raroacademy.projetofinal.dto.parametro.ParametroDTO;
 import br.com.raroacademy.projetofinal.dto.parametro.TempoEnvioRegiaoDTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.model.parametro.Parametro;
 import br.com.raroacademy.projetofinal.model.parametro.TempoEnvioPorRegiao;
+import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,12 +23,23 @@ public class ParametroService {
     @Autowired
     private ParametroRepositorio repositorio;
 
+    @Autowired
+    private TipoEquipamentoRepository tipoEquipamentoRepository;
+
+
     @Transactional
     public void criar(ParametroDTO dto) {
         Parametro parametro = new Parametro();
         parametro.setTempoMedioReposicaoDias(dto.tempoMedioReposicaoDias());
         parametro.setTempoMedioConsumoEstoqueDias(dto.tempoMedioConsumoEstoqueDias());
         parametro.setTaxaMediaDefeituososPercentual(dto.taxaMediaDefeituososPercentual());
+
+        TipoEquipamento tipoEquipamento = tipoEquipamentoRepository.findById(dto.tipoEquipamentoId())
+                .orElseThrow(() -> new TipoEquipamentoNaoEncontradoException(
+                        "Tipo de equipamento com ID " + dto.tipoEquipamentoId() + " não foi encontrado."
+                ));
+
+        parametro.setTipoEquipamento(tipoEquipamento);
 
         List<TempoEnvioPorRegiao> tempos = new ArrayList<>();
         for (TempoEnvioRegiaoDTO t : dto.temposEnvio()) {
