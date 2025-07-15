@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.model.parametro;
 
+import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -29,4 +30,8 @@ public class Parametro {
     @OneToMany(mappedBy = "parametro", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<TempoEnvioPorRegiao> temposEnvio;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "tipo_equipamento_id")
+    private TipoEquipamento tipoEquipamento;
 }
