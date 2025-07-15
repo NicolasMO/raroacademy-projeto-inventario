@@ -98,5 +98,40 @@ public class AlocacaoEquipamentoService {
 
         alocacaoEquipamentoRepository.save(alocacaoEquipamento);
     }
+    
+    public AlocacaoEquipamentoRelatorioDTO buscarEquipamentosPorColaborador(
+    		Long colaboradorId,
+    		LocalDate inicio, 
+    		LocalDate fim,
+    		Pageable paginacao
+    		) 
+    {
+    	 Page<AlocacaoEquipamento> page;
+
+	    if (inicio != null && fim != null) {
+	    	page = alocacaoEquipamentoRepository.findByColaboradorIdAndDataDevolucaoPrevistaBetween(colaboradorId, inicio, fim, paginacao);
+	    } else {
+	        page = alocacaoEquipamentoRepository.findByColaboradorId(colaboradorId, paginacao);
+	    }
+
+	    long totalPrevisto = page.getTotalElements();
+	    long totalDevolvido = page.getContent().stream().filter(AlocacaoEquipamento::isDevolvido).count();
+	    long totalPendente = totalPrevisto - totalDevolvido;
+
+	    List<AlocacaoEquipamentoRespostaDTO> detalhes = page.getContent().stream()
+	        .map(alocacaoEquipamentoMapper::paraRespostaDTO)
+	        .toList();
+	    
+        return new AlocacaoEquipamentoRelatorioDTO(
+        		totalPrevisto,
+                totalDevolvido,
+                totalPendente,
+                page.getNumber(),
+                page.getTotalPages() - 1,
+                page.getTotalElements(),
+                page.getSize(),
+                detalhes
+        );
+    }
   
 }

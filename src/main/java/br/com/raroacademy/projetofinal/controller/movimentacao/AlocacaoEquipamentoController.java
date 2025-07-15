@@ -9,6 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -48,8 +49,24 @@ public class AlocacaoEquipamentoController {
     		) 
     {
     	Pageable paginacao = PageRequest.of(pagina, tamanho);
-        return ResponseEntity.ok(alocacaoEquipamentoService.gerarRelatorio(inicio, fim, paginacao));
+    	AlocacaoEquipamentoRelatorioDTO dto = alocacaoEquipamentoService.gerarRelatorio(inicio, fim, paginacao);
+        return ResponseEntity.ok(dto);
     }
+    
+    @GetMapping("/colaborador/{id}")
+    public ResponseEntity<AlocacaoEquipamentoRelatorioDTO> listarEquipamentosPorColaborador(
+    		@PathVariable Long id,
+    		@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
+    		@RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanho
+    		) 
+    {
+    	Pageable paginacao = PageRequest.of(pagina, tamanho);
+    	AlocacaoEquipamentoRelatorioDTO dto = alocacaoEquipamentoService.buscarEquipamentosPorColaborador(id, inicio, fim, paginacao);
+        return ResponseEntity.ok(dto);
+    }
+
     
     @PutMapping("/confirmar-recebimento")
     public ResponseEntity<String> confirmarRecebimento(@RequestBody @Valid AlocacaoEquipamentoRecebimentoDTO dto) {

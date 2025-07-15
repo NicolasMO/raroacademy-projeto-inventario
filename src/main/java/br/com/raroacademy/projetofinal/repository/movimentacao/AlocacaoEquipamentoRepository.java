@@ -26,4 +26,9 @@ public interface AlocacaoEquipamentoRepository extends JpaRepository<AlocacaoEqu
     AlocacaoEquipamentoResumoProjection buscarResumo(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
 
     Page<AlocacaoEquipamento> findByDataDevolucaoPrevistaBetween(LocalDate inicio, LocalDate fim, Pageable pageable);
+    
+    Page<AlocacaoEquipamento> findByColaboradorId(Long colaboradorId, Pageable pageable);
+
+    Page<AlocacaoEquipamento> findByColaboradorIdAndDataDevolucaoPrevistaBetween(Long colaboradorId, LocalDate inicio, LocalDate fim, Pageable pageable);
+
 }

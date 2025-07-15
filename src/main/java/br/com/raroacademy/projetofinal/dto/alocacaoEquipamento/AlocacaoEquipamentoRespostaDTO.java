@@ -1,6 +1,7 @@
 package br.com.raroacademy.projetofinal.dto.alocacaoEquipamento;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 
