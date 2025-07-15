@@ -3,13 +3,13 @@ package br.com.raroacademy.projetofinal.service.equipamento;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.estoque.AtualizarEstoqueMinimoDTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoDuplicadoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 
@@ -20,6 +20,10 @@ public class TipoEquipamentoService {
     private TipoEquipamentoRepository tipoEquipamentoRepository;
 
     public void criar(TipoEquipamentoRequisicaoDTO dto) {
+    	if (tipoEquipamentoRepository.existsByNomeIgnoreCase(dto.nome())) {
+    	    throw new TipoEquipamentoDuplicadoException(dto.nome());
+    	}
+    	
         TipoEquipamento tipo = new TipoEquipamento(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
         tipoEquipamentoRepository.save(tipo);
     }
@@ -57,6 +61,6 @@ public class TipoEquipamentoService {
     
     private TipoEquipamento buscarTipoPorId(Long id) {
         return tipoEquipamentoRepository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tipo de equipamento não encontrado"));
+            .orElseThrow(() -> new TipoEquipamentoNaoEncontradoException("Tipo de Equipamento com ID " + id + " não encontrado."));
     }
 }

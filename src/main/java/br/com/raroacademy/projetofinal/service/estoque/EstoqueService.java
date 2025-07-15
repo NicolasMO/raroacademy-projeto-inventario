@@ -19,8 +19,10 @@ import br.com.raroacademy.projetofinal.dto.estoque.EstoqueDetalhadoPaginaDTO;
 import br.com.raroacademy.projetofinal.dto.estoque.EstoqueDetalhadoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.estoque.EstoqueGeralRespostaDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
+import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.estoque.EstoqueRepository;
 
 @Service
@@ -28,15 +30,15 @@ public class EstoqueService {
 
 	@Autowired
 	private EstoqueRepository estoqueRepository;
+	
+	@Autowired
+	private TipoEquipamentoRepository tipoEquipamentoRepository;
 
     @Autowired
     private EmailServico emailServico;
 
     @Autowired
     private UsuarioRepositorio usuarioRepositorio;
-
-    @Autowired
-    private TipoEquipamentoRepository tipoEquipamentoRepository;
 
     public List<EstoqueGeralRespostaDTO> obterEstoqueGeral(String tipoEquipamento, List<STATUS_EQUIPAMENTO> status) {
         return estoqueRepository.listarEstoquePorTipoEStatus(tipoEquipamento, status);
@@ -46,9 +48,15 @@ public class EstoqueService {
     	boolean tipoVazio = (tipoEquipamento == null || tipoEquipamento.trim().isEmpty());
 	    boolean statusVazio = (status == null || status.isEmpty());
 
-	    if (tipoVazio && statusVazio) {
-	        throw new IllegalArgumentException("Necessário informar um tipo de equipamento ou status");
-	    }
+	    if (tipoVazio) {
+            throw new IllegalArgumentException("O parâmetro 'tipoEquipamento' é obrigatório e não pode estar vazio.");
+        }
+
+        // Verifica se o tipoEquipamento existe no banco
+        boolean tipoExiste = tipoEquipamentoRepository.existsByNomeIgnoreCase(tipoEquipamento);
+        if (!tipoExiste) {
+            throw new TipoEquipamentoNaoEncontradoException("Tipo de Equipamento " + tipoEquipamento + " não encontrado.");
+        }
 
         Page<Equipamento> estoquePagina = estoqueRepository.buscarEquipamentosDetalhado(tipoEquipamento, status, paginacao);
 

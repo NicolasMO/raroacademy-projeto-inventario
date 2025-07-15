@@ -19,45 +19,45 @@ import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRequisicaoDT
 import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRespostaDTO;
 import br.com.raroacademy.projetofinal.service.equipamento.EspecificacaoService;
 import jakarta.validation.Valid;
-
-@RestController
-@RequestMapping("/especificacoes")
-public class EspecificacaoController {
-
-	@Autowired
-    private EspecificacaoService especificacaoService;
 	
-	@GetMapping("/{id}")
-	public ResponseEntity<EspecificacaoRespostaDTO> buscarPorId(@PathVariable Long id) {
-		return ResponseEntity.ok(especificacaoService.buscarPorId(id));
-	}
+	@RestController
+	@RequestMapping("/especificacoes")
+	public class EspecificacaoController {
 	
-	@GetMapping
-	public ResponseEntity<Page<EspecificacaoRespostaDTO>> listarEspecificacoes(
-        @RequestParam(defaultValue = "0") int pagina,
-        @RequestParam(defaultValue = "10") int tamanho
-		) 
-	{
-	    Pageable paginacao = PageRequest.of(pagina, tamanho);
-	    Page<EspecificacaoRespostaDTO> paginaResultado = especificacaoService.listarTodos(paginacao);
-	    return ResponseEntity.ok(paginaResultado);
+		@Autowired
+	    private EspecificacaoService especificacaoService;
+		
+		@GetMapping("/{id}")
+		public ResponseEntity<EspecificacaoRespostaDTO> buscarPorId(@PathVariable Long id) {
+			return ResponseEntity.ok(especificacaoService.buscarPorId(id));
+		}
+		
+		@GetMapping
+		public ResponseEntity<Page<EspecificacaoRespostaDTO>> listarEspecificacoes(
+	        @RequestParam(defaultValue = "0") int pagina,
+	        @RequestParam(defaultValue = "10") int tamanho
+			) 
+		{
+		    Pageable paginacao = PageRequest.of(pagina, tamanho);
+		    Page<EspecificacaoRespostaDTO> paginaResultado = especificacaoService.listarTodos(paginacao);
+		    return ResponseEntity.ok(paginaResultado);
+		}
+	
+	    @PostMapping
+	    public ResponseEntity<String> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
+	    	especificacaoService.criar(dto);
+	        return ResponseEntity.ok("Especificação cadastrada com sucesso!");
+	    }
+	    
+	    @PutMapping("/{id}")
+	    public ResponseEntity<String> atualizar(@PathVariable Long id, @Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
+	        especificacaoService.atualizar(id, dto);
+	        return ResponseEntity.ok("Especificação alterada com sucesso!");
+	    }
+	    
+	    @DeleteMapping("/{id}")
+	    public ResponseEntity<String> deletar(@PathVariable Long id) {
+	        especificacaoService.deletar(id);
+	        return ResponseEntity.ok("Especificação excluída com sucesso!");
+	    }
 	}
-
-    @PostMapping
-    public ResponseEntity<String> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
-    	especificacaoService.criar(dto);
-        return ResponseEntity.ok("Especificação cadastrada com sucesso!");
-    }
-    
-    @PutMapping("/{id}")
-    public ResponseEntity<String> atualizar(@PathVariable Long id, @Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
-        especificacaoService.atualizar(id, dto);
-        return ResponseEntity.ok("Especificação alterada com sucesso!");
-    }
-    
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> deletar(@PathVariable Long id) {
-        especificacaoService.deletar(id);
-        return ResponseEntity.ok("Especificação excluída com sucesso!");
-    }
-}

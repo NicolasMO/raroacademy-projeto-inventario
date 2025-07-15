@@ -1,26 +1,30 @@
 package br.com.raroacademy.projetofinal.service.equipamento;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
-import br.com.raroacademy.projetofinal.service.estoque.EstoqueService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRespostaDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoNaoEncontradaException;
+import br.com.raroacademy.projetofinal.exception.equipamento.NumeroSerieDuplicadoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
+import br.com.raroacademy.projetofinal.service.estoque.EstoqueService;
 import jakarta.validation.constraints.NotNull;
 
 @Service
@@ -43,15 +47,19 @@ public class EquipamentoService {
     	
     	// Verifica se já existe aquele número de série cadastrado
     	if (equipamentoRepository.existsById(dto.numeroSerie())) {
-    		throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um equipamento com esse número de série");
+    		throw new NumeroSerieDuplicadoException("Já existe um equipamento com esse número de série: " + dto.numeroSerie());
         }
     	
     	// buscar o tipo de equipamento
         TipoEquipamento tipo = buscarTipoPorId(dto.tipoEquipamentoId());
 
         // buscar as especificacoes
-        List<Especificacao> especificacoes = especificacaoRepository.findAllById(dto.especificacoesIds());
+        Set<Especificacao> especificacoes = new HashSet<>(especificacaoRepository.findAllById(dto.especificacoesIds()));
 
+        if (especificacoes.size() != dto.especificacoesIds().size()) {
+            throw new EspecificacaoNaoEncontradaException("Uma ou mais especificações fornecidas não foram encontradas.");
+        }
+        
         // criar o objeto
         Equipamento novoEquipamento = new Equipamento(
         		dto.numeroSerie(),
@@ -85,7 +93,11 @@ public class EquipamentoService {
 
         TipoEquipamento tipo = buscarTipoPorId(dto.tipoEquipamentoId());
 
-        List<Especificacao> especificacoes = especificacaoRepository.findAllById(dto.especificacoesIds());
+        Set<Especificacao> especificacoes = new HashSet<>(especificacaoRepository.findAllById(dto.especificacoesIds()));
+        
+        if (especificacoes.size() != dto.especificacoesIds().size()) {
+            throw new EspecificacaoNaoEncontradaException("Uma ou mais especificações fornecidas não foram encontradas.");
+        }
 
         equipamento.setModelo(dto.modelo());
         equipamento.setMarca(dto.marca());
@@ -129,13 +141,13 @@ public class EquipamentoService {
 
 	private Equipamento buscarEquipamentoPorNumSerie(String numeroSerie) {
 		Equipamento equipamento = equipamentoRepository.findById(numeroSerie)
-    			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Equipamento não encontrado"));
+    			.orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento com número de série '" + numeroSerie + "' não encontrado."));
 		return equipamento;
 	}
 
 	private TipoEquipamento buscarTipoPorId(@NotNull Long tipoEquipamentoId) {
 		TipoEquipamento tipo = tipoEquipamentoRepository.findById(tipoEquipamentoId)
-        		.orElseThrow(() -> new IllegalArgumentException("Tipo de equipamento não encontrado"));
+        		.orElseThrow(() -> new TipoEquipamentoNaoEncontradoException("Tipo de equipamento com ID " + tipoEquipamentoId + " não encontrado"));
 		return tipo;
 	}
     

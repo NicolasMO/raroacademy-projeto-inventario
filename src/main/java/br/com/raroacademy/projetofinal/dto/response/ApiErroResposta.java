@@ -1,6 +1,5 @@
 package br.com.raroacademy.projetofinal.dto.response;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 public class ApiErroResposta {

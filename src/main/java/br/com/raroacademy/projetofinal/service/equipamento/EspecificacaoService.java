@@ -3,12 +3,12 @@ package br.com.raroacademy.projetofinal.service.equipamento;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRespostaDTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoDuplicadaException;
+import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoNaoEncontradaException;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
 import jakarta.validation.Valid;
@@ -20,8 +20,14 @@ public class EspecificacaoService {
 	private EspecificacaoRepository especificacaoRepository;
 	
 	public void criar(EspecificacaoRequisicaoDTO dto) {
-		Especificacao espec = new Especificacao(dto.descricao(), dto.valor());	
-		especificacaoRepository.save(espec);
+		boolean existe = especificacaoRepository.existsByDescricaoAndValor(dto.descricao(), dto.valor());
+
+	    if (existe) {
+	        throw new EspecificacaoDuplicadaException("Especificação já cadastrada.");
+	    }
+
+	    Especificacao espec = new Especificacao(dto.descricao(), dto.valor());
+	    especificacaoRepository.save(espec);
 	}
 
 	public EspecificacaoRespostaDTO buscarPorId(Long id) {
@@ -45,14 +51,14 @@ public class EspecificacaoService {
 
 	public void deletar(Long id) {
 	    if (!especificacaoRepository.existsById(id)) {
-	        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Especificação não encontrada");
+	    	throw new EspecificacaoNaoEncontradaException("Especificação com ID " + id + " não encontrada.");
 	    }
 	    especificacaoRepository.deleteById(id);
 	}
 	
 	private Especificacao buscarEspecificacaoPorId(Long id) {
 		Especificacao espec = especificacaoRepository.findById(id)
-	        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Especificação não encontrada"));
+	        .orElseThrow(() -> new EspecificacaoNaoEncontradaException("Especificação com ID " + id + " não encontrada."));
 		return espec;
 	}
 
