@@ -95,7 +95,7 @@ public class PedidoController {
     
     /*
      * 	Lista os equipamentos que tem previsão de entrega entre determinado periodo
-     *	e seus equipamentos já chegaram
+     *	e seus equipamentos já chegaram. Por algum motivo só mostra pedidos que estão parcialmente entregues
      */
     @GetMapping("/entregues")
     public ResponseEntity<PedidoRespostaPaginaDTO> listarEntregues(

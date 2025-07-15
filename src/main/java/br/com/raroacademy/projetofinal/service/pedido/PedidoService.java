@@ -231,7 +231,7 @@ public class PedidoService {
 						espec -> especificacaoRepository
 								.findByDescricaoIgnoreCaseAndValorIgnoreCase(espec.getDescricao(), espec.getValor())
 								.orElseThrow(() -> new EspecificacaoNaoEncontradaException(
-										"\"Especificação não encontrada: \" + e.getDescricao()")))
+										"Especificação não encontrada: " + espec.getDescricao())))
 				.collect(Collectors.toSet());
 
 		equipamento.setEspecificacoes(especificacoes);
