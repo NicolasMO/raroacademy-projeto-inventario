@@ -39,7 +39,9 @@ public class AlocacaoService {
     @Autowired
     private EquipamentoService equipamentoService;
 
-    public void cadastraPorColaboradorID(AlocacaoRequisicaoDTO dto) {
+    public void cadastrar(AlocacaoRequisicaoDTO dto) {
+
+        Colaborador colaborador = new Colaborador();
 
         Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
                 .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
@@ -48,8 +50,16 @@ public class AlocacaoService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Equipamento já alocado");
         }
 
-        Colaborador colaborador = colaboradorRepository.findById(dto.colaboradorId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
+        if (dto.colaboradorId() != null) {
+            colaborador = colaboradorRepository.findById(dto.colaboradorId())
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
+        } else if (dto.colaboradorNome() != null) {
+            colaborador = colaboradorRepository.findByNome(dto.colaboradorNome());
+        }
+
+        if (dto.colaboradorId() == null && dto.colaboradorNome() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Campos de ID e nome de colaborador não informados");
+        }
 
         EquipamentoAtualizarDTO atualizarDTO = new EquipamentoAtualizarDTO(
                 equipamento.getModelo(),
@@ -63,8 +73,8 @@ public class AlocacaoService {
         Alocacao alocacao = new Alocacao(
                 equipamento,
                 colaborador,
-                null,
-                null,
+                dto.dataEnvio(),
+                dto.dataEntrega(),
                 dto.dataEntregaPrevista(),
                 null,
                 dto.dataDevolucaoPrevista()
