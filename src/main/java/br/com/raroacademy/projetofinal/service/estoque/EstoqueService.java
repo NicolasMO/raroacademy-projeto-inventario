@@ -4,10 +4,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import br.com.raroacademy.projetofinal.model.usuario.Usuario;
-import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
-import br.com.raroacademy.projetofinal.service.usuario.EmailServico;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,8 +18,11 @@ import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
+import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.estoque.EstoqueRepository;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
+import br.com.raroacademy.projetofinal.service.usuario.EmailServico;
 
 @Service
 public class EstoqueService {
@@ -40,23 +39,36 @@ public class EstoqueService {
     @Autowired
     private UsuarioRepositorio usuarioRepositorio;
 
-    public List<EstoqueGeralRespostaDTO> obterEstoqueGeral(String tipoEquipamento, List<STATUS_EQUIPAMENTO> status) {
-        return estoqueRepository.listarEstoquePorTipoEStatus(tipoEquipamento, status);
+    public Page<EstoqueGeralRespostaDTO> obterEstoqueGeral(String tipoEquipamento, List<STATUS_EQUIPAMENTO> status, Pageable paginacao) {
+        if (tipoEquipamento != null && !tipoEquipamento.trim().isEmpty()) {
+        	boolean existe = tipoEquipamentoRepository.existsByNomeIgnoreCase(tipoEquipamento.trim());
+            if (!existe) {
+                throw new TipoEquipamentoNaoEncontradoException("Tipo de Equipamento '" + tipoEquipamento + "' não encontrado.");
+            }
+        }
+
+        if (status != null && status.isEmpty()) {
+            status = null;
+        }
+
+        return estoqueRepository.listarEstoquePorTipoEStatus(
+            (tipoEquipamento != null && !tipoEquipamento.trim().isEmpty()) ? tipoEquipamento.trim() : null,
+            status, paginacao
+        );
     }
     
     public EstoqueDetalhadoPaginaDTO obterEstoqueDetalhado(String tipoEquipamento, List<STATUS_EQUIPAMENTO> status, Pageable paginacao) {
-    	boolean tipoVazio = (tipoEquipamento == null || tipoEquipamento.trim().isEmpty());
 	    boolean statusVazio = (status == null || status.isEmpty());
 
-	    if (tipoVazio) {
+	    if (tipoEquipamento == null || tipoEquipamento.trim().isEmpty()) {
             throw new IllegalArgumentException("O parâmetro 'tipoEquipamento' é obrigatório e não pode estar vazio.");
         }
 
         // Verifica se o tipoEquipamento existe no banco
-        boolean tipoExiste = tipoEquipamentoRepository.existsByNomeIgnoreCase(tipoEquipamento);
-        if (!tipoExiste) {
-            throw new TipoEquipamentoNaoEncontradoException("Tipo de Equipamento " + tipoEquipamento + " não encontrado.");
-        }
+	    boolean tipoExiste = tipoEquipamentoRepository.existsByNomeIgnoreCase(tipoEquipamento.trim());
+	    if (!tipoExiste) {
+	        throw new TipoEquipamentoNaoEncontradoException("Tipo de Equipamento '" + tipoEquipamento + "' não encontrado.");
+	    }
 
         Page<Equipamento> estoquePagina = estoqueRepository.buscarEquipamentosDetalhado(tipoEquipamento, status, paginacao);
 

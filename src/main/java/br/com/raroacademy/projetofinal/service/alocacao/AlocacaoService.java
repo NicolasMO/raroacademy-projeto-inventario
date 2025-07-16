@@ -40,7 +40,7 @@ public class AlocacaoService {
     private EquipamentoService equipamentoService;
 
     public void cadastraPorColaboradorID(AlocacaoRequisicaoDTO dto) {
-
+    	
         Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
                 .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
 
@@ -59,8 +59,8 @@ public class AlocacaoService {
         Alocacao alocacao = new Alocacao(
                 equipamento,
                 colaborador,
-                null,
-                null,
+                dto.dataEnvio(),
+                dto.dataEntrega(),
                 dto.dataEntregaPrevista(),
                 null,
                 dto.dataDevolucaoPrevista()
