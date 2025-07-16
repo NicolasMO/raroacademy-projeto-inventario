@@ -14,12 +14,16 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
+import br.com.raroacademy.projetofinal.exception.alocacao.equipamento.EquipamentoAlocadoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.enums.StatusEquipamentoInvalidoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoDuplicadaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoNaoEncontradaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.NumeroSerieDuplicadoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoDuplicadoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.estoque.EstoqueNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.pedido.EquipamentoJaEntregueException;
 import br.com.raroacademy.projetofinal.exception.pedido.NenhumPedidoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException;
 import br.com.raroacademy.projetofinal.exception.usuario.SenhaRepetidaException;
@@ -217,9 +221,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(resposta);
     }
     
-    // Exceptions de entregas
+    // Exceptions de pedidos
     @ExceptionHandler(NenhumPedidoEncontradoException.class)
-    public ResponseEntity<ApiErroResposta> tratarNenhumaEntrega(NenhumPedidoEncontradoException ex) {
+    public ResponseEntity<ApiErroResposta> tratarNenhumPedido(NenhumPedidoEncontradoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(
             HttpStatus.NOT_FOUND.value(),
             "Nenhum pedido encontrado",
@@ -227,6 +231,53 @@ public class GlobalExceptionHandler {
             List.of(ex.getMessage())
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
+    }
+
+    @ExceptionHandler(EquipamentoJaEntregueException.class)
+    public ResponseEntity<ApiErroResposta> tratarNenhumPedido(EquipamentoJaEntregueException ex) {
+    	ApiErroResposta resposta = new ApiErroResposta(
+    			HttpStatus.CONFLICT.value(),
+    			"Equipamento já cadastrado.",
+    			ex.getMessage(),
+    			List.of(ex.getMessage())
+    			);
+    	return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
+    }
+
+    // Exceptions de estoque
+    @ExceptionHandler(EstoqueNaoEncontradoException.class)
+    public ResponseEntity<ApiErroResposta> tratarEstoqueNaoEncontrado(EstoqueNaoEncontradoException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+            HttpStatus.NOT_FOUND.value(),
+            "Nenhum equipamento encontrado no estoque",
+            ex.getMessage(),
+            List.of(ex.getMessage())
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
+    }
+
+    // Exception de Alocação de Equipamentos
+    @ExceptionHandler(EquipamentoAlocadoNaoEncontradoException.class)
+    public ResponseEntity<ApiErroResposta> tratarEquipamentoAlocadoNaoEncontrado(EquipamentoAlocadoNaoEncontradoException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+            HttpStatus.NOT_FOUND.value(),
+            "Equipamento alocado não encontrado",
+            ex.getMessage(),
+            List.of(ex.getMessage())
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
+    }
+
+    // Exceptions de status
+    @ExceptionHandler(StatusEquipamentoInvalidoException.class)
+    public ResponseEntity<ApiErroResposta> tratarStatusEquipamentoInvalido(StatusEquipamentoInvalidoException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+            HttpStatus.BAD_REQUEST.value(),
+            "Status do equipamento inválido",
+            ex.getMessage(),
+            List.of(ex.getMessage())
+        );
+        return ResponseEntity.badRequest().body(resposta);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

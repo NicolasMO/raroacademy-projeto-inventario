@@ -1,4 +1,4 @@
-CREATE TABLE movimentacao (
+CREATE TABLE alocacao (
     id SERIAL PRIMARY KEY,
     numero_serie VARCHAR(70) NOT NULL REFERENCES equipamentos(numero_serie) ON DELETE RESTRICT,
     colaborador_id INTEGER NOT NULL REFERENCES colaborador(id) ON DELETE RESTRICT,
