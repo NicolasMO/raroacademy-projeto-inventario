@@ -111,4 +111,17 @@ public class ParametroService {
     private Parametro buscarOuCriarParametro(Long tipoEquipamentoId) {
         return parametroRepositorio.findByTipoEquipamentoId(tipoEquipamentoId).orElseGet(() -> criarNovoParametro(tipoEquipamentoId));
     }
+
+    private Parametro criarNovoParametro(Long tipoEquipamentoId) {
+        TipoEquipamento tipoEquipamento = tipoEquipamentoRepository.findById(tipoEquipamentoId).orElseThrow(() -> new RuntimeException("Tipo de equipamento não encontrado: " + tipoEquipamentoId));
+
+        Parametro parametro = new Parametro();
+        parametro.setTempoMedioConsumoEstoqueDias(0);
+        parametro.setTempoMedioReposicaoDias(0);
+        parametro.setTaxaMediaDefeituososPercentual(0.0);
+        parametro.setTipoEquipamento(tipoEquipamento);
+        parametro.setTemposEnvio(new ArrayList<>());
+
+        return parametroRepositorio.save(parametro);
+    }
 }
