@@ -69,8 +69,8 @@ public class AlocacaoService {
         Alocacao alocacao = new Alocacao(
                 equipamento,
                 colaborador,
-                null,
-                null,
+                dto.dataEnvio(),
+                dto.dataEntrega(),
                 dto.dataEntregaPrevista(),
                 null,
                 dto.dataDevolucaoPrevista()
