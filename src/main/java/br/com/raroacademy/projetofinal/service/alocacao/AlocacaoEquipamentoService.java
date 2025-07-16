@@ -57,6 +57,10 @@ public class AlocacaoEquipamentoService {
     	AlocacaoEquipamentoResumoProjection resumo = alocacaoEquipamentoRepository.buscarResumo(inicio, fim);
 
         Page<AlocacaoEquipamento> alocacaoEquipamentoPaginado = alocacaoEquipamentoRepository.findByDataDevolucaoPrevistaBetween(inicio, fim, paginacao);
+        
+        if (alocacaoEquipamentoPaginado.isEmpty()) {
+            throw new EquipamentoAlocadoNaoEncontradoException("Nenhum equipamento alocado com devolução prevista encontrado no período informado.");
+        }
 
         List<AlocacaoEquipamentoRespostaDTO> detalhes = alocacaoEquipamentoPaginado.getContent().stream()
             .map(alocacaoEquipamentoMapper::paraRespostaDTO)
@@ -78,13 +82,17 @@ public class AlocacaoEquipamentoService {
     	
         validarIntervaloDatas(inicio, fim);
 
-        Page<AlocacaoEquipamento> page = validarConsultaComDados(colaboradorId, inicio, fim, paginacao);
-
-	    long totalPrevisto = page.getTotalElements();
-	    long totalDevolvido = page.getContent().stream().filter(AlocacaoEquipamento::isDevolvido).count();
+        Page<AlocacaoEquipamento> alocacaoEquipamentoPaginado = validarConsultaComDados(colaboradorId, inicio, fim, paginacao);
+        
+        if (alocacaoEquipamentoPaginado.isEmpty()) {
+            throw new EquipamentoAlocadoNaoEncontradoException("Nenhum equipamento alocado com devolução prevista encontrado no período informado.");
+        }
+        
+	    long totalPrevisto = alocacaoEquipamentoPaginado.getTotalElements();
+	    long totalDevolvido = alocacaoEquipamentoPaginado.getContent().stream().filter(AlocacaoEquipamento::isDevolvido).count();
 	    long totalPendente = totalPrevisto - totalDevolvido;
 
-	    List<AlocacaoEquipamentoRespostaDTO> detalhes = page.getContent().stream()
+	    List<AlocacaoEquipamentoRespostaDTO> detalhes = alocacaoEquipamentoPaginado.getContent().stream()
 	        .map(alocacaoEquipamentoMapper::paraRespostaDTO)
 	        .toList();
 	    	
@@ -92,10 +100,10 @@ public class AlocacaoEquipamentoService {
         		totalPrevisto,
                 totalDevolvido,
                 totalPendente,
-                page.getNumber(),
-                page.getTotalPages() - 1,
-                page.getTotalElements(),
-                page.getSize(),
+                alocacaoEquipamentoPaginado.getNumber(),
+                alocacaoEquipamentoPaginado.getTotalPages() - 1,
+                alocacaoEquipamentoPaginado.getTotalElements(),
+                alocacaoEquipamentoPaginado.getSize(),
                 detalhes
         );
     }
