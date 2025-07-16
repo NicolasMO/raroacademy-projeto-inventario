@@ -33,14 +33,8 @@ public class AlocacaoController {
     }
 
     @PostMapping
-    public ResponseEntity<String> cadastrarPorId(@Valid @RequestBody AlocacaoRequisicaoDTO dto) {
-        alocacaoService.cadastraPorColaboradorID(dto);
-        return ResponseEntity.ok("Alocação cadastrada com sucesso");
-    }
-
-    @PostMapping("/{nome}")
-    public ResponseEntity<String> cadastrarPorNome(@PathVariable String nome, @Valid @RequestBody AlocacaoRequisicaoPorNomeDTO dto) {
-        alocacaoService.cadastraPorColaboradorNome(nome, dto);
+    public ResponseEntity<String> cadastrar(@Valid @RequestBody AlocacaoRequisicaoDTO dto) {
+        alocacaoService.cadastrar(dto);
         return ResponseEntity.ok("Alocação cadastrada com sucesso");
     }
 
