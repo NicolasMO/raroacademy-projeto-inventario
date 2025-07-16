@@ -53,6 +53,10 @@ public class AlocacaoService {
             colaborador = colaboradorRepository.findByNome(dto.colaboradorNome());
         }
 
+        if (dto.colaboradorId() == null && dto.colaboradorNome() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Campos de ID e nome de colaborador não informados");
+        }
+
         EquipamentoAtualizarDTO atualizarDTO = new EquipamentoAtualizarDTO(
                 equipamento.getModelo(),
                 equipamento.getMarca(),
