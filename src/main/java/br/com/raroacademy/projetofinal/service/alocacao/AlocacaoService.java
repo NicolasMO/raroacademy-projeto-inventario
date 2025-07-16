@@ -44,6 +44,10 @@ public class AlocacaoService {
         Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
                 .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
 
+        if (equipamento.getStatus() == STATUS_EQUIPAMENTO.ALOCADO) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Equipamento já alocado");
+        }
+
         Colaborador colaborador = colaboradorRepository.findById(dto.colaboradorId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
 
