@@ -124,4 +124,23 @@ public class ParametroService {
 
         return parametroRepositorio.save(parametro);
     }
+
+    private void atualizarOuAdicionarTempoEnvio(Parametro parametro, String nomeRegiao, int novoTempoEmDias) {
+        parametro.getTemposEnvio().stream()
+                .filter(tempo -> tempo.getRegiao().equalsIgnoreCase(nomeRegiao))
+                .findFirst()
+                .ifPresentOrElse(
+                        tempoExistente -> {
+                            int media = (tempoExistente.getTempoEnvioDias() + novoTempoEmDias) / 2;
+                            tempoExistente.setTempoEnvioDias(media);
+                        },
+                        () -> {
+                            TempoEnvioPorRegiao novoTempo = new TempoEnvioPorRegiao();
+                            novoTempo.setRegiao(nomeRegiao);
+                            novoTempo.setTempoEnvioDias(novoTempoEmDias);
+                            novoTempo.setParametro(parametro);
+                            parametro.getTemposEnvio().add(novoTempo);
+                        }
+                );
+    }
 }
