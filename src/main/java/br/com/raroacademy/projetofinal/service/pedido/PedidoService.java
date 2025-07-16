@@ -202,6 +202,7 @@ public class PedidoService {
 		equipamento.setMarca(equipamentoPedido.getMarca());
 		equipamento.setModelo(equipamentoPedido.getModelo());
 		equipamento.setTipoEquipamento(equipamentoPedido.getTipoEquipamento());
+		equipamento.setTempoUso(0);
 		equipamento.setStatus(STATUS_EQUIPAMENTO.DISPONIVEL);
 		equipamento.setDataAquisicao(LocalDate.now());
 

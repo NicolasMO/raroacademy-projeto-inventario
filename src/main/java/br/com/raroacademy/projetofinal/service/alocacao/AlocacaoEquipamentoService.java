@@ -48,7 +48,7 @@ public class AlocacaoEquipamentoService {
 				        alocacaoEquipamento.getObservacao()));
     }
     
-    public AlocacaoEquipamentoRelatorioDTO gerarRelatorio(LocalDate inicio, LocalDate fim, Pageable paginacao) {
+    public AlocacaoEquipamentoRelatorioDTO gerarRelatorioDeEquipamentosAlocadosComDevolucaoPrevistaPorPeriodo(LocalDate inicio, LocalDate fim, Pageable paginacao) {
         AlocacaoEquipamentoResumoProjection resumo = alocacaoEquipamentoRepository.buscarResumo(inicio, fim);
 
         Page<AlocacaoEquipamento> alocacaoEquipamentoPaginado = alocacaoEquipamentoRepository.findByDataDevolucaoPrevistaBetween(inicio, fim, paginacao);
@@ -68,45 +68,9 @@ public class AlocacaoEquipamentoService {
                 detalhes
             );
     }
-    
-    @Transactional
-    public void confirmarRecebimentoEquipamento(AlocacaoEquipamentoRecebimentoDTO dto) {
-    
-    	AlocacaoEquipamento alocacaoEquipamento = alocacaoEquipamentoRepository.findById(dto.alocacaoEquipamentoId())
-    	        .orElseThrow(() -> new IllegalArgumentException("Alocação não encontrada."));
-    	
-    	if(alocacaoEquipamento.isDevolvido()) {
-    		throw new IllegalArgumentException("Equipamento já devolvido.");
-    	}
-    	
-    	String numeroSerieAlocado = alocacaoEquipamento.getEquipamento().getNumeroSerie();
-
-        if (!numeroSerieAlocado.equals(dto.numeroSerie())) {
-            throw new IllegalArgumentException("Número de série informado não corresponde ao equipamento alocado.");
-        }
-        
-        Equipamento equipamento = equipamentoRepository.findById(alocacaoEquipamento.getEquipamento().getNumeroSerie())
-            .orElseThrow(() -> new IllegalArgumentException("Equipamento não encontrado."));
-
-        equipamento.setStatus(dto.statusEquipamento());
-        equipamentoRepository.save(equipamento);
-
-        alocacaoEquipamento.setStatusEquipamento(dto.statusEquipamento());
-        alocacaoEquipamento.setObservacao(dto.observacao());
-        alocacaoEquipamento.setDataDevolucao(LocalDate.now());
-        alocacaoEquipamento.setDevolvido(true);
-
-        alocacaoEquipamentoRepository.save(alocacaoEquipamento);
-    }
-    
-    public AlocacaoEquipamentoRelatorioDTO buscarEquipamentosPorColaborador(
-    		Long colaboradorId,
-    		LocalDate inicio, 
-    		LocalDate fim,
-    		Pageable paginacao
-    		) 
-    {
-    	 Page<AlocacaoEquipamento> page;
+   
+    public AlocacaoEquipamentoRelatorioDTO buscarEquipamentosPorColaborador(Long colaboradorId, LocalDate inicio, LocalDate fim, Pageable paginacao) {
+    	Page<AlocacaoEquipamento> page;
 
 	    if (inicio != null && fim != null) {
 	    	page = alocacaoEquipamentoRepository.findByColaboradorIdAndDataDevolucaoPrevistaBetween(colaboradorId, inicio, fim, paginacao);
@@ -133,5 +97,42 @@ public class AlocacaoEquipamentoService {
                 detalhes
         );
     }
+    
+    
+    @Transactional
+    public void confirmarRecebimentoEquipamento(AlocacaoEquipamentoRecebimentoDTO dto) {
+    
+    	AlocacaoEquipamento alocacaoEquipamento = validacaoEquipamentoJaCadastrado(dto);
+        
+        Equipamento equipamento = equipamentoRepository.findById(alocacaoEquipamento.getEquipamento().getNumeroSerie())
+            .orElseThrow(() -> new IllegalArgumentException("Equipamento não encontrado."));
+
+        equipamento.setStatus(dto.statusEquipamento());
+        equipamentoRepository.save(equipamento);
+
+        alocacaoEquipamento.setStatusEquipamento(dto.statusEquipamento());
+        alocacaoEquipamento.setObservacao(dto.observacao());
+        alocacaoEquipamento.setDataDevolucao(LocalDate.now());
+        alocacaoEquipamento.setDevolvido(true);
+
+        alocacaoEquipamentoRepository.save(alocacaoEquipamento);
+    }
+
+	private AlocacaoEquipamento validacaoEquipamentoJaCadastrado(AlocacaoEquipamentoRecebimentoDTO dto) {
+		AlocacaoEquipamento alocacaoEquipamento = alocacaoEquipamentoRepository.findById(dto.alocacaoEquipamentoId())
+    	        .orElseThrow(() -> new IllegalArgumentException("Alocação não encontrada."));
+    	
+    	if(alocacaoEquipamento.isDevolvido()) {
+    		throw new IllegalArgumentException("Equipamento já devolvido.");
+    	}
+    	
+    	String numeroSerieAlocado = alocacaoEquipamento.getEquipamento().getNumeroSerie();
+
+        if (!numeroSerieAlocado.equals(dto.numeroSerie())) {
+            throw new IllegalArgumentException("Número de série informado não corresponde ao equipamento alocado.");
+        }
+		return alocacaoEquipamento;
+	}
+    
   
 }

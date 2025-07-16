@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
+import br.com.raroacademy.projetofinal.exception.enums.StatusEquipamentoInvalidoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoDuplicadaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoNaoEncontradaException;
@@ -251,5 +252,19 @@ public class GlobalExceptionHandler {
             List.of(ex.getMessage())
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
+    }
+    
+    
+    // Exceptions de status
+    
+    @ExceptionHandler(StatusEquipamentoInvalidoException.class)
+    public ResponseEntity<ApiErroResposta> tratarStatusEquipamentoInvalido(StatusEquipamentoInvalidoException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+            HttpStatus.BAD_REQUEST.value(),
+            "Status do equipamento inválido",
+            ex.getMessage(),
+            List.of(ex.getMessage())
+        );
+        return ResponseEntity.badRequest().body(resposta);
     }
 }
