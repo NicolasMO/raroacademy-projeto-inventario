@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.service.builder.pedido;
+package br.com.raroacademy.projetofinal.builder.pedido;
 
 import java.time.LocalDate;
 import java.util.List;

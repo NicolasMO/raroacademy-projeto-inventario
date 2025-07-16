@@ -12,6 +12,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import br.com.raroacademy.projetofinal.builder.pedido.PedidoRespostaBuilder;
 import br.com.raroacademy.projetofinal.dto.pedido.EquipamentoPedidoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoConfirmarEquipamentoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoRequisicaoDTO;
@@ -36,7 +37,6 @@ import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoReposit
 import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.pedido.PedidoRepository;
-import br.com.raroacademy.projetofinal.service.builder.pedido.PedidoRespostaBuilder;
 import jakarta.validation.Valid;
 
 @Service
