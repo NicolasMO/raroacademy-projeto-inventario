@@ -12,6 +12,7 @@ import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorReposit
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.movimentacao.MovimentacaoRepository;
 import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
+import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,10 +20,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Service
 public class MovimentacaoService {
+
+    @Autowired
+    private ParametroService parametroService;
 
     @Autowired
     private MovimentacaoRepository movimentacaoRepository;
@@ -72,6 +77,7 @@ public class MovimentacaoService {
         );
 
         movimentacaoRepository.save(movimentacao);
+        atualizarTempoEnvioSePossivel(movimentacao);
     }
 
     public void atualizaDataEnvio(Long id, MovimentacaoAtualizarEnvioDTO dto) {
@@ -90,6 +96,7 @@ public class MovimentacaoService {
         movimentacao.setDataEntrega(dto.dataEntrega());
 
         movimentacaoRepository.save(movimentacao);
+        atualizarTempoEnvioSePossivel(movimentacao);
     }
 
     public void atualizaDataDevolucao(Long id, MovimentacaoAtualizarDevolucaoDTO dto) {
@@ -140,5 +147,19 @@ public class MovimentacaoService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Movimentação não encontrada");
         }
         movimentacaoRepository.deleteById(id);
+    }
+
+    private void atualizarTempoEnvioSePossivel(Movimentacao movimentacao) {
+        if (movimentacao.getDataEnvio() != null && movimentacao.getDataEntrega() != null) {
+            long diasEnvio = ChronoUnit.DAYS.between(
+                    movimentacao.getDataEnvio(),
+                    movimentacao.getDataEntrega()
+            );
+
+            String regiao = movimentacao.getColaborador().getEndereco().getRegiao();
+            Long tipoEquipamentoId = movimentacao.getEquipamento().getTipoEquipamento().getId();
+
+            parametroService.atualizarTempoEnvioPorRegiao(tipoEquipamentoId, regiao, (int) diasEnvio);
+        }
     }
 }
