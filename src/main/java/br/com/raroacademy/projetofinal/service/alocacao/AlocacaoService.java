@@ -14,6 +14,7 @@ import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoReposit
 import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
 import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
+import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,11 +22,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
 @Service
 public class AlocacaoService {
 
     @Autowired
     private AlocacaoRepository alocacaoRepository;
+
+    @Autowired
+    private ParametroService parametroService;
 
     @Autowired
     private EquipamentoRepository equipamentoRepository;
@@ -77,6 +84,8 @@ public class AlocacaoService {
         );
 
         alocacaoRepository.save(alocacao);
+        atualizarTempoEnvioSePossivel(alocacao);
+        atualizarTempoConsumoSePossivel(alocacao);
 
         AlocacaoEquipamento alocacaoEquipamento = new AlocacaoEquipamento();
         alocacaoEquipamento.setEquipamento(equipamento);
@@ -106,6 +115,8 @@ public class AlocacaoService {
         alocacao.setDataEntrega(dto.data());
 
         alocacaoRepository.save(alocacao);
+        atualizarTempoEnvioSePossivel(alocacao);
+        atualizarTempoConsumoSePossivel(alocacao);
     }
 
     public void atualizaDataDevolucao(Long id, AlocacaoAtualizarDatasDTO dto) {
@@ -156,5 +167,47 @@ public class AlocacaoService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada");
         }
         alocacaoRepository.deleteById(id);
+    }
+
+    private void atualizarTempoEnvioSePossivel(Alocacao alocacao) {
+        if (alocacao.getDataEnvio() != null && alocacao.getDataEntrega() != null) {
+            long diasEnvio = ChronoUnit.DAYS.between(
+                    alocacao.getDataEnvio(),
+                    alocacao.getDataEntrega()
+            );
+
+            String regiao = alocacao.getColaborador().getEndereco().getRegiao();
+            Long tipoEquipamentoId = alocacao.getEquipamento().getTipoEquipamento().getId();
+
+            parametroService.atualizarTempoEnvioPorRegiao(tipoEquipamentoId, regiao, (int) diasEnvio);
+        }
+    }
+
+    private void atualizarTempoConsumoSePossivel(Alocacao alocacao) {
+        if (alocacao.getDataEnvio() == null) return;
+
+        Long tipoEquipamentoId = alocacao.getEquipamento().getTipoEquipamento().getId();
+        List<Alocacao> alocacoesComEnvio = alocacaoRepository.buscarTodosEnviosPorTipo(tipoEquipamentoId);
+
+        if (alocacoesComEnvio.size() < 2) return;
+
+        long somaDias = 0;
+        int totalIntervalosValidos = 0;
+
+        for (int i = 1; i < alocacoesComEnvio.size(); i++) {
+            var envioAnterior = alocacoesComEnvio.get(i - 1).getDataEnvio();
+            var envioAtual = alocacoesComEnvio.get(i).getDataEnvio();
+            long intervalo = ChronoUnit.DAYS.between(envioAnterior, envioAtual);
+
+            if (intervalo > 0) {
+                somaDias += intervalo;
+                totalIntervalosValidos++;
+            }
+        }
+
+        if (totalIntervalosValidos > 0) {
+            int mediaDias = (int) (somaDias / totalIntervalosValidos);
+            parametroService.atualizarTempoConsumoEstoque(tipoEquipamentoId, mediaDias);
+        }
     }
 }
