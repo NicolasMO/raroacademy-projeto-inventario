@@ -80,6 +80,46 @@ public class AlocacaoService {
         alocacaoEquipamentoRepository.save(alocacaoEquipamento);
     }
 
+    public void cadastraPorColaboradorNome(String nome, AlocacaoRequisicaoPorNomeDTO dto) {
+
+        Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
+                .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
+
+        Colaborador colaborador = colaboradorRepository.findByNome(nome);
+
+        EquipamentoAtualizarDTO atualizarDTO = new EquipamentoAtualizarDTO(
+                equipamento.getModelo(),
+                equipamento.getMarca(),
+                equipamento.getTipoEquipamento().getId(),
+                equipamento.getEspecificacoes().stream().map(Especificacao::getId).toList()
+        );
+
+        equipamentoService.atualizar(equipamento.getNumeroSerie(), atualizarDTO, STATUS_EQUIPAMENTO.ALOCADO);
+
+        Alocacao alocacao = new Alocacao(
+                equipamento,
+                colaborador,
+                null,
+                null,
+                dto.dataEntregaPrevista(),
+                null,
+                dto.dataDevolucaoPrevista()
+        );
+
+        alocacaoRepository.save(alocacao);
+
+        AlocacaoEquipamento alocacaoEquipamento = new AlocacaoEquipamento();
+        alocacaoEquipamento.setEquipamento(equipamento);
+        alocacaoEquipamento.setColaborador(colaborador);
+        alocacaoEquipamento.setDataEntregaPrevista(dto.dataEntregaPrevista());
+        alocacaoEquipamento.setDataDevolucaoPrevista(dto.dataDevolucaoPrevista());
+        alocacaoEquipamento.setDevolvido(false);
+        alocacaoEquipamento.setStatusEquipamento(STATUS_EQUIPAMENTO.ALOCADO);
+        alocacaoEquipamento.setObservacao("Registro gerado a partir da movimentação");
+
+        alocacaoEquipamentoRepository.save(alocacaoEquipamento);
+    }
+
     public void atualizaDataEnvio(Long id, AlocacaoAtualizarDatasDTO dto) {
         Alocacao alocacao = alocacaoRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada"));
