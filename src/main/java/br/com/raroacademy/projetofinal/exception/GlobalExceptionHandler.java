@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -231,7 +232,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
-    
+
     @ExceptionHandler(EquipamentoJaEntregueException.class)
     public ResponseEntity<ApiErroResposta> tratarNenhumPedido(EquipamentoJaEntregueException ex) {
     	ApiErroResposta resposta = new ApiErroResposta(
@@ -242,7 +243,7 @@ public class GlobalExceptionHandler {
     			);
     	return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
-    
+
     // Exceptions de estoque
     @ExceptionHandler(EstoqueNaoEncontradoException.class)
     public ResponseEntity<ApiErroResposta> tratarEstoqueNaoEncontrado(EstoqueNaoEncontradoException ex) {
@@ -254,7 +255,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
-    
+
     // Exception de Alocação de Equipamentos
     @ExceptionHandler(EquipamentoAlocadoNaoEncontradoException.class)
     public ResponseEntity<ApiErroResposta> tratarEquipamentoAlocadoNaoEncontrado(EquipamentoAlocadoNaoEncontradoException ex) {
@@ -266,7 +267,7 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
-    
+
     // Exceptions de status
     @ExceptionHandler(StatusEquipamentoInvalidoException.class)
     public ResponseEntity<ApiErroResposta> tratarStatusEquipamentoInvalido(StatusEquipamentoInvalidoException ex) {
@@ -277,5 +278,16 @@ public class GlobalExceptionHandler {
             List.of(ex.getMessage())
         );
         return ResponseEntity.badRequest().body(resposta);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiErroResposta> tratarJsonInvalido(HttpMessageNotReadableException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                "Erro interno",
+                "Erro ao processar o corpo da requisição (JSON inválido).",
+                List.of("Verifique se o JSON está bem formado. Ex: valores não podem estar vazios.")
+        );
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(resposta);
     }
 }
