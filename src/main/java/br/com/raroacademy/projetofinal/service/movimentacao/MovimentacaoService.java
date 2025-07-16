@@ -78,6 +78,7 @@ public class MovimentacaoService {
 
         movimentacaoRepository.save(movimentacao);
         atualizarTempoEnvioSePossivel(movimentacao);
+        atualizarTempoConsumoSePossivel(movimentacao);
     }
 
     public void atualizaDataEnvio(Long id, MovimentacaoAtualizarEnvioDTO dto) {
@@ -97,6 +98,7 @@ public class MovimentacaoService {
 
         movimentacaoRepository.save(movimentacao);
         atualizarTempoEnvioSePossivel(movimentacao);
+        atualizarTempoConsumoSePossivel(movimentacao);
     }
 
     public void atualizaDataDevolucao(Long id, MovimentacaoAtualizarDevolucaoDTO dto) {
@@ -160,6 +162,34 @@ public class MovimentacaoService {
             Long tipoEquipamentoId = movimentacao.getEquipamento().getTipoEquipamento().getId();
 
             parametroService.atualizarTempoEnvioPorRegiao(tipoEquipamentoId, regiao, (int) diasEnvio);
+        }
+    }
+
+    private void atualizarTempoConsumoSePossivel(Movimentacao movimentacao) {
+        if (movimentacao.getDataEnvio() == null) return;
+
+        Long tipoEquipamentoId = movimentacao.getEquipamento().getTipoEquipamento().getId();
+        List<Movimentacao> movimentacoesComEnvio = movimentacaoRepository.buscarTodosEnviosPorTipo(tipoEquipamentoId);
+
+        if (movimentacoesComEnvio.size() < 2) return;
+
+        long somaDias = 0;
+        int totalIntervalosValidos = 0;
+
+        for (int i = 1; i < movimentacoesComEnvio.size(); i++) {
+            var envioAnterior = movimentacoesComEnvio.get(i - 1).getDataEnvio();
+            var envioAtual = movimentacoesComEnvio.get(i).getDataEnvio();
+            long intervalo = ChronoUnit.DAYS.between(envioAnterior, envioAtual);
+
+            if (intervalo > 0) {
+                somaDias += intervalo;
+                totalIntervalosValidos++;
+            }
+        }
+
+        if (totalIntervalosValidos > 0) {
+            int mediaDias = (int) (somaDias / totalIntervalosValidos);
+            parametroService.atualizarTempoConsumoEstoque(tipoEquipamentoId, mediaDias);
         }
     }
 }
