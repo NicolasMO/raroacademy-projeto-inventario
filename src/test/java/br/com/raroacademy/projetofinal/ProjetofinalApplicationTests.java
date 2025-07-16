@@ -7,7 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 class ProjetofinalApplicationTests {
 
 	@Test
-	void contextLoads() {
+	void cadastraUsuario() {
 	}
 
 }
