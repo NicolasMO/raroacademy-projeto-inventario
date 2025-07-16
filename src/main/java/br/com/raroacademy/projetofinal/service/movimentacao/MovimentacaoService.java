@@ -69,10 +69,10 @@ public class MovimentacaoService {
         Movimentacao movimentacao = new Movimentacao(
                 equipamento,
                 colaborador,
-                null,
-                null,
+                dto.dataEnvio(),
+                dto.dataEntrega(),
                 dto.dataEntregaPrevista(),
-                null,
+                dto.dataDevolucao(),
                 dto.dataDevolucaoPrevista()
         );
 
