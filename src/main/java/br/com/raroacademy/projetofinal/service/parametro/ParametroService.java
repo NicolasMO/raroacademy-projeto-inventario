@@ -10,15 +10,16 @@ import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRep
 import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class ParametroService {
+
+    @Autowired
+    private ParametroRepositorio parametroRepositorio;
 
     @Autowired
     private ParametroRepositorio repositorio;
@@ -59,8 +60,7 @@ public class ParametroService {
     }
 
     public void atualizar(Long id, ParametroDTO dto) {
-        Parametro parametro = repositorio.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado."));
+        Parametro parametro = repositorio.findById(id).orElseThrow(() -> new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado."));
 
         parametro.setTempoMedioReposicaoDias(dto.tempoMedioReposicaoDias());
         parametro.setTempoMedioConsumoEstoqueDias(dto.tempoMedioConsumoEstoqueDias());
@@ -87,5 +87,12 @@ public class ParametroService {
             throw new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado.");
         }
         repositorio.deleteById(id);
+    }
+
+    @Transactional
+    public void atualizarTempoEnvioPorRegiao(Long tipoEquipamentoId, String nomeRegiao, int novoTempoEmDias) {
+        Parametro parametro = buscarOuCriarParametro(tipoEquipamentoId);
+        atualizarOuAdicionarTempoEnvio(parametro, nomeRegiao, novoTempoEmDias);
+        parametroRepositorio.save(parametro);
     }
 }
