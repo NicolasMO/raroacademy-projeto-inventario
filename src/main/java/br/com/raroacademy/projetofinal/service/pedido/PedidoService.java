@@ -79,7 +79,11 @@ public class PedidoService {
 				TipoEquipamento tipoEquipamento = tipoEquipamentoRepository.findByNomeIgnoreCase(equipDTO.tipoEquipamento())
 						.orElseThrow(() -> new TipoEquipamentoNaoEncontradoException(null));
 	
-				EquipamentoPedido equipamentoPedido = equipamentoPedidoBuilder(pedido, equipDTO, tipoEquipamento);
+				EquipamentoPedido equipamentoPedido = new EquipamentoPedido();
+				equipamentoPedido.setPedido(pedido);
+				equipamentoPedido.setModelo(equipDTO.modelo());
+				equipamentoPedido.setMarca(equipDTO.marca());
+				equipamentoPedido.setTipoEquipamento(tipoEquipamento);
 	
 				Set<EquipamentoPedidoEspecificacao> especificacoes = equipDTO.especificacoes().stream().map(especDTO -> {
 					Especificacao especExistente = especificacaoRepository
@@ -102,16 +106,6 @@ public class PedidoService {
 			pedido.setEquipamentos(equipamentos);
 	
 			pedidoRepository.save(pedido);
-		}
-
-		private EquipamentoPedido equipamentoPedidoBuilder(Pedido pedido, EquipamentoPedidoDTO equipDTO,
-				TipoEquipamento tipoEquipamento) {
-			EquipamentoPedido equipamentoPedido = new EquipamentoPedido();
-			equipamentoPedido.setPedido(pedido);
-			equipamentoPedido.setModelo(equipDTO.modelo());
-			equipamentoPedido.setMarca(equipDTO.marca());
-			equipamentoPedido.setTipoEquipamento(tipoEquipamento);
-			return equipamentoPedido;
 		}
 
 	public PedidoRespostaPaginaDTO listarPedidosPorPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {

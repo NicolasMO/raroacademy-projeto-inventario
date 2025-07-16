@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
+import br.com.raroacademy.projetofinal.exception.alocacao.equipamento.EquipamentoAlocadoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.enums.StatusEquipamentoInvalidoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoDuplicadaException;
@@ -254,9 +255,19 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
     
+    // Exception de Alocação de Equipamentos
+    @ExceptionHandler(EquipamentoAlocadoNaoEncontradoException.class)
+    public ResponseEntity<ApiErroResposta> tratarEquipamentoAlocadoNaoEncontrado(EquipamentoAlocadoNaoEncontradoException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+            HttpStatus.NOT_FOUND.value(),
+            "Equipamento alocado não encontrado",
+            ex.getMessage(),
+            List.of(ex.getMessage())
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
+    }
     
     // Exceptions de status
-    
     @ExceptionHandler(StatusEquipamentoInvalidoException.class)
     public ResponseEntity<ApiErroResposta> tratarStatusEquipamentoInvalido(StatusEquipamentoInvalidoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(
