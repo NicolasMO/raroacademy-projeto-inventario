@@ -95,4 +95,15 @@ public class ParametroService {
         atualizarOuAdicionarTempoEnvio(parametro, nomeRegiao, novoTempoEmDias);
         parametroRepositorio.save(parametro);
     }
+
+    @Transactional
+    public void atualizarTempoConsumoEstoque(Long tipoEquipamentoId, int diasDesdeUltimoEnvio) {
+        Parametro parametro = buscarOuCriarParametro(tipoEquipamentoId);
+
+        int mediaAtual = parametro.getTempoMedioConsumoEstoqueDias();
+        int novaMedia = mediaAtual == 0 ? diasDesdeUltimoEnvio : (mediaAtual + diasDesdeUltimoEnvio) / 2;
+
+        parametro.setTempoMedioConsumoEstoqueDias(novaMedia);
+        parametroRepositorio.save(parametro);
+    }
 }
