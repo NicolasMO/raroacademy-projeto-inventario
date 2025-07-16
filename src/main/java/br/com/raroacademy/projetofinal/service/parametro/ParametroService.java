@@ -106,4 +106,9 @@ public class ParametroService {
         parametro.setTempoMedioConsumoEstoqueDias(novaMedia);
         parametroRepositorio.save(parametro);
     }
+
+
+    private Parametro buscarOuCriarParametro(Long tipoEquipamentoId) {
+        return parametroRepositorio.findByTipoEquipamentoId(tipoEquipamentoId).orElseGet(() -> criarNovoParametro(tipoEquipamentoId));
+    }
 }
