@@ -14,6 +14,8 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -151,13 +153,16 @@ public class ParametroService {
         long total = equipamentoRepository.countByTipoEquipamentoId(tipoEquipamentoId);
         long danificados = equipamentoRepository.countByTipoEquipamentoIdAndStatus(tipoEquipamentoId, STATUS_EQUIPAMENTO.DANIFICADO);
 
-        double porcentagem = 0.0;
+        BigDecimal porcentagem = BigDecimal.ZERO;
         if (total > 0) {
-            porcentagem = ((double) danificados / total) * 100;
+            porcentagem = BigDecimal.valueOf(danificados)
+                    .divide(BigDecimal.valueOf(total), 4, RoundingMode.HALF_UP) 
+                    .multiply(BigDecimal.valueOf(100))
+                    .setScale(2, RoundingMode.HALF_UP);
         }
 
         Parametro parametro = buscarOuCriarParametro(tipoEquipamentoId);
-        parametro.setTaxaMediaDefeituososPercentual(porcentagem);
+        parametro.setTaxaMediaDefeituososPercentual(porcentagem.doubleValue());
         parametroRepositorio.save(parametro);
     }
 }
