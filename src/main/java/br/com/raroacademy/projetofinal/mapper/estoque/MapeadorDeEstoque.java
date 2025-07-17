@@ -1,6 +1,7 @@
 package br.com.raroacademy.projetofinal.mapper.estoque;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
@@ -15,6 +16,18 @@ import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 
 @Component
 public class MapeadorDeEstoque {
+	
+	public static List<EstoqueDetalhadoRespostaDTO> mapearPaginaEstoqueDetalhado(Map<Long, List<Equipamento>> agrupadoPorTipo, List<STATUS_EQUIPAMENTO> status) {
+	    return agrupadoPorTipo.values().stream()
+	        .map(equipamentos -> {
+	            long total = equipamentos.size();
+	            long totalComStatus = equipamentos.stream()
+	                .filter(e -> status == null || status.isEmpty() || status.contains(e.getStatus()))
+	                .count();
+	            return MapeadorDeEstoque.converteParaDetalhadoRespostaDTO(equipamentos, status, total, totalComStatus);
+	        })
+	        .toList();
+	}
 	
 	public static EstoqueDetalhadoRespostaDTO converteParaDetalhadoRespostaDTO(List<Equipamento> equipamentos, List<STATUS_EQUIPAMENTO> status, Long total, Long totalComStatus) {
         if (equipamentos == null || equipamentos.isEmpty()) {

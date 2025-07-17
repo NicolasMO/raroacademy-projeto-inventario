@@ -1,6 +1,7 @@
 package br.com.raroacademy.projetofinal.service.estoque;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -44,9 +45,8 @@ public class EstoqueService {
         
         auxiliarEstoqueService.validarEstoqueNaoVazio(estoquePagina, "Nenhum equipamento encontrado para os filtros informados.");
 
-        List<EstoqueDetalhadoRespostaDTO> estoqueEquipamentos = auxiliarEstoqueService.agruparPorTipo(estoquePagina.getContent()).values().stream()
-                .map(eequipamento -> auxiliarEstoqueService.converteParaDetalhadoRespostaDTO(eequipamento, status))
-                .toList();
+        Map<Long, List<Equipamento>> agrupadoPorTipo = auxiliarEstoqueService.agruparPorTipo(estoquePagina.getContent());
+        List<EstoqueDetalhadoRespostaDTO> estoqueEquipamentos = MapeadorDeEstoque.mapearPaginaEstoqueDetalhado(agrupadoPorTipo, status);
         
         return MapeadorDeEstoque.mapearParaPaginaDTO(estoqueEquipamentos, estoquePagina.getNumber(),
         				estoquePagina.getTotalPages(), estoquePagina.getTotalElements(),

@@ -9,12 +9,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
-import br.com.raroacademy.projetofinal.dto.estoque.EstoqueDetalhadoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.estoque.EstoqueGeralRespostaDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.exception.equipamento.tipoEquipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.estoque.EstoqueNaoEncontradoException;
-import br.com.raroacademy.projetofinal.mapper.estoque.MapeadorDeEstoque;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
@@ -58,13 +56,7 @@ public class AuxiliarEstoqueService {
             .collect(Collectors.groupingBy(e -> e.getTipoEquipamento().getId()));
     }
     
-    public EstoqueDetalhadoRespostaDTO converteParaDetalhadoRespostaDTO(List<Equipamento> equipamentos, List<STATUS_EQUIPAMENTO> status) {
-        Long tipoId = equipamentos.get(0).getTipoEquipamento().getId();
-        Long total = contarTotalPorTipo(tipoId);
-        Long totalStatus = (status != null && !status.isEmpty()) ? contarPorTipoEStatus(tipoId, status) : null;
-
-        return MapeadorDeEstoque.converteParaDetalhadoRespostaDTO(equipamentos, status, total, totalStatus);
-    }
+    
     
     public void validarEstoqueNaoVazio(Page<?> pagina, String mensagemErro) {
         if (pagina.isEmpty()) {

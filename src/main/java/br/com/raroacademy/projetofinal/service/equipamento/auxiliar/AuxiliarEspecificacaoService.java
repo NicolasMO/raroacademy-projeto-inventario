@@ -37,6 +37,12 @@ public class AuxiliarEspecificacaoService {
 		return espececificacao;
 	}
 	
+	public Especificacao buscarEspecificacaoPorDescricaoEValor(String descricao, String valor) {
+	    Especificacao especificacao = especificacaoRepository.findByDescricaoIgnoreCaseAndValorIgnoreCase(descricao, valor)
+	        .orElseThrow(() -> new EspecificacaoNaoEncontradaException("Especificação não encontrada."));
+	    return especificacao;
+	}
+	
 	public void deletarEspecificaocao(Especificacao especificacao) {
 		especificacaoRepository.delete(especificacao);
     }

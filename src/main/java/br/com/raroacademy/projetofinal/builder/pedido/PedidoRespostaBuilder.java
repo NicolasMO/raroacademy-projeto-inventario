@@ -9,14 +9,14 @@ import org.springframework.stereotype.Component;
 import br.com.raroacademy.projetofinal.dto.pedido.EquipamentoPedidoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoRespostaPaginaDTO;
-import br.com.raroacademy.projetofinal.mapper.pedido.PedidoMapper;
+import br.com.raroacademy.projetofinal.mapper.pedido.MapeadorDePedidos;
 
 
 @Component
 public class PedidoRespostaBuilder {
 
 	@Autowired
-    private PedidoMapper pedidoMapper;
+    private MapeadorDePedidos mapeadorDePedidos;
 
 	public PedidoRespostaPaginaDTO montarPagina(long totalSolicitados, long totalEntregues, long totalPendentes,
             List<PedidoRespostaDTO> entregasDTO, int numeroPagina, int totalPaginas, long totalElementos
