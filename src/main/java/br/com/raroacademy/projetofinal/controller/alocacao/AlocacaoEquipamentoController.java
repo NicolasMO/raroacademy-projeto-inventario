@@ -4,7 +4,6 @@ import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
@@ -31,13 +30,12 @@ public class AlocacaoEquipamentoController {
 
     @GetMapping
     public ResponseEntity<Page<AlocacaoEquipamentoRespostaDTO>> listarTodos(
-		@RequestParam(defaultValue = "0") int pagina,
-		@RequestParam(defaultValue = "10") int tamanho
-		)
+			@RequestParam(defaultValue = "0") int pagina,
+			@RequestParam(defaultValue = "10") int tamanho,
+			Pageable paginacao
+			)
     {
-    	Pageable paginacao = PageRequest.of(pagina, tamanho);
-        Page<AlocacaoEquipamentoRespostaDTO> lista = alocacaoEquipamentoService.listarTodos(paginacao);
-        return ResponseEntity.ok(lista);
+        return ResponseEntity.ok(alocacaoEquipamentoService.listarTodos(paginacao));
     }
     
     /*
@@ -48,12 +46,11 @@ public class AlocacaoEquipamentoController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
             @RequestParam(defaultValue = "0") int pagina,
-            @RequestParam(defaultValue = "10") int tamanho
+            @RequestParam(defaultValue = "10") int tamanho,
+            Pageable paginacao
     		) 
     {
-    	Pageable paginacao = PageRequest.of(pagina, tamanho);
-    	AlocacaoEquipamentoRelatorioDTO dto = alocacaoEquipamentoService.gerarRelatorioDeEquipamentosAlocadosComDevolucaoPrevistaPorPeriodo(inicio, fim, paginacao);
-        return ResponseEntity.ok(dto);
+        return ResponseEntity.ok(alocacaoEquipamentoService.gerarRelatorioDeEquipamentosAlocadosComDevolucaoPrevistaPorPeriodo(inicio, fim, paginacao));
     }
     
     /*
@@ -65,12 +62,11 @@ public class AlocacaoEquipamentoController {
     		@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
     		@RequestParam(defaultValue = "0") int pagina,
-            @RequestParam(defaultValue = "10") int tamanho
+            @RequestParam(defaultValue = "10") int tamanho,
+            Pageable paginacao
     		) 
     {
-    	Pageable paginacao = PageRequest.of(pagina, tamanho);
-    	AlocacaoEquipamentoRelatorioDTO dto = alocacaoEquipamentoService.buscarEquipamentosPorColaborador(id, inicio, fim, paginacao);
-        return ResponseEntity.ok(dto);
+        return ResponseEntity.ok(alocacaoEquipamentoService.buscarEquipamentosPorColaborador(id, inicio, fim, paginacao));
     }
 
     

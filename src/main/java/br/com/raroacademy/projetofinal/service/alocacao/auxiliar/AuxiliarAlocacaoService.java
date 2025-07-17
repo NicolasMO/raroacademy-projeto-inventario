@@ -17,6 +17,7 @@ import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoAtualizarDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.EquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.NumeroSerieDuplicadoException;
 import br.com.raroacademy.projetofinal.mapper.alocacao.MapeadorDeAlocacoes;
 import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
@@ -100,7 +101,7 @@ public class AuxiliarAlocacaoService {
             .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
 
         if (equipamento.getStatus() == STATUS_EQUIPAMENTO.ALOCADO) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Equipamento já alocado");
+            throw new NumeroSerieDuplicadoException("Equipamento já alocado");
         }
         return equipamento;
     }

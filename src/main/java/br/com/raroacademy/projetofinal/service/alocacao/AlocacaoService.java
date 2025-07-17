@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoAtualizarDTO;
 import br.com.raroacademy.projetofinal.mapper.alocacao.MapeadorDeAlocacoes;
 import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
@@ -16,7 +15,6 @@ import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.alocacao.auxiliar.AuxiliarAlocacaoService;
-import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
 
 @Service
 public class AlocacaoService {
@@ -27,16 +25,9 @@ public class AlocacaoService {
     @Autowired
     private AlocacaoEquipamentoRepository alocacaoEquipamentoRepository;
 
-    @Autowired
-    private EquipamentoService equipamentoService;
-
-    
     public AlocacaoRespostaDTO cadastrar(AlocacaoRequisicaoDTO dto) {
         Equipamento equipamento = auxiliarAlocacaoService.buscarEquipamentoValido(dto.numeroSerie());
         Colaborador colaborador = auxiliarAlocacaoService.buscarColaborador(dto);
-        
-        EquipamentoAtualizarDTO atualizarDTO = MapeadorDeAlocacoes.paraEquipamentoAtualizarDTO(equipamento);
-        equipamentoService.atualizarEquipamento(equipamento.getNumeroSerie(), atualizarDTO);
         
         Alocacao alocacao = MapeadorDeAlocacoes.paraEntidadeAlocacao(dto, equipamento, colaborador);
         auxiliarAlocacaoService.processarAlocacaoComAtualizacoes(alocacao, equipamento);
