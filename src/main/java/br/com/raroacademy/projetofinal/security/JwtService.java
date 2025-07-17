@@ -1,9 +1,11 @@
 package br.com.raroacademy.projetofinal.security;
 
+import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
+import java.util.Date;
 
 @Component
 public class JwtService {
@@ -12,5 +14,17 @@ public class JwtService {
 
     private Key obterChave() {
         return Keys.hmacShaKeyFor(CHAVE_SECRETA.getBytes());
+    }
+
+    public String gerarToken(String email) {
+        Date agora = new Date();
+        Date expiracao = new Date(agora.getTime() + DURACAO_TOKEN_MILLIS);
+
+        return Jwts.builder()
+                .setSubject(email)
+                .setIssuedAt(agora)
+                .setExpiration(expiracao)
+                .signWith(obterChave(), SignatureAlgorithm.HS256)
+                .compact();
     }
 }
