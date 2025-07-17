@@ -15,13 +15,19 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Table(name = "alocacao_equipamento")
 @Getter
 @Setter
+@AllArgsConstructor
+@Builder
+@NoArgsConstructor
 public class AlocacaoEquipamento {
 
     @Id
@@ -55,5 +61,23 @@ public class AlocacaoEquipamento {
     private STATUS_EQUIPAMENTO statusEquipamento;
 
     private String observacao;
+    
+    public AlocacaoEquipamento(
+    	    Equipamento equipamento,
+    	    Colaborador colaborador,
+    	    LocalDate dataEntregaPrevista,
+    	    LocalDate dataDevolucaoPrevista,
+    	    boolean devolvido,
+    	    STATUS_EQUIPAMENTO statusEquipamento,
+    	    String observacao
+    	) {
+    	    this.equipamento = equipamento;
+    	    this.colaborador = colaborador;
+    	    this.dataEntregaPrevista = dataEntregaPrevista;
+    	    this.dataDevolucaoPrevista = dataDevolucaoPrevista;
+    	    this.devolvido = devolvido;
+    	    this.statusEquipamento = statusEquipamento;
+    	    this.observacao = observacao;
+    	}
     
 }
