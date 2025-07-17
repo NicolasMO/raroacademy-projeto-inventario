@@ -41,7 +41,7 @@ public class MapeadorDeEquipamentos {
             dto.marca(),
             dto.dataAquisicao(),
             0,
-            STATUS_EQUIPAMENTO.DISPONIVEL,
+            dto.statusEquipamento(),
             tipo,
             especificacoes
         );

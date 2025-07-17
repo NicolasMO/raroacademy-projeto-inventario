@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 import br.com.raroacademy.projetofinal.config.desserializador.DesserializadorListaLong;
 import br.com.raroacademy.projetofinal.config.desserializador.DesserializadorLong;
+import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -22,6 +23,9 @@ public record EquipamentoRequisicaoDTO(
         
         @NotNull
         LocalDate dataAquisicao,
+        
+        @NotNull
+        STATUS_EQUIPAMENTO statusEquipamento,
         
         @NotNull
         @JsonDeserialize(using = DesserializadorLong.class)
