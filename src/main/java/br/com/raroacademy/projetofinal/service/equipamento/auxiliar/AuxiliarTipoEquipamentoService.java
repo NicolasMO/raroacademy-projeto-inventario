@@ -30,6 +30,11 @@ public class AuxiliarTipoEquipamentoService {
         return tiposEquipamentos;
 	}
 	
+	public TipoEquipamento buscarTipoPorNome(String nome) {
+        return tipoEquipamentoRepository.findByNomeIgnoreCase(nome)
+                .orElseThrow(() -> new TipoEquipamentoNaoEncontradoException("Tipo de equipamento '" + nome + "' não encontrado."));
+    }
+	
 	public void deletarTipoEquipamento(TipoEquipamento tipoEquipamento) {
     	tipoEquipamentoRepository.delete(tipoEquipamento);
     }

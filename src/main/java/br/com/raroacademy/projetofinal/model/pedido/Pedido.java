@@ -16,11 +16,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
 @Table(name = "pedidos")
 public class Pedido {
 	
@@ -43,5 +45,11 @@ public class Pedido {
 
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<EquipamentoPedido> equipamentos = new HashSet<>();
+
+	public Pedido(LocalDate dataSolicitacao, LocalDate dataPrevisaoEntrega, STATUS_PEDIDO status) {
+		this.dataSolicitacao = dataSolicitacao;
+		this.dataPrevisaoEntrega = dataPrevisaoEntrega;
+		this.status = status;
+	}
 
 }
