@@ -24,16 +24,14 @@ public class AlocacaoService {
 	@Autowired
 	private AuxiliarAlocacaoService auxiliarAlocacaoService;
 
-
     @Autowired
     private AlocacaoEquipamentoRepository alocacaoEquipamentoRepository;
-
 
     @Autowired
     private EquipamentoService equipamentoService;
 
     
-    public void cadastrar(AlocacaoRequisicaoDTO dto) {
+    public AlocacaoRespostaDTO cadastrar(AlocacaoRequisicaoDTO dto) {
         Equipamento equipamento = auxiliarAlocacaoService.buscarEquipamentoValido(dto.numeroSerie());
         Colaborador colaborador = auxiliarAlocacaoService.buscarColaborador(dto);
         
@@ -45,21 +43,26 @@ public class AlocacaoService {
         
         AlocacaoEquipamento alocacaoEquipamento = MapeadorDeAlocacoes.paraEntidadeAlocacaoEquipamento(dto, equipamento, colaborador);
         alocacaoEquipamentoRepository.save(alocacaoEquipamento);
+        
+        return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
-    public void atualizaDataEnvio(Long id, AlocacaoAtualizarDatasDTO dto) {
+    public AlocacaoRespostaDTO atualizaDataEnvio(Long id, AlocacaoAtualizarDatasDTO dto) {
     	Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataEnvio);
-        auxiliarAlocacaoService.salvarAlocacao(alocacao);
+        auxiliarAlocacaoService.salvarAlocacao(alocacao);      
+        return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
-    public void atualizaDataEntrega(Long id, AlocacaoAtualizarDatasDTO dto) {
+    public AlocacaoRespostaDTO atualizaDataEntrega(Long id, AlocacaoAtualizarDatasDTO dto) {
     	Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataEntrega);
-    	auxiliarAlocacaoService.salvarAlocacao(alocacao);
+    	auxiliarAlocacaoService.salvarAlocacao(alocacao);   	
+    	return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
-    public void atualizaDataDevolucao(Long id, AlocacaoAtualizarDatasDTO dto) {
+    public AlocacaoRespostaDTO atualizaDataDevolucao(Long id, AlocacaoAtualizarDatasDTO dto) {
     	Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataDevolucao);
-        auxiliarAlocacaoService.salvarAlocacao(alocacao);
+        auxiliarAlocacaoService.salvarAlocacao(alocacao);      
+        return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
     public Page<AlocacaoRespostaDTO> listarTodas(Pageable paginacao) {
