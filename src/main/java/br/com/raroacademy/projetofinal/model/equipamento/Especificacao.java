@@ -39,4 +39,10 @@ public class Especificacao {
         this.descricao = descricao;
         this.valor = valor;
     }
+    
+    public void atualizarDados(String descricao, String valor) {
+    	this.descricao = descricao;
+        this.valor = valor;
+    }
+
 }

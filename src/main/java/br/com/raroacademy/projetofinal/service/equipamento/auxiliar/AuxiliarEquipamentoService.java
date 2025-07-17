@@ -10,6 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.EquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.NumeroSerieDuplicadoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.especificacao.EspecificacaoNaoEncontradaException;
 import br.com.raroacademy.projetofinal.exception.equipamento.tipoEquipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
@@ -64,8 +65,12 @@ public class AuxiliarEquipamentoService {
         return especificacoes;
     }
 
-    public boolean existeNumeroSerie(String numeroSerie) {
-        return equipamentoRepository.existsById(numeroSerie);
+    public void validarNumeroSerieNaoExistente(String numeroSerie) {
+        if (equipamentoRepository.existsById(numeroSerie)) {
+            throw new NumeroSerieDuplicadoException(
+                "Já existe um equipamento com esse número de série: " + numeroSerie
+            );
+        }
     }
     
 }

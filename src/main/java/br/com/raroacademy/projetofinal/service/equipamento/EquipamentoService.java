@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoAtualizarDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRespostaDTO;
-import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.NumeroSerieDuplicadoException;
 import br.com.raroacademy.projetofinal.mapper.equipamento.MapeadorDeEquipamentos;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
@@ -29,10 +28,8 @@ public class EquipamentoService {
 
 
     public void criar(EquipamentoRequisicaoDTO dto) {
-    	if (auxiliarEquipamentoService.existeNumeroSerie(dto.numeroSerie())) {
-            throw new NumeroSerieDuplicadoException("Já existe um equipamento com esse número de série: " + dto.numeroSerie());
-        }
-
+    	auxiliarEquipamentoService.validarNumeroSerieNaoExistente(dto.numeroSerie());
+    	
     	TipoEquipamento tipo = auxiliarEquipamentoService.buscarTipoPorId(dto.tipoEquipamentoId());
         Set<Especificacao> especificacoes = auxiliarEquipamentoService.buscarEspecificacoesValidas(dto.especificacoesIds());
 
