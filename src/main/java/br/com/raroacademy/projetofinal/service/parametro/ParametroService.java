@@ -2,10 +2,12 @@ package br.com.raroacademy.projetofinal.service.parametro;
 
 import br.com.raroacademy.projetofinal.dto.parametro.ParametroDTO;
 import br.com.raroacademy.projetofinal.dto.parametro.TempoEnvioRegiaoDTO;
+import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.exception.equipamento.tipoEquipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.model.parametro.Parametro;
 import br.com.raroacademy.projetofinal.model.parametro.TempoEnvioPorRegiao;
+import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
 import jakarta.transaction.Transactional;
@@ -22,10 +24,11 @@ public class ParametroService {
     private ParametroRepositorio parametroRepositorio;
 
     @Autowired
-    private ParametroRepositorio repositorio;
+    private TipoEquipamentoRepository tipoEquipamentoRepository;
 
     @Autowired
-    private TipoEquipamentoRepository tipoEquipamentoRepository;
+    private EquipamentoRepository equipamentoRepository;
+
 
 
     @Transactional
@@ -52,15 +55,15 @@ public class ParametroService {
         }
 
         parametro.setTemposEnvio(tempos);
-        repositorio.save(parametro);
+        parametroRepositorio.save(parametro);
     }
 
     public List<Parametro> listar() {
-        return repositorio.findAll();
+        return parametroRepositorio.findAll();
     }
 
     public void atualizar(Long id, ParametroDTO dto) {
-        Parametro parametro = repositorio.findById(id).orElseThrow(() -> new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado."));
+        Parametro parametro = parametroRepositorio.findById(id).orElseThrow(() -> new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado."));
 
         parametro.setTempoMedioReposicaoDias(dto.tempoMedioReposicaoDias());
         parametro.setTempoMedioConsumoEstoqueDias(dto.tempoMedioConsumoEstoqueDias());
@@ -79,14 +82,14 @@ public class ParametroService {
 
         parametro.getTemposEnvio().addAll(novosTempos);
 
-        repositorio.save(parametro);
+        parametroRepositorio.save(parametro);
     }
 
     public void deletar(Long id) {
-        if (!repositorio.existsById(id)) {
+        if (!parametroRepositorio.existsById(id)) {
             throw new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado.");
         }
-        repositorio.deleteById(id);
+        parametroRepositorio.deleteById(id);
     }
 
     @Transactional
@@ -142,5 +145,19 @@ public class ParametroService {
                             parametro.getTemposEnvio().add(novoTempo);
                         }
                 );
+    }
+
+    public void atualizarTaxaMediaDefeituosos(Long tipoEquipamentoId) {
+        long total = equipamentoRepository.countByTipoEquipamentoId(tipoEquipamentoId);
+        long danificados = equipamentoRepository.countByTipoEquipamentoIdAndStatus(tipoEquipamentoId, STATUS_EQUIPAMENTO.DANIFICADO);
+
+        double porcentagem = 0.0;
+        if (total > 0) {
+            porcentagem = ((double) danificados / total) * 100;
+        }
+
+        Parametro parametro = buscarOuCriarParametro(tipoEquipamentoId);
+        parametro.setTaxaMediaDefeituososPercentual(porcentagem);
+        parametroRepositorio.save(parametro);
     }
 }
