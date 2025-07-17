@@ -13,7 +13,7 @@ import br.com.raroacademy.projetofinal.dto.estoque.EstoqueDetalhadoPaginaDTO;
 import br.com.raroacademy.projetofinal.dto.estoque.EstoqueDetalhadoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.estoque.EstoqueGeralRespostaDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
-import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.tipoEquipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.estoque.EstoqueNaoEncontradoException;
 import br.com.raroacademy.projetofinal.mapper.estoque.EstoqueMapper;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;

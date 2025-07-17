@@ -5,11 +5,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import br.com.raroacademy.projetofinal.dto.equipamento.AtualizarTipoEquipamentoEstoqueMinimoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRespostaDTO;
-import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoDuplicadoException;
-import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.AtualizarTipoEquipamentoEstoqueMinimoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRespostaDTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.tipoEquipamento.TipoEquipamentoDuplicadoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.tipoEquipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 

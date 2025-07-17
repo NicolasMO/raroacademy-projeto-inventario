@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.dto.equipamento;
+package br.com.raroacademy.projetofinal.dto.equipamento.especificacao;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

@@ -5,8 +5,8 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRespostaDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.estoque.EstoqueDetalhadoRespostaDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;

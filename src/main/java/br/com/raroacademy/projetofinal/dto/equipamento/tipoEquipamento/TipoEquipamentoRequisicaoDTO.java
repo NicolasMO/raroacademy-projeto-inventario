@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.dto.equipamento;
+package br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 

@@ -5,10 +5,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRespostaDTO;
-import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoDuplicadaException;
-import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoNaoEncontradaException;
+import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRespostaDTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.especificacao.EspecificacaoDuplicadaException;
+import br.com.raroacademy.projetofinal.exception.equipamento.especificacao.EspecificacaoNaoEncontradaException;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
 import jakarta.validation.Valid;

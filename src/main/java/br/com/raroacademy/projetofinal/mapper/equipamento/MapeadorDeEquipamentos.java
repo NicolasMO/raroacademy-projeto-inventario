@@ -5,9 +5,9 @@ import java.util.Set;
 
 import org.springframework.stereotype.Component;
 
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRespostaDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRespostaDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;

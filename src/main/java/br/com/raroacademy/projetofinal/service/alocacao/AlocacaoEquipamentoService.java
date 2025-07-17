@@ -14,7 +14,7 @@ import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamen
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoResumoProjection;
 import br.com.raroacademy.projetofinal.exception.alocacao.equipamento.EquipamentoAlocadoNaoEncontradoException;
-import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.EquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.mapper.alocacao.AlocacaoEquipamentoMapper;
 import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;

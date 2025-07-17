@@ -14,9 +14,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoAtualizarDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRespostaDTO;
 import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

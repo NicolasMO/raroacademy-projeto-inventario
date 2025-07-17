@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.dto.equipamento;
+package br.com.raroacademy.projetofinal.dto.equipamento.equipamento;
 
 import java.time.LocalDate;
 import java.util.List;

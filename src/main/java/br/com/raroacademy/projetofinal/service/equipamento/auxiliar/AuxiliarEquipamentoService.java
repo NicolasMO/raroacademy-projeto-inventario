@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.service.equipamento;
+package br.com.raroacademy.projetofinal.service.equipamento.auxiliar;
 
 import java.util.HashSet;
 import java.util.List;
@@ -9,9 +9,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
-import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
-import br.com.raroacademy.projetofinal.exception.equipamento.EspecificacaoNaoEncontradaException;
-import br.com.raroacademy.projetofinal.exception.equipamento.TipoEquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.EquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.especificacao.EspecificacaoNaoEncontradaException;
+import br.com.raroacademy.projetofinal.exception.equipamento.tipoEquipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
