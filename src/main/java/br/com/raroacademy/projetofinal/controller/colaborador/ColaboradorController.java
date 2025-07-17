@@ -11,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -90,5 +91,16 @@ public class ColaboradorController {
         return ResponseEntity.ok(Map.of("mensagem", "Colaborador reativado com sucesso!"));
     }
 
+    @GetMapping("/novas-contratacoes")
+    public ResponseEntity<Page<ColaboradorRespostaDTO>> buscarNovasContratacoes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        Pageable paginacao = PageRequest.of(page, size, Sort.by("dataAdmissao").ascending());
+
+        Page<ColaboradorRespostaDTO> paginaResultado = service.buscarNovasContratacoesPaginadas(paginacao);
+
+        return ResponseEntity.ok(paginaResultado);
+    }
 
 }

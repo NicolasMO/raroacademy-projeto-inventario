@@ -17,6 +17,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+
 @Service
 public class ColaboradorService {
 
@@ -149,5 +151,12 @@ public class ColaboradorService {
                 .orElseThrow(() -> new EntityNotFoundException("Colaborador com ID " + id + " não encontrado."));
         colaborador.setStatusAtivo(true);
         colaboradorRepository.save(colaborador);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<ColaboradorRespostaDTO> buscarNovasContratacoesPaginadas(Pageable pageable) {
+        LocalDate hoje = LocalDate.now();
+        return colaboradorRepository.findByDataAdmissaoGreaterThanEqual(hoje, pageable)
+                .map(colaboradorMapper::toRespostaDTO);
     }
 }

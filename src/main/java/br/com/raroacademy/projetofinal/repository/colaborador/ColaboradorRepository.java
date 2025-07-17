@@ -11,6 +11,10 @@ import java.time.LocalDate;
 @Repository
 public interface ColaboradorRepository extends JpaRepository<Colaborador, Long> {
     Page<Colaborador> findByStatusAtivoTrue(Pageable pageable);
+
     Page<Colaborador> findByStatusAtivoFalse(Pageable pageable);
+
     Colaborador findByNome(String nome);
+
+    Page<Colaborador> findByDataAdmissaoGreaterThanEqual(LocalDate data, Pageable pageable);
 }

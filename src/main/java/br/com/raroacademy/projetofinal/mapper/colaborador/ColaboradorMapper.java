@@ -20,8 +20,8 @@ public class ColaboradorMapper {
         colaborador.setCpf(dto.cpf());
         colaborador.setCargo(dto.cargo());
         colaborador.setTelefone(dto.telefone());
-        colaborador.setData_admissao(dto.data_admissao());
-        colaborador.setData_demissao(dto.data_demissao());
+        colaborador.setDataAdmissao(dto.data_admissao());
+        colaborador.setDataDemissao(dto.data_demissao());
         colaborador.setStatusAtivo(true);
         colaborador.setEndereco(endereco);
         endereco.setColaborador(colaborador);
@@ -42,8 +42,8 @@ public class ColaboradorMapper {
                 entity.getCpf(),
                 entity.getCargo(),
                 entity.getTelefone(),
-                entity.getData_admissao(),
-                entity.getData_demissao(),
+                entity.getDataAdmissao(),
+                entity.getDataDemissao(),
                 enderecoDTO
         );
     }
@@ -55,8 +55,8 @@ public class ColaboradorMapper {
         colaborador.setCpf(dto.cpf());
         colaborador.setCargo(dto.cargo());
         colaborador.setTelefone(dto.telefone());
-        colaborador.setData_admissao(dto.data_admissao());
-        colaborador.setData_demissao(dto.data_demissao());
+        colaborador.setDataAdmissao(dto.data_admissao());
+        colaborador.setDataDemissao(dto.data_demissao());
     }
 
     // 🔹 Atualização parcial (PATCH)
@@ -66,7 +66,7 @@ public class ColaboradorMapper {
         if (dto.cpf() != null && !dto.cpf().isBlank()) colaborador.setCpf(dto.cpf());
         if (dto.cargo() != null && !dto.cargo().isBlank()) colaborador.setCargo(dto.cargo());
         if (dto.telefone() != null && !dto.telefone().isBlank()) colaborador.setTelefone(dto.telefone());
-        if (dto.data_admissao() != null) colaborador.setData_admissao(dto.data_admissao());
-        if (dto.data_demissao() != null) colaborador.setData_demissao(dto.data_demissao());
+        if (dto.data_admissao() != null) colaborador.setDataAdmissao(dto.data_admissao());
+        if (dto.data_demissao() != null) colaborador.setDataDemissao(dto.data_demissao());
     }
 }
