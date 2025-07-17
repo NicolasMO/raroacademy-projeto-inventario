@@ -2,6 +2,7 @@ package br.com.raroacademy.projetofinal.service.equipamento;
 
 import java.util.Set;
 
+import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,6 +17,8 @@ import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
 import br.com.raroacademy.projetofinal.service.estoque.EstoqueService;
+import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
+
 
 @Service
 public class EquipamentoService {
@@ -26,17 +29,25 @@ public class EquipamentoService {
     @Autowired
     private EstoqueService estoqueService;
 
+    @Autowired
+    private ParametroService parametroService;
+
+    @Autowired
+    private EquipamentoRepository equipamentoRepository;
+
 
     public EquipamentoRespostaDTO criar(EquipamentoRequisicaoDTO dto) {
     	auxiliarEquipamentoService.validarNumeroSerieNaoExistente(dto.numeroSerie());
-    	
+
     	TipoEquipamento tipo = auxiliarEquipamentoService.buscarTipoPorId(dto.tipoEquipamentoId());
         Set<Especificacao> especificacoes = auxiliarEquipamentoService.buscarEspecificacoesValidas(dto.especificacoesIds());
 
         Equipamento novoEquipamento = MapeadorDeEquipamentos.converteDoDTO(dto, tipo, especificacoes);
         auxiliarEquipamentoService.salvarEquipamento(novoEquipamento);
         estoqueService.verificarEstoquePorTipo(tipo.getId());
-        
+        equipamentoRepository.save(novoEquipamento);
+        parametroService.atualizarTaxaMediaDefeituosos(novoEquipamento.getTipoEquipamento().getId());
+
         return MapeadorDeEquipamentos.converteParaDTO(novoEquipamento);
     }
 
@@ -55,6 +66,7 @@ public class EquipamentoService {
         Set<Especificacao> especificacoes = auxiliarEquipamentoService.buscarEspecificacoesValidas(dto.especificacoesIds());
 
         equipamento.atualizarComDTO(dto, tipo, especificacoes);
+        parametroService.atualizarTaxaMediaDefeituosos(tipo.getId());
         
         return MapeadorDeEquipamentos.converteParaDTO(equipamento);
     }
