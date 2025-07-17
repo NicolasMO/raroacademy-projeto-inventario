@@ -9,6 +9,8 @@ import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -38,11 +40,14 @@ public class ColaboradorController {
     }
 
     @GetMapping
-    public ResponseEntity<Map<String, Object>> buscarTodosColaboradores() {
-        Page<ColaboradorRespostaDTO> pagina = service.buscarTodosColaboradoresPaginados();
-        return ResponseEntity.ok(
-                Map.of("mensagem", "Colaboradores encontrados com sucesso!", "dados", pagina)
-        );
+    public ResponseEntity<Page<ColaboradorRespostaDTO>> buscarTodosColaboradores(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        Pageable paginacao = PageRequest.of(page, size);
+        Page<ColaboradorRespostaDTO> paginaResultado = service.buscarTodosColaboradoresPaginados(paginacao);
+
+        return ResponseEntity.ok(paginaResultado);
     }
 
     @DeleteMapping("/{id}")
@@ -82,4 +87,6 @@ public class ColaboradorController {
         service.ativarColaborador(id);
         return ResponseEntity.ok(Map.of("mensagem", "Colaborador reativado com sucesso!"));
     }
+
+
 }

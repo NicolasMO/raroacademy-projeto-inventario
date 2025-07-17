@@ -9,7 +9,7 @@ import br.com.raroacademy.projetofinal.repository.colaborador.EnderecoColaborado
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -17,9 +17,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Component
@@ -127,11 +124,7 @@ public class ColaboradorService {
 
 
     @Transactional
-    public Page<ColaboradorRespostaDTO> buscarTodosColaboradoresPaginados() {
-        int paginaDesejada = 0;
-        int tamanhoPagina = 10;
-
-        Pageable pageable = PageRequest.of(paginaDesejada, tamanhoPagina, Sort.by("nome").ascending());
+    public Page<ColaboradorRespostaDTO> buscarTodosColaboradoresPaginados(Pageable pageable) {
         Page<Colaborador> paginaColaboradores = colaboradorRepository.findByStatusAtivoTrue(pageable);
 
         return paginaColaboradores.map(colaborador -> {
@@ -240,7 +233,7 @@ public class ColaboradorService {
         colaboradorRepository.save(colaborador);
     }
 
-    @org.springframework.transaction.annotation.Transactional(readOnly = true)
+    @Transactional(readOnly = true)
     public Page<ColaboradorRespostaDTO> buscarColaboradoresInativos() {
         Pageable pageable = PageRequest.of(0, 10, Sort.by("nome").ascending());
 
@@ -283,6 +276,8 @@ public class ColaboradorService {
         colaborador.setStatusAtivo(true); // ativar o colaborador
         colaboradorRepository.save(colaborador);
     }
+
+
 
 
 
