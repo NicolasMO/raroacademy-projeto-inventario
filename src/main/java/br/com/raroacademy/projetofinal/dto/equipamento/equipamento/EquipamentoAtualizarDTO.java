@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.dto.equipamento;
+package br.com.raroacademy.projetofinal.dto.equipamento.equipamento;
 
 import java.util.List;
 
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 import br.com.raroacademy.projetofinal.config.desserializador.DesserializadorListaLong;
 import br.com.raroacademy.projetofinal.config.desserializador.DesserializadorLong;
+import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -18,12 +19,13 @@ public record EquipamentoAtualizarDTO(
         @NotBlank(message = "A marca não pode ser vazia.")
         String marca,
  
-        @NotNull
         @JsonDeserialize(using = DesserializadorLong.class)
 		@NotNull(message = "O ID do tipo de equipamento é obrigatório.")
         Long tipoEquipamentoId,
- 
+        
         @NotNull
+        STATUS_EQUIPAMENTO statusEquipamento,
+ 
         @JsonDeserialize(using = DesserializadorListaLong.class)
 		@NotNull(message = "A lista de especificações é obrigatória.")
         List<Long> especificacoesIds

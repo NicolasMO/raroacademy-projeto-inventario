@@ -1,29 +1,32 @@
 package br.com.raroacademy.projetofinal.service.alocacao;
 
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
-import br.com.raroacademy.projetofinal.dto.alocacao.*;
-import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
-import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
-import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
-import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
-import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
-import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
-import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
-import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
-import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
-import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoEquipamentoRepository;
-import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
-import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.time.temporal.ChronoUnit;
-import java.util.List;
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoAtualizarDTO;
+import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.EquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
+import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
+import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
+import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
+import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
+import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoEquipamentoRepository;
+import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
+import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
+import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
+import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
+import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
 
 @Service
 public class AlocacaoService {
@@ -72,10 +75,11 @@ public class AlocacaoService {
                 equipamento.getModelo(),
                 equipamento.getMarca(),
                 equipamento.getTipoEquipamento().getId(),
+                STATUS_EQUIPAMENTO.ALOCADO,
                 equipamento.getEspecificacoes().stream().map(Especificacao::getId).toList()
         );
 
-        equipamentoService.atualizar(equipamento.getNumeroSerie(), atualizarDTO, STATUS_EQUIPAMENTO.ALOCADO);
+        equipamentoService.atualizarEquipamento(equipamento.getNumeroSerie(), atualizarDTO);
 
         Alocacao alocacao = new Alocacao(
                 equipamento,
