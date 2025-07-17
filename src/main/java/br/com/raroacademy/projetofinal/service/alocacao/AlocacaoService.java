@@ -50,7 +50,7 @@ public class AlocacaoService {
     public void cadastrar(AlocacaoRequisicaoDTO dto) {
 
         Colaborador colaborador = new Colaborador();
-
+        List<Equipamento> equipamentos = equipamentoRepository.findAll();
         Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
                 .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
 

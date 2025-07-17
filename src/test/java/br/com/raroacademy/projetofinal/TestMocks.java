@@ -1,10 +1,14 @@
 package br.com.raroacademy.projetofinal;
 
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRecebimentoDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.EnderecoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
@@ -17,6 +21,8 @@ import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TestMocks {
 
@@ -99,9 +105,38 @@ public class TestMocks {
         );
     }
 
+    public static ColaboradorRequisicaoDTO novaRequisicaoColaborador2() {
+        return new ColaboradorRequisicaoDTO(
+                "Mateus",
+                "mateusteste@gmail.com",
+                "12345678910",
+                "Dev Junior",
+                "(31) 999990000",
+                new EnderecoRequisicaoDTO(
+                        "32809-232",
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                ),
+                Date.valueOf("2025-08-01"),
+                Date.valueOf("2026-08-01")
+        );
+    }
+
     public static TipoEquipamento novoTipoEquipamento() {
         return new TipoEquipamento(
                 null,
+                "Celular",
+                5,
+                20
+        );
+    }
+
+    public static TipoEquipamentoRequisicaoDTO novaRequisicaoTipoEquipamento() {
+        return new TipoEquipamentoRequisicaoDTO(
                 "Celular",
                 5,
                 20
@@ -117,6 +152,13 @@ public class TestMocks {
         );
     }
 
+    public static EspecificacaoRequisicaoDTO novaRequisicaoEspecificacao() {
+        return new EspecificacaoRequisicaoDTO(
+                "Armazenamento",
+                "16 GB"
+        );
+    }
+
     public static Equipamento novoEquipamento() {
         return new Equipamento(
                 "SG001",
@@ -127,6 +169,28 @@ public class TestMocks {
                 STATUS_EQUIPAMENTO.DISPONIVEL,
                 null,
                 null
+        );
+    }
+
+    public static EquipamentoRequisicaoDTO novaRequisicaoEquipamento() {
+        return new EquipamentoRequisicaoDTO(
+                "SG001",
+                "Galaxy S20",
+                "Samsung",
+                LocalDate.of(2022, Month.JUNE, 14),
+                1L,
+                new ArrayList<>(List.of(1L))
+        );
+    }
+
+    public static EquipamentoRequisicaoDTO novaRequisicaoEquipamento2() {
+        return new EquipamentoRequisicaoDTO(
+                "SG002",
+                "Galaxy S20",
+                "Samsung",
+                LocalDate.of(2022, Month.JUNE, 14),
+                1L,
+                new ArrayList<>(List.of(1L))
         );
     }
 
@@ -156,27 +220,45 @@ public class TestMocks {
         );
     }
 
-    public static AlocacaoRequisicaoDTO novaRequisicaoAlocacao(Alocacao alocacao) {
+    public static AlocacaoRequisicaoDTO novaRequisicaoAlocacao() {
         return new AlocacaoRequisicaoDTO(
-                alocacao.getEquipamento().getNumeroSerie(),
-                alocacao.getColaborador().getId(),
-                alocacao.getDataEnvio(),
+                "SG001",
+                1L,
+                LocalDate.of(2025, Month.AUGUST, 1),
                 null,
-                alocacao.getDataEntregaPrevista(),
+                LocalDate.of(2025, Month.AUGUST, 8),
                 null,
-                alocacao.getDataDevolucaoPrevista()
+                LocalDate.of(2026, Month.AUGUST, 8)
         );
     }
 
-    public static AlocacaoRequisicaoDTO novaRequisicaoAlocacaoSemColaborador(Alocacao alocacao) {
+    public static AlocacaoRequisicaoDTO novaRequisicaoAlocacao2() {
         return new AlocacaoRequisicaoDTO(
-                alocacao.getEquipamento().getNumeroSerie(),
+                "SG002",
+                1L,
+                LocalDate.of(2025, Month.AUGUST, 1),
                 null,
-                alocacao.getDataEnvio(),
+                LocalDate.of(2025, Month.AUGUST, 8),
                 null,
-                alocacao.getDataEntregaPrevista(),
+                LocalDate.of(2026, Month.AUGUST, 8)
+        );
+    }
+
+    public static AlocacaoAtualizarDatasDTO novaData() {
+        return new AlocacaoAtualizarDatasDTO(
+                LocalDate.of(2025, Month.AUGUST, 9)
+        );
+    }
+
+    public static AlocacaoRequisicaoDTO novaRequisicaoAlocacaoSemColaborador() {
+        return new AlocacaoRequisicaoDTO(
+                "SG001",
                 null,
-                alocacao.getDataDevolucaoPrevista()
+                LocalDate.of(2025, Month.AUGUST, 1),
+                null,
+                LocalDate.of(2025, Month.AUGUST, 8),
+                null,
+                LocalDate.of(2026, Month.AUGUST, 8)
         );
     }
 

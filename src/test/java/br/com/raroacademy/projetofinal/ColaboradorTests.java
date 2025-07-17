@@ -62,4 +62,9 @@ public class ColaboradorTests {
         ColaboradorRespostaDTO colaborador = colaboradorService.buscarPorId(1L);
         assertEquals(colaborador.id(), 1L);
     }
+
+    @Test
+    void deveRetornarTodosColaboradoresPaginados() {
+
+    }
 }

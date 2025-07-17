@@ -3,6 +3,10 @@ package br.com.raroacademy.projetofinal;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.exception.equipamento.NumeroSerieDuplicadoException;
 import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
@@ -12,10 +16,12 @@ import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
+import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.alocacao.AlocacaoService;
+import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
 import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
 import br.com.raroacademy.projetofinal.service.equipamento.EspecificacaoService;
 import br.com.raroacademy.projetofinal.service.equipamento.TipoEquipamentoService;
@@ -71,6 +77,12 @@ public class AlocacaoTests {
     @Autowired
     private AlocacaoEquipamentoRepository alocacaoEquipamentoRepository;
 
+    @Autowired
+    private ColaboradorRepository colaboradorRepository;
+
+    @Autowired
+    private ColaboradorService colaboradorService;
+
     @PersistenceContext
     private EntityManager entityManager;
 
@@ -93,28 +105,27 @@ public class AlocacaoTests {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
 
-        entityManager.persist(colaborador);
         colaborador.setEndereco(enderecoColaborador);
 
         enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
         TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
         Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
         Equipamento equipamento = TestMocks.novoEquipamento();
         equipamento.setTipoEquipamento(tipoEquipamento);
         equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
         alocacaoService.cadastrar(dto);
 
         List<Alocacao> alocacoes = alocacaoRepository.findAll();
@@ -126,28 +137,27 @@ public class AlocacaoTests {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
 
-        entityManager.persist(colaborador);
         colaborador.setEndereco(enderecoColaborador);
 
         enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
         TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
         Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
         Equipamento equipamento = TestMocks.novoEquipamento();
         equipamento.setTipoEquipamento(tipoEquipamento);
         equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
         alocacaoService.cadastrar(dto);
 
         assertThrows(NumeroSerieDuplicadoException.class, () -> {
@@ -160,28 +170,27 @@ public class AlocacaoTests {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
 
-        entityManager.persist(colaborador);
         colaborador.setEndereco(enderecoColaborador);
 
         enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
         TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
         Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
         Equipamento equipamento = TestMocks.novoEquipamento();
         equipamento.setTipoEquipamento(tipoEquipamento);
         equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacaoSemColaborador(alocacao);
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacaoSemColaborador();
 
         assertThrows(ResponseStatusException.class, () -> {
             alocacaoService.cadastrar(dto);
@@ -193,28 +202,25 @@ public class AlocacaoTests {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
 
-        entityManager.persist(colaborador);
         colaborador.setEndereco(enderecoColaborador);
 
         enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
         TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
         Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
         Equipamento equipamento = TestMocks.novoEquipamento();
         equipamento.setTipoEquipamento(tipoEquipamento);
         equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
-
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        entityManager.persist(alocacao);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
         Pageable pageable = PageRequest.of(0, 10);
         Page<AlocacaoRespostaDTO> respostaDTOS = alocacaoService.listarTodas(pageable);
@@ -229,30 +235,27 @@ public class AlocacaoTests {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
 
-        entityManager.persist(colaborador);
         colaborador.setEndereco(enderecoColaborador);
 
         enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
         TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
         Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
         Equipamento equipamento = TestMocks.novoEquipamento();
         equipamento.setTipoEquipamento(tipoEquipamento);
         equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        entityManager.persist(alocacao);
-
-        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
 
         alocacaoService.cadastrar(dto);
 
@@ -265,30 +268,27 @@ public class AlocacaoTests {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
 
-        entityManager.persist(colaborador);
         colaborador.setEndereco(enderecoColaborador);
 
         enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
         TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
         Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
         Equipamento equipamento = TestMocks.novoEquipamento();
         equipamento.setTipoEquipamento(tipoEquipamento);
         equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        entityManager.persist(alocacao);
-
-        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
 
         alocacaoService.cadastrar(dto);
         System.out.println("Alocação cadastrada!");
@@ -313,39 +313,34 @@ public class AlocacaoTests {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
 
-        entityManager.persist(colaborador);
         colaborador.setEndereco(enderecoColaborador);
 
         enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
         TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
         Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
         Equipamento equipamento = TestMocks.novoEquipamento();
         equipamento.setTipoEquipamento(tipoEquipamento);
         equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        entityManager.persist(alocacao);
-
-        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
 
         alocacaoService.cadastrar(dto);
         System.out.println("Alocação cadastrada!");
 
         LocalDate dataEntregaAnterior = dto.dataEntrega();
 
-        AlocacaoAtualizarDatasDTO atualizarDatasDTO = new AlocacaoAtualizarDatasDTO(
-                LocalDate.of(2025, Month.AUGUST, 9)
-        );
+        AlocacaoAtualizarDatasDTO atualizarDatasDTO = TestMocks.novaData();
 
         Optional<Alocacao> alocacaoEncontrada = alocacaoRepository.findById(1L);
 
@@ -361,30 +356,27 @@ public class AlocacaoTests {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
 
-        entityManager.persist(colaborador);
         colaborador.setEndereco(enderecoColaborador);
 
         enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
         TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
         Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
         Equipamento equipamento = TestMocks.novoEquipamento();
         equipamento.setTipoEquipamento(tipoEquipamento);
         equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        entityManager.persist(alocacao);
-
-        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
 
         alocacaoService.cadastrar(dto);
         System.out.println("Alocação cadastrada!");
@@ -409,30 +401,27 @@ public class AlocacaoTests {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
 
-        entityManager.persist(colaborador);
         colaborador.setEndereco(enderecoColaborador);
 
         enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
         TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
         Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
         Equipamento equipamento = TestMocks.novoEquipamento();
         equipamento.setTipoEquipamento(tipoEquipamento);
         equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        entityManager.persist(alocacao);
-
-        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
 
         alocacaoService.cadastrar(dto);
         System.out.println("Alocação cadastrada!");
@@ -463,50 +452,28 @@ public class AlocacaoTests {
 
     @Test
     void deveAtualizarTempoConsumoSePossivel() {
-        Colaborador colaborador = TestMocks.novoColaborador();
-        Colaborador colaborador2 = TestMocks.novoColaborador2();
-        EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
-        EnderecoColaborador enderecoColaborador2 = TestMocks.novoEndereco2();
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
 
-        entityManager.persist(colaborador);
-        colaborador.setEndereco(enderecoColaborador);
-        entityManager.persist(colaborador2);
-        colaborador2.setEndereco(enderecoColaborador2);
+        ColaboradorRequisicaoDTO requisicaoDTO2 = TestMocks.novaRequisicaoColaborador2();
+        colaboradorService.salvarColaborador(requisicaoDTO2);
 
-        enderecoColaborador.setColaborador(colaborador);
-        entityManager.persist(enderecoColaborador);
-        enderecoColaborador2.setColaborador(colaborador2);
-        entityManager.persist(enderecoColaborador2);
+        TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
+        tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
-        TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
-        entityManager.persist(tipoEquipamento);
+        EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
+        especificacaoService.criar(especificacaoRequisicaoDTO);
 
-        Especificacao especificacao = TestMocks.novaEspecificacao();
-        entityManager.persist(especificacao);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
+        equipamentoService.criar(equipamentoRequisicaoDTO);
 
-        Equipamento equipamento = TestMocks.novoEquipamento();
-        equipamento.setTipoEquipamento(tipoEquipamento);
-        equipamento.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento);
+        EquipamentoRequisicaoDTO equipamentoRequisicaoDTO2 = TestMocks.novaRequisicaoEquipamento2();
+        equipamentoService.criar(equipamentoRequisicaoDTO2);
 
-        Equipamento equipamento2 = TestMocks.novoEquipamento();
-        equipamento2.setNumeroSerie("SG002");
-        equipamento2.setTipoEquipamento(tipoEquipamento);
-        equipamento2.setEspecificacoes(Set.of(especificacao));
-        entityManager.persist(equipamento2);
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
+        AlocacaoRequisicaoDTO dto2 = TestMocks.novaRequisicaoAlocacao2();
 
-        Alocacao alocacao = TestMocks.novaAlocacao();
-        alocacao.setColaborador(colaborador);
-        alocacao.setEquipamento(equipamento);
-
-        Alocacao alocacao2 = TestMocks.novaAlocacao2();
-        alocacao2.setColaborador(colaborador2);
-        alocacao2.setEquipamento(equipamento2);
-
-        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
         alocacaoService.cadastrar(dto);
-
-        AlocacaoRequisicaoDTO dto2 = TestMocks.novaRequisicaoAlocacao(alocacao2);
         alocacaoService.cadastrar(dto2);
 
         List<Alocacao> alocacoes = alocacaoRepository.findAll();
