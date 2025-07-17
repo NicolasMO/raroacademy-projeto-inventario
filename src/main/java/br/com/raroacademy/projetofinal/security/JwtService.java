@@ -27,4 +27,17 @@ public class JwtService {
                 .signWith(obterChave(), SignatureAlgorithm.HS256)
                 .compact();
     }
+
+    public String validarToken(String token) {
+        try {
+            return Jwts.parserBuilder()
+                    .setSigningKey(obterChave())
+                    .build()
+                    .parseClaimsJws(token)
+                    .getBody()
+                    .getSubject();
+        } catch (JwtException e) {
+            return null;
+        }
+    }
 }
