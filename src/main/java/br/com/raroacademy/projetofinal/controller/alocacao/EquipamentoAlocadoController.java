@@ -26,49 +26,38 @@ import jakarta.validation.Valid;
 public class EquipamentoAlocadoController {
 
 	@Autowired
-    private EquipamentoAlocadoService equipamentoAlocadoService;
+	private EquipamentoAlocadoService equipamentoAlocadoService;
 
-    @GetMapping
-    public ResponseEntity<Page<EquipamentoAlocadoRespostaDTO>> listarTodos(
-			@RequestParam(defaultValue = "0") int pagina,
-			@RequestParam(defaultValue = "10") int tamanho,
-			Pageable paginacao
-			)
-    {
-        return ResponseEntity.ok(equipamentoAlocadoService.listarTodos(paginacao));
-    }
-    
-   
-    @GetMapping("/relatorio")
-    public ResponseEntity<EquipamentoAlocadoRelatorioDTO> gerarRelatorioDeEquipamentosAlocados(
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
-            @RequestParam(defaultValue = "0") int pagina,
-            @RequestParam(defaultValue = "10") int tamanho,
-            Pageable paginacao
-    		) 
-    {
-        return ResponseEntity.ok(equipamentoAlocadoService.gerarRelatorioDeEquipamentosAlocados(inicio, fim, paginacao));
-    }
-    
-    @GetMapping("/colaborador/{id}")
-    public ResponseEntity<EquipamentoAlocadoRelatorioDTO> listarEquipamentosPorColaborador(
-    		@PathVariable Long id,
-    		@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
-    		@RequestParam(defaultValue = "0") int pagina,
-            @RequestParam(defaultValue = "10") int tamanho,
-            Pageable paginacao
-    		) 
-    {
-        return ResponseEntity.ok(equipamentoAlocadoService.buscarEquipamentosPorColaborador(id, inicio, fim, paginacao));
-    }
+	@GetMapping
+	public ResponseEntity<Page<EquipamentoAlocadoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
+			@RequestParam(defaultValue = "10") int tamanho, Pageable paginacao) {
+		return ResponseEntity.ok(equipamentoAlocadoService.listarTodos(paginacao));
+	}
 
-    @PutMapping("/confirmar-recebimento")
-    public ResponseEntity<String> confirmarRecebimento(@RequestBody @Valid EquipamentoAlocadoRecebimentoDTO dto) {
-    	equipamentoAlocadoService.confirmarRecebimentoEquipamento(dto);
-        return ResponseEntity.ok("Equipamento recebido com sucesso.");
-    }
-    
+	@GetMapping("/relatorio")
+	public ResponseEntity<EquipamentoAlocadoRelatorioDTO> gerarRelatorioDeEquipamentosAlocados(
+			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
+			@RequestParam(defaultValue = "0") int pagina, @RequestParam(defaultValue = "10") int tamanho,
+			Pageable paginacao) {
+		return ResponseEntity
+				.ok(equipamentoAlocadoService.gerarRelatorioDeEquipamentosAlocados(inicio, fim, paginacao));
+	}
+
+	@GetMapping("/colaborador/{id}")
+	public ResponseEntity<EquipamentoAlocadoRelatorioDTO> listarEquipamentosPorColaborador(@PathVariable Long id,
+			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
+			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
+			@RequestParam(defaultValue = "0") int pagina, @RequestParam(defaultValue = "10") int tamanho,
+			Pageable paginacao) {
+		return ResponseEntity
+				.ok(equipamentoAlocadoService.buscarEquipamentosPorColaborador(id, inicio, fim, paginacao));
+	}
+
+	@PutMapping("/confirmar-recebimento")
+	public ResponseEntity<String> confirmarRecebimento(@RequestBody @Valid EquipamentoAlocadoRecebimentoDTO dto) {
+		equipamentoAlocadoService.confirmarRecebimentoEquipamento(dto);
+		return ResponseEntity.ok("Equipamento recebido com sucesso.");
+	}
+
 }
-

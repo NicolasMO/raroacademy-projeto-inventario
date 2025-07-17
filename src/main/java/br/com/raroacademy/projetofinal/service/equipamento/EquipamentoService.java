@@ -20,46 +20,49 @@ import br.com.raroacademy.projetofinal.service.estoque.auxiliar.AuxiliarEstoqueS
 @Service
 public class EquipamentoService {
 
-    @Autowired
+	@Autowired
 	private AuxiliarEquipamentoService auxiliarEquipamentoService;
-    
-    @Autowired
-    private AuxiliarEstoqueService auxiliarEstoqueService;
 
+	@Autowired
+	private AuxiliarEstoqueService auxiliarEstoqueService;
 
-    public EquipamentoRespostaDTO criar(EquipamentoRequisicaoDTO dto) {
-    	auxiliarEquipamentoService.validarNumeroSerieNaoExistente(dto.numeroSerie());
-    	
-    	TipoEquipamento tipoEquipamento = auxiliarEquipamentoService.buscarTipoPorId(dto.tipoEquipamentoId());
-        Set<Especificacao> especificacoes = auxiliarEquipamentoService.buscarEspecificacoesValidas(dto.especificacoesIds());
+	public EquipamentoRespostaDTO criar(EquipamentoRequisicaoDTO dto) {
+		auxiliarEquipamentoService.validarNumeroSerieNaoExistente(dto.numeroSerie());
 
-        Equipamento novoEquipamento = MapeadorDeEquipamentos.paraEntidadeEquipamento(dto, tipoEquipamento, especificacoes);
-        auxiliarEquipamentoService.salvarEquipamento(novoEquipamento);
-        auxiliarEstoqueService.verificarEstoquePorTipo(tipoEquipamento.getId());
-        
-        return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(novoEquipamento);
-    }
+		TipoEquipamento tipoEquipamento = auxiliarEquipamentoService.buscarTipoPorId(dto.tipoEquipamentoId());
+		Set<Especificacao> especificacoes = auxiliarEquipamentoService
+				.buscarEspecificacoesValidas(dto.especificacoesIds());
 
-    public EquipamentoRespostaDTO buscarPorNumeroSerie(String numeroSerie) {
-        return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(auxiliarEquipamentoService.buscarEquipamentoPorNumSerie(numeroSerie));
-    }
+		Equipamento novoEquipamento = MapeadorDeEquipamentos.paraEntidadeEquipamento(dto, tipoEquipamento,
+				especificacoes);
+		auxiliarEquipamentoService.salvarEquipamento(novoEquipamento);
+		auxiliarEstoqueService.verificarEstoquePorTipo(tipoEquipamento.getId());
 
-    public Page<EquipamentoRespostaDTO> listarTodos(Pageable paginacao) {
-    	return auxiliarEquipamentoService.listarTodos(paginacao)
-    	        .map(MapeadorDeEquipamentos::paraEquipamentoRespostaDTO);
-    }
-    
-    public EquipamentoRespostaDTO atualizarEquipamento(String numeroSerie, EquipamentoAtualizarDTO dto) {
-    	Equipamento equipamento = auxiliarEquipamentoService.buscarEquipamentoPorNumSerie(numeroSerie);
-        TipoEquipamento tipoEquipamento = auxiliarEquipamentoService.buscarTipoPorId(dto.tipoEquipamentoId());
-        Set<Especificacao> especificacoes = auxiliarEquipamentoService.buscarEspecificacoesValidas(dto.especificacoesIds());
+		return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(novoEquipamento);
+	}
 
-        equipamento.atualizarComDTO(dto, tipoEquipamento, especificacoes);
-        
-        return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(equipamento);
-    }
-    
-    public void deletarEquipamento(String numeroSerie) {
-    	auxiliarEquipamentoService.deletarEquipamento(numeroSerie);
-	}    
+	public EquipamentoRespostaDTO buscarPorNumeroSerie(String numeroSerie) {
+		return MapeadorDeEquipamentos
+				.paraEquipamentoRespostaDTO(auxiliarEquipamentoService.buscarEquipamentoPorNumSerie(numeroSerie));
+	}
+
+	public Page<EquipamentoRespostaDTO> listarTodos(Pageable paginacao) {
+		return auxiliarEquipamentoService.listarTodos(paginacao)
+				.map(MapeadorDeEquipamentos::paraEquipamentoRespostaDTO);
+	}
+
+	public EquipamentoRespostaDTO atualizarEquipamento(String numeroSerie, EquipamentoAtualizarDTO dto) {
+		Equipamento equipamento = auxiliarEquipamentoService.buscarEquipamentoPorNumSerie(numeroSerie);
+		TipoEquipamento tipoEquipamento = auxiliarEquipamentoService.buscarTipoPorId(dto.tipoEquipamentoId());
+		Set<Especificacao> especificacoes = auxiliarEquipamentoService
+				.buscarEspecificacoesValidas(dto.especificacoesIds());
+
+		equipamento.atualizarComDTO(dto, tipoEquipamento, especificacoes);
+
+		return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(equipamento);
+	}
+
+	public void deletarEquipamento(String numeroSerie) {
+		auxiliarEquipamentoService.deletarEquipamento(numeroSerie);
+	}
 }

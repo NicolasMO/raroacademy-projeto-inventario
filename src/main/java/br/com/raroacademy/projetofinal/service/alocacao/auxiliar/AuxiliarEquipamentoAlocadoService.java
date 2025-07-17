@@ -22,89 +22,95 @@ import jakarta.transaction.Transactional;
 
 @Component
 public class AuxiliarEquipamentoAlocadoService {
-	
+
 	@Autowired
-    private EquipamentoAlocadoRepository equipamentoAlocadoRepository;
-	
+	private EquipamentoAlocadoRepository equipamentoAlocadoRepository;
+
 	@Autowired
 	AuxiliarEquipamentoService auxiliarEquipamentoService;
-	
+
 	@Transactional
 	public void confirmarRecebimento(EquipamentoAlocadoRecebimentoDTO dto) {
-	    EquipamentoAlocado equipamentoAlocado = validarEquipamentoAlocado(dto);
-	    
-	    Equipamento equipamento = auxiliarEquipamentoService.buscarEquipamentoPorNumSerie(equipamentoAlocado.getEquipamento().getNumeroSerie());
-	    
-	    equipamento.setStatus(dto.statusEquipamento());
-	    auxiliarEquipamentoService.salvarEquipamento(equipamento);
-	    
-	    equipamentoAlocado.atualizarRecebimento(dto.statusEquipamento(), dto.observacao());
-	    equipamentoAlocadoRepository.save(equipamentoAlocado);
+		EquipamentoAlocado equipamentoAlocado = validarEquipamentoAlocado(dto);
+
+		Equipamento equipamento = auxiliarEquipamentoService
+				.buscarEquipamentoPorNumSerie(equipamentoAlocado.getEquipamento().getNumeroSerie());
+
+		equipamento.setStatus(dto.statusEquipamento());
+		auxiliarEquipamentoService.salvarEquipamento(equipamento);
+
+		equipamentoAlocado.atualizarRecebimento(dto.statusEquipamento(), dto.observacao());
+		equipamentoAlocadoRepository.save(equipamentoAlocado);
 	}
-	
+
 	public Page<EquipamentoAlocadoRespostaDTO> listarTodos(Pageable paginacao) {
 		Page<EquipamentoAlocado> equipamentosAlocados = equipamentoAlocadoRepository.findAll(paginacao);
 		validarSeEstaVazia(equipamentosAlocados);
 		return equipamentosAlocados.map(MapeadorDeEquipamentosAlocados::paraEquipamentoAlocadoRespostaDTO);
 	}
-	
-	public Page<EquipamentoAlocadoRespostaDTO> buscarPorDataDevolucaoPrevistaEntre(LocalDate inicio, LocalDate fim, Pageable paginacao) {
+
+	public Page<EquipamentoAlocadoRespostaDTO> buscarPorDataDevolucaoPrevistaEntre(LocalDate inicio, LocalDate fim,
+			Pageable paginacao) {
 		validarIntervaloDatas(inicio, fim);
-		Page<EquipamentoAlocado> pagina = equipamentoAlocadoRepository.findByDataDevolucaoPrevistaBetween(inicio, fim, paginacao);
+		Page<EquipamentoAlocado> pagina = equipamentoAlocadoRepository.findByDataDevolucaoPrevistaBetween(inicio, fim,
+				paginacao);
 		validarSeEstaVazia(pagina);
 		return pagina.map(MapeadorDeEquipamentosAlocados::paraEquipamentoAlocadoRespostaDTO);
 	}
-	
+
 	public EquipamentoAlocadoRelatorioDTO gerarRelatorio(LocalDate inicio, LocalDate fim, Pageable paginacao) {
 		validarIntervaloDatas(inicio, fim);
 		EquipamentoAlocadoResumoProjection resumo = equipamentoAlocadoRepository.buscarResumoGeral(inicio, fim);
 		Page<EquipamentoAlocadoRespostaDTO> equipamentos = buscarPorDataDevolucaoPrevistaEntre(inicio, fim, paginacao);
-	    return MapeadorDeEquipamentosAlocados.paraEquipamentoAlocadoRelatorioDTO(resumo, equipamentos);
+		return MapeadorDeEquipamentosAlocados.paraEquipamentoAlocadoRelatorioDTO(resumo, equipamentos);
 	}
-	
-	public Page<EquipamentoAlocado> buscarEquipamentosAlocadosPorColaborador(Long colaboradorId, LocalDate inicio, LocalDate fim, Pageable paginacao) {
-	    validarIntervaloDatas(inicio, fim);
-	    Page<EquipamentoAlocado> pagina = equipamentoAlocadoRepository.findByColaboradorIdAndDataDevolucaoPrevistaBetween(colaboradorId, inicio, fim, paginacao);
-	    validarSeEstaVazia(pagina);
-	    return pagina;
+
+	public Page<EquipamentoAlocado> buscarEquipamentosAlocadosPorColaborador(Long colaboradorId, LocalDate inicio,
+			LocalDate fim, Pageable paginacao) {
+		validarIntervaloDatas(inicio, fim);
+		Page<EquipamentoAlocado> pagina = equipamentoAlocadoRepository
+				.findByColaboradorIdAndDataDevolucaoPrevistaBetween(colaboradorId, inicio, fim, paginacao);
+		validarSeEstaVazia(pagina);
+		return pagina;
 	}
-	
-	public EquipamentoAlocadoResumoProjection buscarResumoPorColaborador(Long colaboradorId, LocalDate inicio, LocalDate fim) {
-        return equipamentoAlocadoRepository.buscarResumoPorColaborador(colaboradorId, inicio, fim);
-    }
-	
+
+	public EquipamentoAlocadoResumoProjection buscarResumoPorColaborador(Long colaboradorId, LocalDate inicio,
+			LocalDate fim) {
+		return equipamentoAlocadoRepository.buscarResumoPorColaborador(colaboradorId, inicio, fim);
+	}
+
 	private void validarSeEstaVazia(Page<?> pagina) {
 		if (pagina.isEmpty()) {
 			throw new EquipamentoNaoEncontradoException("Equipamento alocado não encontrado");
 		}
 	}
-	
+
 	private EquipamentoAlocado validarEquipamentoAlocado(EquipamentoAlocadoRecebimentoDTO dto) {
-	    EquipamentoAlocado equipamentoAlocado = equipamentoAlocadoRepository.findById(dto.equipamentoAlocadoId())
-	        .orElseThrow(() -> new EquipamentoAlocadoNaoEncontradoException("Alocação não encontrada."));
+		EquipamentoAlocado equipamentoAlocado = equipamentoAlocadoRepository.findById(dto.equipamentoAlocadoId())
+				.orElseThrow(() -> new EquipamentoAlocadoNaoEncontradoException("Alocação não encontrada."));
 
-	    if (equipamentoAlocado.isDevolvido()) {
-	        throw new IllegalArgumentException("Equipamento já devolvido.");
-	    }
+		if (equipamentoAlocado.isDevolvido()) {
+			throw new IllegalArgumentException("Equipamento já devolvido.");
+		}
 
-	    String numeroSerieAlocado = equipamentoAlocado.getEquipamento().getNumeroSerie();
+		String numeroSerieAlocado = equipamentoAlocado.getEquipamento().getNumeroSerie();
 
-	    if (!numeroSerieAlocado.equals(dto.numeroSerie())) {
-	        throw new IllegalArgumentException("Número de série informado não corresponde ao equipamento alocado.");
-	    }
+		if (!numeroSerieAlocado.equals(dto.numeroSerie())) {
+			throw new IllegalArgumentException("Número de série informado não corresponde ao equipamento alocado.");
+		}
 
-	    return equipamentoAlocado;
+		return equipamentoAlocado;
 	}
-	
+
 	private void validarIntervaloDatas(LocalDate inicio, LocalDate fim) {
 		if ((inicio == null) != (fim == null)) {
-            throw new IllegalArgumentException("Para filtrar por data, informe as duas datas: início e fim.");
-        }
+			throw new IllegalArgumentException("Para filtrar por data, informe as duas datas: início e fim.");
+		}
 
-        if (inicio != null && fim != null) {
-            if (fim.isBefore(inicio)) {
-                throw new IllegalArgumentException("Data de fim não pode ser anterior à data de início.");
-            }
-        }
+		if (inicio != null && fim != null) {
+			if (fim.isBefore(inicio)) {
+				throw new IllegalArgumentException("Data de fim não pode ser anterior à data de início.");
+			}
+		}
 	}
 }

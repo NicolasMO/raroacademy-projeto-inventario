@@ -1,0 +1,1 @@
+ALTER TABLE alocacao_equipamento RENAME TO equipamento_alocado;

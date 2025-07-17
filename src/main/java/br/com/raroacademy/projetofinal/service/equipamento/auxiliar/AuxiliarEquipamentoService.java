@@ -25,58 +25,56 @@ import jakarta.validation.constraints.NotNull;
 public class AuxiliarEquipamentoService {
 
 	@Autowired
-    private EquipamentoRepository equipamentoRepository;
+	private EquipamentoRepository equipamentoRepository;
 
-    @Autowired
-    private TipoEquipamentoRepository tipoEquipamentoRepository;
+	@Autowired
+	private TipoEquipamentoRepository tipoEquipamentoRepository;
 
-    @Autowired
-    private EspecificacaoRepository especificacaoRepository;
+	@Autowired
+	private EspecificacaoRepository especificacaoRepository;
 
-    public Equipamento salvarEquipamento(Equipamento equipamento) {
-        return equipamentoRepository.save(equipamento);
-    }
-    
-    public Page<Equipamento> listarTodos(Pageable paginacao) {
-    	Page<Equipamento> equipamentos = equipamentoRepository.findAll(paginacao);
+	public Equipamento salvarEquipamento(Equipamento equipamento) {
+		return equipamentoRepository.save(equipamento);
+	}
 
-        if (equipamentos.isEmpty()) {
-            throw new EquipamentoNaoEncontradoException("Nenhum equipamento encontrado.");
-        }
+	public Page<Equipamento> listarTodos(Pageable paginacao) {
+		Page<Equipamento> equipamentos = equipamentoRepository.findAll(paginacao);
 
-        return equipamentos;
-    }
-    
-    public void deletarEquipamento(String numeroSerie) {
-    	equipamentoRepository.delete(buscarEquipamentoPorNumSerie(numeroSerie));
-    }
-    
-    public Equipamento buscarEquipamentoPorNumSerie(String numeroSerie) {
-        return equipamentoRepository.findById(numeroSerie)
-            .orElseThrow(() -> new EquipamentoNaoEncontradoException(
-                "Equipamento com número de série '" + numeroSerie + "' não encontrado."));
-    }
+		if (equipamentos.isEmpty()) {
+			throw new EquipamentoNaoEncontradoException("Nenhum equipamento encontrado.");
+		}
 
-    public TipoEquipamento buscarTipoPorId(@NotNull Long tipoEquipamentoId) {
-        return tipoEquipamentoRepository.findById(tipoEquipamentoId)
-            .orElseThrow(() -> new TipoEquipamentoNaoEncontradoException(
-                "Tipo de equipamento com ID " + tipoEquipamentoId + " não encontrado"));
-    }
+		return equipamentos;
+	}
 
-    public Set<Especificacao> buscarEspecificacoesValidas(List<Long> ids) {
-        Set<Especificacao> especificacoes = new HashSet<>(especificacaoRepository.findAllById(ids));
-        if (especificacoes.size() != ids.size()) {
-            throw new EspecificacaoNaoEncontradaException("Especificação não encontrada.");
-        }
-        return especificacoes;
-    }
+	public void deletarEquipamento(String numeroSerie) {
+		equipamentoRepository.delete(buscarEquipamentoPorNumSerie(numeroSerie));
+	}
 
-    public void validarNumeroSerieNaoExistente(String numeroSerie) {
-        if (equipamentoRepository.existsById(numeroSerie)) {
-            throw new NumeroSerieDuplicadoException(
-                "Já existe um equipamento com esse número de série: " + numeroSerie
-            );
-        }
-    }
-    
+	public Equipamento buscarEquipamentoPorNumSerie(String numeroSerie) {
+		return equipamentoRepository.findById(numeroSerie).orElseThrow(() -> new EquipamentoNaoEncontradoException(
+				"Equipamento com número de série '" + numeroSerie + "' não encontrado."));
+	}
+
+	public TipoEquipamento buscarTipoPorId(@NotNull Long tipoEquipamentoId) {
+		return tipoEquipamentoRepository.findById(tipoEquipamentoId)
+				.orElseThrow(() -> new TipoEquipamentoNaoEncontradoException(
+						"Tipo de equipamento com ID " + tipoEquipamentoId + " não encontrado"));
+	}
+
+	public Set<Especificacao> buscarEspecificacoesValidas(List<Long> ids) {
+		Set<Especificacao> especificacoes = new HashSet<>(especificacaoRepository.findAllById(ids));
+		if (especificacoes.size() != ids.size()) {
+			throw new EspecificacaoNaoEncontradaException("Especificação não encontrada.");
+		}
+		return especificacoes;
+	}
+
+	public void validarNumeroSerieNaoExistente(String numeroSerie) {
+		if (equipamentoRepository.existsById(numeroSerie)) {
+			throw new NumeroSerieDuplicadoException(
+					"Já existe um equipamento com esse número de série: " + numeroSerie);
+		}
+	}
+
 }

@@ -18,30 +18,35 @@ import jakarta.transaction.Transactional;
 
 @Service
 public class EquipamentoAlocadoService {
-	
+
 	@Autowired
-	private AuxiliarEquipamentoAlocadoService auxiliarEquipamentoAlocadoService;	
+	private AuxiliarEquipamentoAlocadoService auxiliarEquipamentoAlocadoService;
 
-    public Page<EquipamentoAlocadoRespostaDTO> listarTodos(Pageable paginacao) {
-    	return auxiliarEquipamentoAlocadoService.listarTodos(paginacao);
-    }
-    
-    public EquipamentoAlocadoRelatorioDTO gerarRelatorioDeEquipamentosAlocados(LocalDate inicio, LocalDate fim, Pageable paginacao) {
-    	return auxiliarEquipamentoAlocadoService.gerarRelatorio(inicio, fim, paginacao);
-    }
-   
-    public EquipamentoAlocadoRelatorioDTO buscarEquipamentosPorColaborador(Long colaboradorId, LocalDate inicio, LocalDate fim, Pageable paginacao) {
-    	Page<EquipamentoAlocado> pagina = auxiliarEquipamentoAlocadoService.buscarEquipamentosAlocadosPorColaborador(colaboradorId, inicio, fim, paginacao);
-    	
-    	Page<EquipamentoAlocadoRespostaDTO> paginaDTO = pagina.map(MapeadorDeEquipamentosAlocados::paraEquipamentoAlocadoRespostaDTO);
+	public Page<EquipamentoAlocadoRespostaDTO> listarTodos(Pageable paginacao) {
+		return auxiliarEquipamentoAlocadoService.listarTodos(paginacao);
+	}
 
-    	EquipamentoAlocadoResumoProjection resumo = auxiliarEquipamentoAlocadoService.buscarResumoPorColaborador(colaboradorId, inicio, fim);
-    	
-    	return MapeadorDeEquipamentosAlocados.paraEquipamentoAlocadoRelatorioDTO(resumo, paginaDTO);       	
-    }
-    
-    @Transactional
-    public void confirmarRecebimentoEquipamento(EquipamentoAlocadoRecebimentoDTO dto) {
+	public EquipamentoAlocadoRelatorioDTO gerarRelatorioDeEquipamentosAlocados(LocalDate inicio, LocalDate fim,
+			Pageable paginacao) {
+		return auxiliarEquipamentoAlocadoService.gerarRelatorio(inicio, fim, paginacao);
+	}
+
+	public EquipamentoAlocadoRelatorioDTO buscarEquipamentosPorColaborador(Long colaboradorId, LocalDate inicio,
+			LocalDate fim, Pageable paginacao) {
+		Page<EquipamentoAlocado> pagina = auxiliarEquipamentoAlocadoService
+				.buscarEquipamentosAlocadosPorColaborador(colaboradorId, inicio, fim, paginacao);
+
+		Page<EquipamentoAlocadoRespostaDTO> paginaDTO = pagina
+				.map(MapeadorDeEquipamentosAlocados::paraEquipamentoAlocadoRespostaDTO);
+
+		EquipamentoAlocadoResumoProjection resumo = auxiliarEquipamentoAlocadoService
+				.buscarResumoPorColaborador(colaboradorId, inicio, fim);
+
+		return MapeadorDeEquipamentosAlocados.paraEquipamentoAlocadoRelatorioDTO(resumo, paginaDTO);
+	}
+
+	@Transactional
+	public void confirmarRecebimentoEquipamento(EquipamentoAlocadoRecebimentoDTO dto) {
 		auxiliarEquipamentoAlocadoService.confirmarRecebimento(dto);
 	}
 }

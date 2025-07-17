@@ -26,7 +26,7 @@ import br.com.raroacademy.projetofinal.service.pedido.auxiliar.AuxiliarPedidoSer
 
 @Service
 public class PedidoService {
-	
+
 	@Autowired
 	private AuxiliarPedidoService auxiliarPedidoService;
 
@@ -37,8 +37,8 @@ public class PedidoService {
 		Pedido pedido = new Pedido(dto.dataSolicitacao(), dto.dataSolicitacao().plusDays(7), STATUS_PEDIDO.SOLICITADO);
 
 		Set<EquipamentoPedido> equipamentos = dto.equipamentos().stream()
-            	.map(equipDTO -> mapeadorDePedidos.paraEntidadeEquipamentoPedido(equipDTO, pedido))
-	            .collect(Collectors.toSet());
+				.map(equipDTO -> mapeadorDePedidos.paraEntidadeEquipamentoPedido(equipDTO, pedido))
+				.collect(Collectors.toSet());
 
 		pedido.setEquipamentos(equipamentos);
 
@@ -49,12 +49,13 @@ public class PedidoService {
 		Pedido pedido = auxiliarPedidoService.buscarPedidoPorId(id);
 		return mapeadorDePedidos.paraPedidoRespostaDTO(pedido);
 	}
-	
+
 	public PedidoRespostaPaginaDTO listarPedidosPorPeriodo(LocalDate inicio, LocalDate fim, Pageable paginacao) {
 		auxiliarPedidoService.validarIntervaloDatas(inicio, fim);
 
 		Page<Pedido> pedidos = auxiliarPedidoService.buscarPedidosSolicitadosPorPeriodo(inicio, fim, paginacao);
-		List<PedidoRespostaDTO> pedidosDTO = auxiliarPedidoService.mapearEValidarPedidos(pedidos, mapeadorDePedidos::paraPedidoRespostaDTO);
+		List<PedidoRespostaDTO> pedidosDTO = auxiliarPedidoService.mapearEValidarPedidos(pedidos,
+				mapeadorDePedidos::paraPedidoRespostaDTO);
 
 		PedidoTotalEquipamentosPorPeriodoDTO total = auxiliarPedidoService.calcularTotalSolicitado(inicio, fim);
 
@@ -66,19 +67,22 @@ public class PedidoService {
 		auxiliarPedidoService.validarIntervaloDatas(inicio, fim);
 
 		Page<Pedido> pedidos = auxiliarPedidoService.buscarPedidosPendentesNoPeriodo(inicio, fim, paginacao);
-		List<PedidoRespostaDTO> pedidosDTO = auxiliarPedidoService.mapearEValidarPedidos(pedidos, mapeadorDePedidos::paraPedidoRespostaDTO);
+		List<PedidoRespostaDTO> pedidosDTO = auxiliarPedidoService.mapearEValidarPedidos(pedidos,
+				mapeadorDePedidos::paraPedidoRespostaDTO);
 
 		PedidoTotalEquipamentosPorPeriodoDTO total = auxiliarPedidoService.calcularTotalPrevisto(inicio, fim);
 
-		return MapeadorDePedidos.montarPagina(total.totalSolicitados(), total.totalEntregues(), total.totalPendentes(), 
+		return MapeadorDePedidos.montarPagina(total.totalSolicitados(), total.totalEntregues(), total.totalPendentes(),
 				pedidosDTO, pedidos.getNumber(), pedidos.getTotalPages(), pedidos.getTotalElements());
 	}
 
 	public PedidoRespostaPaginaDTO listarEquipamentosEntregues(LocalDate inicio, LocalDate fim, Pageable paginacao) {
 		auxiliarPedidoService.validarIntervaloDatas(inicio, fim);
 
-		Page<Pedido> pedidos = auxiliarPedidoService.buscarPedidosNoPeriodoComEquipamentosEntregues(inicio, fim, paginacao);
-		List<PedidoRespostaDTO> pedidosDTO = auxiliarPedidoService.mapearEValidarPedidos(pedidos, mapeadorDePedidos::paraPedidoRespostaDTO);
+		Page<Pedido> pedidos = auxiliarPedidoService.buscarPedidosNoPeriodoComEquipamentosEntregues(inicio, fim,
+				paginacao);
+		List<PedidoRespostaDTO> pedidosDTO = auxiliarPedidoService.mapearEValidarPedidos(pedidos,
+				mapeadorDePedidos::paraPedidoRespostaDTO);
 
 		PedidoTotalEquipamentosPorPeriodoDTO total = auxiliarPedidoService.calcularTotalPrevisto(inicio, fim);
 
@@ -90,11 +94,11 @@ public class PedidoService {
 		EquipamentoPedido equipamentoPedido = auxiliarPedidoService.buscarEquipamentoEntregaPorId(dto.idEquipamento());
 		auxiliarPedidoService.validacaoEquipamentoConfirmado(dto, equipamentoPedido);
 
-		Equipamento equipamento = mapeadorDePedidos.paraEntidadeEquipamento(equipamentoPedido, dto.numeroSerie());	
+		Equipamento equipamento = mapeadorDePedidos.paraEntidadeEquipamento(equipamentoPedido, dto.numeroSerie());
 		auxiliarPedidoService.confirmarDevolucaoEquipamento(equipamento);
-		
+
 		auxiliarPedidoService.verificacaoEquipamentosEntreguesDoPedido(equipamentoPedido);
 		return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(equipamento);
 	}
-	
+
 }
