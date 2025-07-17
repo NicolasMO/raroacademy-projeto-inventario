@@ -4,6 +4,7 @@ import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.*;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
+import br.com.raroacademy.projetofinal.exception.equipamento.NumeroSerieDuplicadoException;
 import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
@@ -54,18 +55,14 @@ public class AlocacaoService {
                 .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
 
         if (equipamento.getStatus() == STATUS_EQUIPAMENTO.ALOCADO) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Equipamento já alocado");
+            throw new NumeroSerieDuplicadoException("Equipamento já alocado");
         }
 
         if (dto.colaboradorId() != null) {
             colaborador = colaboradorRepository.findById(dto.colaboradorId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
-        } else if (dto.colaboradorNome() != null) {
-            colaborador = colaboradorRepository.findByNome(dto.colaboradorNome());
-        }
-
-        if (dto.colaboradorId() == null && dto.colaboradorNome() == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Campos de ID e nome de colaborador não informados");
+        } else {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Campos de ID não informado");
         }
 
         EquipamentoAtualizarDTO atualizarDTO = new EquipamentoAtualizarDTO(

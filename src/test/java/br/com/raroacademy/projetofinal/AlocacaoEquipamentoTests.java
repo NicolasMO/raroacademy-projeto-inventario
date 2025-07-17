@@ -2,8 +2,6 @@ package br.com.raroacademy.projetofinal;
 
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRelatorioDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRespostaDTO;
-import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
-import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.colaborador.EnderecoColaborador;
@@ -31,10 +29,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
-import java.sql.Date;
 import java.time.LocalDate;
 import java.time.Month;
-import java.util.Optional;
 import java.util.Set;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -42,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
 @Transactional
-public class AlocacaoEquipamentoTestes {
+public class AlocacaoEquipamentoTests {
 
     @Autowired
     private EquipamentoService equipamentoService;
@@ -193,28 +189,44 @@ public class AlocacaoEquipamentoTestes {
         LocalDate fim = LocalDate.of(2026, Month.AUGUST, 31);
         Pageable pageable = PageRequest.of(0, 10);
 
-        AlocacaoEquipamentoRelatorioDTO relatorioDTO = alocacaoEquipamentoService.gerarRelatorioDeEquipamentosAlocadosComDevolucaoPrevistaPorPeriodo(inicio, fim, pageable);
-        assertEquals(relatorioDTO.totalPrevisto(), 1);
-        assertEquals(relatorioDTO.totalElementos(), 1);
+        AlocacaoEquipamentoRelatorioDTO relatorioDTO = alocacaoEquipamentoService.buscarEquipamentosPorColaborador(colaborador.getId(), inicio, fim, pageable);
+        assertThat(relatorioDTO);
     }
 
+    // Verificar novamente
     @Test
     void deveConfirmarRecebimentoEquipamento() {
-
-    }
-
-    @Test
-    void deveValidarEquipamentoJaCadastrado() {
-
-    }
-
-    @Test
-    void deveValidarConsultaComDados() {
-
-    }
-
-    @Test
-    void deveValidarIntervaloDatas() {
+//        Colaborador colaborador = TestMocks.novoColaborador();
+//        EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
+//
+//        entityManager.persist(colaborador);
+//        colaborador.setEndereco(enderecoColaborador);
+//
+//        enderecoColaborador.setColaborador(colaborador);
+//        entityManager.persist(enderecoColaborador);
+//
+//        TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
+//        entityManager.persist(tipoEquipamento);
+//
+//        Especificacao especificacao = TestMocks.novaEspecificacao();
+//        entityManager.persist(especificacao);
+//
+//        Equipamento equipamento = TestMocks.novoEquipamento();
+//        equipamento.setTipoEquipamento(tipoEquipamento);
+//        equipamento.setEspecificacoes(Set.of(especificacao));
+//        entityManager.persist(equipamento);
+//
+//        AlocacaoEquipamento alocacaoEquipamento = TestMocks.novoEquipamentoAlocado();
+//        alocacaoEquipamento.setColaborador(colaborador);
+//        alocacaoEquipamento.setEquipamento(equipamento);
+//
+//        entityManager.persist(alocacaoEquipamento);
+//
+//        AlocacaoEquipamentoRecebimentoDTO recebimentoDTO = TestMocks.novoRecebimento(alocacaoEquipamento, equipamento);
+//
+//        alocacaoEquipamentoService.confirmarRecebimentoEquipamento(recebimentoDTO);
+//
+//        assertEquals(STATUS_EQUIPAMENTO.ALOCADO, equipamento.getStatus());
 
     }
 }

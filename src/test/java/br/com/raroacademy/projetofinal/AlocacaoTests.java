@@ -3,6 +3,7 @@ package br.com.raroacademy.projetofinal;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.NumeroSerieDuplicadoException;
 import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.colaborador.EnderecoColaborador;
@@ -28,6 +29,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -36,12 +38,11 @@ import java.util.Optional;
 import java.util.Set;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @Transactional
-public class AlocacaoTestes {
+public class AlocacaoTests {
 
     @Autowired
     private EquipamentoService equipamentoService;
@@ -121,6 +122,73 @@ public class AlocacaoTestes {
     }
 
     @Test
+    void naoDevePermitirAlocarMesmoEquipamento() {
+        Colaborador colaborador = TestMocks.novoColaborador();
+        EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
+
+        entityManager.persist(colaborador);
+        colaborador.setEndereco(enderecoColaborador);
+
+        enderecoColaborador.setColaborador(colaborador);
+        entityManager.persist(enderecoColaborador);
+
+        TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
+        entityManager.persist(tipoEquipamento);
+
+        Especificacao especificacao = TestMocks.novaEspecificacao();
+        entityManager.persist(especificacao);
+
+        Equipamento equipamento = TestMocks.novoEquipamento();
+        equipamento.setTipoEquipamento(tipoEquipamento);
+        equipamento.setEspecificacoes(Set.of(especificacao));
+        entityManager.persist(equipamento);
+
+        Alocacao alocacao = TestMocks.novaAlocacao();
+        alocacao.setColaborador(colaborador);
+        alocacao.setEquipamento(equipamento);
+
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
+        alocacaoService.cadastrar(dto);
+
+        assertThrows(NumeroSerieDuplicadoException.class, () -> {
+            alocacaoService.cadastrar(dto);
+        });
+    }
+
+    @Test
+    void naoDevePermitirAlocarSemColaboradorId() {
+        Colaborador colaborador = TestMocks.novoColaborador();
+        EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
+
+        entityManager.persist(colaborador);
+        colaborador.setEndereco(enderecoColaborador);
+
+        enderecoColaborador.setColaborador(colaborador);
+        entityManager.persist(enderecoColaborador);
+
+        TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
+        entityManager.persist(tipoEquipamento);
+
+        Especificacao especificacao = TestMocks.novaEspecificacao();
+        entityManager.persist(especificacao);
+
+        Equipamento equipamento = TestMocks.novoEquipamento();
+        equipamento.setTipoEquipamento(tipoEquipamento);
+        equipamento.setEspecificacoes(Set.of(especificacao));
+        entityManager.persist(equipamento);
+
+        Alocacao alocacao = TestMocks.novaAlocacao();
+        alocacao.setColaborador(colaborador);
+        alocacao.setEquipamento(equipamento);
+
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacaoSemColaborador(alocacao);
+
+        assertThrows(ResponseStatusException.class, () -> {
+            alocacaoService.cadastrar(dto);
+        });
+    }
+
+    @Test
     void deveListarTodasAlocacoesPaginadas() {
         Colaborador colaborador = TestMocks.novoColaborador();
         EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
@@ -188,7 +256,7 @@ public class AlocacaoTestes {
 
         alocacaoService.cadastrar(dto);
 
-        Optional<Alocacao> alocacaoEncontrada = alocacaoRepository.findById(1L);
+        AlocacaoRespostaDTO alocacaoEncontrada = alocacaoService.buscarPorId(1L);
         assertThat(alocacaoEncontrada);
     }
 
@@ -383,5 +451,69 @@ public class AlocacaoTestes {
         }
 
         assertNotEquals(alocacoesAntes.size(), alocacoesDepois.size());
+    }
+
+    @Test
+    void naoDeveEncontrarAlocacaoAoDeletar() {
+
+        assertThrows(ResponseStatusException.class, () -> {
+            alocacaoService.deletar(1L);
+        });
+    }
+
+    @Test
+    void deveAtualizarTempoConsumoSePossivel() {
+        Colaborador colaborador = TestMocks.novoColaborador();
+        Colaborador colaborador2 = TestMocks.novoColaborador2();
+        EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
+        EnderecoColaborador enderecoColaborador2 = TestMocks.novoEndereco2();
+
+        entityManager.persist(colaborador);
+        colaborador.setEndereco(enderecoColaborador);
+        entityManager.persist(colaborador2);
+        colaborador2.setEndereco(enderecoColaborador2);
+
+        enderecoColaborador.setColaborador(colaborador);
+        entityManager.persist(enderecoColaborador);
+        enderecoColaborador2.setColaborador(colaborador2);
+        entityManager.persist(enderecoColaborador2);
+
+        TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
+        entityManager.persist(tipoEquipamento);
+
+        Especificacao especificacao = TestMocks.novaEspecificacao();
+        entityManager.persist(especificacao);
+
+        Equipamento equipamento = TestMocks.novoEquipamento();
+        equipamento.setTipoEquipamento(tipoEquipamento);
+        equipamento.setEspecificacoes(Set.of(especificacao));
+        entityManager.persist(equipamento);
+
+        Equipamento equipamento2 = TestMocks.novoEquipamento();
+        equipamento2.setNumeroSerie("SG002");
+        equipamento2.setTipoEquipamento(tipoEquipamento);
+        equipamento2.setEspecificacoes(Set.of(especificacao));
+        entityManager.persist(equipamento2);
+
+        Alocacao alocacao = TestMocks.novaAlocacao();
+        alocacao.setColaborador(colaborador);
+        alocacao.setEquipamento(equipamento);
+
+        Alocacao alocacao2 = TestMocks.novaAlocacao2();
+        alocacao2.setColaborador(colaborador2);
+        alocacao2.setEquipamento(equipamento2);
+
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao(alocacao);
+        alocacaoService.cadastrar(dto);
+
+        AlocacaoRequisicaoDTO dto2 = TestMocks.novaRequisicaoAlocacao(alocacao2);
+        alocacaoService.cadastrar(dto2);
+
+        List<Alocacao> alocacoes = alocacaoRepository.findAll();
+        for(Alocacao a : alocacoes){
+            System.out.println(a);
+        }
+
+        assertEquals(alocacoes.size(), 2);
     }
 }
