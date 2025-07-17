@@ -26,7 +26,7 @@ public class ColaboradorController {
     private ColaboradorService service;
 
     @PostMapping
-    public ResponseEntity<Map<String, String>> criar(@RequestBody @Valid ColaboradorRequisicaoDTO dto) {
+    public ResponseEntity<Map<String, String>> criar(@Valid @RequestBody  ColaboradorRequisicaoDTO dto) {
         service.salvarColaborador(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(
                 Map.of("mensagem", "Colaborador criado com sucesso!")
@@ -69,11 +69,13 @@ public class ColaboradorController {
     }
 
     @GetMapping("/inativos")
-    public ResponseEntity<Map<String, Object>> listarInativos() {
-        Page<ColaboradorRespostaDTO> pagina = service.buscarColaboradoresInativos();
-        return ResponseEntity.ok(
-                Map.of("mensagem", "Colaboradores inativos encontrados com sucesso!", "dados", pagina)
-        );
+    public ResponseEntity<Page<ColaboradorRespostaDTO>> listarInativos(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        Pageable paginacao = PageRequest.of(page, size);
+        Page<ColaboradorRespostaDTO> paginaResultado =  service.buscarColaboradoresInativos(paginacao);
+        return ResponseEntity.ok(paginaResultado);
     }
 
     @PatchMapping("/{id}/desativar")
