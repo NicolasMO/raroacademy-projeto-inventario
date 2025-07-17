@@ -1,6 +1,5 @@
 package br.com.raroacademy.projetofinal.controller.equipamento;
 
-import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -53,13 +52,13 @@ public class EquipamentoController {
     
     @PutMapping("/{numeroSerie}")
     public ResponseEntity<String> atualizar(@PathVariable String numeroSerie, @Valid @RequestBody EquipamentoAtualizarDTO dto) {
-        equipamentoService.atualizar(numeroSerie, dto, STATUS_EQUIPAMENTO.DISPONIVEL);
+        equipamentoService.atualizarEquipamento(numeroSerie, dto);
         return ResponseEntity.ok("Equipamento alterado com sucesso!");
     }
     
     @DeleteMapping("/{numeroSerie}")
     public ResponseEntity<String> deletar(@PathVariable String numeroSerie) {
-        equipamentoService.deletar(numeroSerie);
+        equipamentoService.deletarEquipamento(numeroSerie);
         return ResponseEntity.ok("Equipamento excluído com sucesso!");
     }
 }
