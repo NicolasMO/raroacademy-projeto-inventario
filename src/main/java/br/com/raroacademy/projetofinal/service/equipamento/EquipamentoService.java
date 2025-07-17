@@ -15,7 +15,7 @@ import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
-import br.com.raroacademy.projetofinal.service.estoque.EstoqueService;
+import br.com.raroacademy.projetofinal.service.estoque.auxiliar.AuxiliarEstoqueService;
 
 @Service
 public class EquipamentoService {
@@ -24,7 +24,7 @@ public class EquipamentoService {
 	private AuxiliarEquipamentoService auxiliarEquipamentoService;
     
     @Autowired
-    private EstoqueService estoqueService;
+    private AuxiliarEstoqueService auxiliarEstoqueService;
 
 
     public EquipamentoRespostaDTO criar(EquipamentoRequisicaoDTO dto) {
@@ -35,7 +35,7 @@ public class EquipamentoService {
 
         Equipamento novoEquipamento = MapeadorDeEquipamentos.converteDoDTO(dto, tipo, especificacoes);
         auxiliarEquipamentoService.salvarEquipamento(novoEquipamento);
-        estoqueService.verificarEstoquePorTipo(tipo.getId());
+        auxiliarEstoqueService.verificarEstoquePorTipo(tipo.getId());
         
         return MapeadorDeEquipamentos.converteParaDTO(novoEquipamento);
     }
