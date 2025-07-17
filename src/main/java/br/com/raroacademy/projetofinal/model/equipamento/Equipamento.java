@@ -53,7 +53,6 @@ public class Equipamento {
 	 @JoinColumn(name = "tipo_equipamento_id")
 	 private TipoEquipamento tipoEquipamento;
 	 
-	 // Verificar depois como remover essa annotation JSON
 	 @JsonManagedReference
 	 @ManyToMany
 	 @JoinTable(

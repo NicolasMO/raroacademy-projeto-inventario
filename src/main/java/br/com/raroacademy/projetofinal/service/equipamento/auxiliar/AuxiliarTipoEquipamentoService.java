@@ -21,7 +21,13 @@ public class AuxiliarTipoEquipamentoService {
 	}
 	
 	public Page<TipoEquipamento> listarTodos(Pageable paginacao) {
-		return tipoEquipamentoRepository.findAll(paginacao);
+		Page<TipoEquipamento> tiposEquipamentos = tipoEquipamentoRepository.findAll(paginacao);
+
+        if (tiposEquipamentos.isEmpty()) {
+            throw new TipoEquipamentoNaoEncontradoException("Tipo de equipamento não encontrado.");
+        }
+
+        return tiposEquipamentos;
 	}
 	
 	public void deletarTipoEquipamento(TipoEquipamento tipoEquipamento) {

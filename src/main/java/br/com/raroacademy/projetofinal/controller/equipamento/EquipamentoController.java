@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.controller.equipamento;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -25,7 +26,8 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/equipamentos")
 @RequiredArgsConstructor
 public class EquipamentoController {
-
+	
+	@Autowired
     private final EquipamentoService equipamentoService;
 
     @GetMapping("/{numeroSerie}")
@@ -45,15 +47,13 @@ public class EquipamentoController {
     }
     
     @PostMapping
-    public ResponseEntity<String> cadastrar(@Valid @RequestBody EquipamentoRequisicaoDTO dto) {
-        equipamentoService.criar(dto);
-        return ResponseEntity.ok("Equipamento cadastrado com sucesso!");
+    public ResponseEntity<EquipamentoRespostaDTO> cadastrar(@Valid @RequestBody EquipamentoRequisicaoDTO dto) {
+        return ResponseEntity.ok(equipamentoService.criar(dto));
     }
     
     @PutMapping("/{numeroSerie}")
-    public ResponseEntity<String> atualizar(@PathVariable String numeroSerie, @Valid @RequestBody EquipamentoAtualizarDTO dto) {
-        equipamentoService.atualizarEquipamento(numeroSerie, dto);
-        return ResponseEntity.ok("Equipamento alterado com sucesso!");
+    public ResponseEntity<EquipamentoRespostaDTO> atualizar(@PathVariable String numeroSerie, @Valid @RequestBody EquipamentoAtualizarDTO dto) {
+        return ResponseEntity.ok(equipamentoService.atualizarEquipamento(numeroSerie, dto));
     }
     
     @DeleteMapping("/{numeroSerie}")
@@ -61,4 +61,5 @@ public class EquipamentoController {
         equipamentoService.deletarEquipamento(numeroSerie);
         return ResponseEntity.ok("Equipamento excluído com sucesso!");
     }
+    
 }

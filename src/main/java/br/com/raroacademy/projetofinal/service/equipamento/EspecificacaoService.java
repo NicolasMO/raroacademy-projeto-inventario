@@ -19,11 +19,13 @@ public class EspecificacaoService {
 	private AuxiliarEspecificacaoService auxiliarEspecificacaoService;
 	
 	
-	public void criar(EspecificacaoRequisicaoDTO dto) {
+	public EspecificacaoRespostaDTO criar(EspecificacaoRequisicaoDTO dto) {
 		auxiliarEspecificacaoService.validarEspecificacaoPorDescricaoEValor(dto);
 		
 	    Especificacao especificacao = new Especificacao(dto.descricao(), dto.valor());
 	    auxiliarEspecificacaoService.salvarEspecificacao(especificacao);
+	    
+	    return MapeadorDeEspecificacoes.converteParaDTO(especificacao);
 	}
 
 	public EspecificacaoRespostaDTO buscarPorId(Long id) {
@@ -35,10 +37,12 @@ public class EspecificacaoService {
 				.map(MapeadorDeEspecificacoes::converteParaDTO);
 	}
 	
-	public void atualizar(Long id, @Valid EspecificacaoRequisicaoDTO dto) {
+	public EspecificacaoRespostaDTO atualizar(Long id, @Valid EspecificacaoRequisicaoDTO dto) {
 	    Especificacao especificacao = auxiliarEspecificacaoService.buscarEspecificacaoPorId(id);
 	    especificacao.atualizarDados(dto.descricao(), dto.valor());
         auxiliarEspecificacaoService.salvarEspecificacao(especificacao);
+        
+        return MapeadorDeEspecificacoes.converteParaDTO(especificacao);
     }
 
 	public void deletar(Long id) {

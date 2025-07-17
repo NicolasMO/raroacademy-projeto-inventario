@@ -27,7 +27,7 @@ public class EquipamentoService {
     private EstoqueService estoqueService;
 
 
-    public void criar(EquipamentoRequisicaoDTO dto) {
+    public EquipamentoRespostaDTO criar(EquipamentoRequisicaoDTO dto) {
     	auxiliarEquipamentoService.validarNumeroSerieNaoExistente(dto.numeroSerie());
     	
     	TipoEquipamento tipo = auxiliarEquipamentoService.buscarTipoPorId(dto.tipoEquipamentoId());
@@ -36,6 +36,8 @@ public class EquipamentoService {
         Equipamento novoEquipamento = MapeadorDeEquipamentos.converteDoDTO(dto, tipo, especificacoes);
         auxiliarEquipamentoService.salvarEquipamento(novoEquipamento);
         estoqueService.verificarEstoquePorTipo(tipo.getId());
+        
+        return MapeadorDeEquipamentos.converteParaDTO(novoEquipamento);
     }
 
     public EquipamentoRespostaDTO buscarPorNumeroSerie(String numeroSerie) {
@@ -47,12 +49,14 @@ public class EquipamentoService {
     	        .map(MapeadorDeEquipamentos::converteParaDTO);
     }
     
-    public void atualizarEquipamento(String numeroSerie, EquipamentoAtualizarDTO dto) {
+    public EquipamentoRespostaDTO atualizarEquipamento(String numeroSerie, EquipamentoAtualizarDTO dto) {
     	Equipamento equipamento = auxiliarEquipamentoService.buscarEquipamentoPorNumSerie(numeroSerie);
         TipoEquipamento tipo = auxiliarEquipamentoService.buscarTipoPorId(dto.tipoEquipamentoId());
         Set<Especificacao> especificacoes = auxiliarEquipamentoService.buscarEspecificacoesValidas(dto.especificacoesIds());
 
         equipamento.atualizarComDTO(dto, tipo, especificacoes);
+        
+        return MapeadorDeEquipamentos.converteParaDTO(equipamento);
     }
     
     public void deletarEquipamento(String numeroSerie) {

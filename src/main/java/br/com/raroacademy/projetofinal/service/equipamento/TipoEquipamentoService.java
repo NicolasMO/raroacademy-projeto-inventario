@@ -18,11 +18,13 @@ public class TipoEquipamentoService {
     @Autowired
 	private AuxiliarTipoEquipamentoService auxiliarTipoEquipamentoService;
 
-    public void criar(TipoEquipamentoRequisicaoDTO dto) {
+    public TipoEquipamentoRespostaDTO criar(TipoEquipamentoRequisicaoDTO dto) {
     	auxiliarTipoEquipamentoService.validarNomeDuplicado(dto.nome());
     	
-        TipoEquipamento tipo = new TipoEquipamento(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
-        auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipo);
+        TipoEquipamento tipoEquipamento = new TipoEquipamento(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
+        auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
+        
+        return MapeadorDeTiposEquipamentos.converteParaDTO(tipoEquipamento);
     }
 
     public TipoEquipamentoRespostaDTO buscarPorId(Long id) {
@@ -34,16 +36,20 @@ public class TipoEquipamentoService {
         		.map(MapeadorDeTiposEquipamentos::converteParaDTO);
     }
     
-    public void atualizar(Long id, TipoEquipamentoRequisicaoDTO dto) {
+    public TipoEquipamentoRespostaDTO atualizar(Long id, TipoEquipamentoRequisicaoDTO dto) {
         TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
         tipoEquipamento.atualizarDados(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
         auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
+        
+        return MapeadorDeTiposEquipamentos.converteParaDTO(tipoEquipamento);
     }
     
-    public void atualizarEstoqueMinimo(Long id, AtualizarTipoEquipamentoEstoqueMinimoDTO dto) {
+    public TipoEquipamentoRespostaDTO atualizarEstoqueMinimo(Long id, AtualizarTipoEquipamentoEstoqueMinimoDTO dto) {
         TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
         tipoEquipamento.setEstoqueMinimo(dto.estoqueMinimo());
         auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
+        
+        return MapeadorDeTiposEquipamentos.converteParaDTO(tipoEquipamento);
     }
 
     public void deletar(Long id) {

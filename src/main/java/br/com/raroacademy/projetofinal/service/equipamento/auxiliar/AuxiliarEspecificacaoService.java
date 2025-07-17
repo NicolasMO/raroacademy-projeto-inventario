@@ -21,8 +21,14 @@ public class AuxiliarEspecificacaoService {
 		return especificacaoRepository.save(especificacao);
 	}
 	
-	public Page<Especificacao> listarTodos(Pageable paginacao) {
-		return especificacaoRepository.findAll(paginacao);
+	public Page<Especificacao> listarTodos(Pageable paginacao) {	
+		Page<Especificacao> especificacoes = especificacaoRepository.findAll(paginacao);
+
+        if (especificacoes.isEmpty()) {
+            throw new EspecificacaoNaoEncontradaException("Especificação não encontrada.");
+        }
+
+        return especificacoes;
 	}
 	
 	public Especificacao buscarEspecificacaoPorId(Long id) {

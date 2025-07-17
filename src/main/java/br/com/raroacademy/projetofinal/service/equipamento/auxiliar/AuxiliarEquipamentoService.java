@@ -38,7 +38,13 @@ public class AuxiliarEquipamentoService {
     }
     
     public Page<Equipamento> listarTodos(Pageable paginacao) {
-        return equipamentoRepository.findAll(paginacao);
+    	Page<Equipamento> equipamentos = equipamentoRepository.findAll(paginacao);
+
+        if (equipamentos.isEmpty()) {
+            throw new EquipamentoNaoEncontradoException("Nenhum equipamento encontrado.");
+        }
+
+        return equipamentos;
     }
     
     public void deletarEquipamento(String numeroSerie) {
