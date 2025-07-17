@@ -4,9 +4,9 @@ import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record AlocacaoEquipamentoRecebimentoDTO(
+public record EquipamentoAlocadoRecebimentoDTO(
 		@NotNull 
-		Long alocacaoEquipamentoId,
+		Long equipamentoAlocadoId,
 		@NotNull 
 		String numeroSerie,
 	    @NotNull 
