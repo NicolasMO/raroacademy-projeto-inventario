@@ -15,34 +15,32 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRecebimentoDTO;
-import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRelatorioDTO;
-import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRespostaDTO;
-import br.com.raroacademy.projetofinal.service.alocacao.AlocacaoEquipamentoService;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRecebimentoDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRelatorioDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRespostaDTO;
+import br.com.raroacademy.projetofinal.service.alocacao.EquipamentoAlocadoService;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/alocacoes/equipamentos")
-public class AlocacaoEquipamentoController {
+public class EquipamentoAlocadoController {
 
 	@Autowired
-    private AlocacaoEquipamentoService alocacaoEquipamentoService;
+    private EquipamentoAlocadoService equipamentoAlocadoService;
 
     @GetMapping
-    public ResponseEntity<Page<AlocacaoEquipamentoRespostaDTO>> listarTodos(
+    public ResponseEntity<Page<EquipamentoAlocadoRespostaDTO>> listarTodos(
 			@RequestParam(defaultValue = "0") int pagina,
 			@RequestParam(defaultValue = "10") int tamanho,
 			Pageable paginacao
 			)
     {
-        return ResponseEntity.ok(alocacaoEquipamentoService.listarTodos(paginacao));
+        return ResponseEntity.ok(equipamentoAlocadoService.listarTodos(paginacao));
     }
     
-    /*
-     * Gera relatório de equipamentos previstos para chegar em periodo informado
-     */
+   
     @GetMapping("/relatorio")
-    public ResponseEntity<AlocacaoEquipamentoRelatorioDTO> gerarRelatorioDeEquipamentosAlocadosComDevolucaoPrevistaPorPeriodo(
+    public ResponseEntity<EquipamentoAlocadoRelatorioDTO> gerarRelatorioDeEquipamentosAlocados(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
             @RequestParam(defaultValue = "0") int pagina,
@@ -50,14 +48,11 @@ public class AlocacaoEquipamentoController {
             Pageable paginacao
     		) 
     {
-        return ResponseEntity.ok(alocacaoEquipamentoService.gerarRelatorioDeEquipamentosAlocadosComDevolucaoPrevistaPorPeriodo(inicio, fim, paginacao));
+        return ResponseEntity.ok(equipamentoAlocadoService.gerarRelatorioDeEquipamentosAlocados(inicio, fim, paginacao));
     }
     
-    /*
-     * Gera relatório de equipamentos previstos para chegar em periodo informado ou total de alocados do colaborador
-     */
     @GetMapping("/colaborador/{id}")
-    public ResponseEntity<AlocacaoEquipamentoRelatorioDTO> listarEquipamentosPorColaborador(
+    public ResponseEntity<EquipamentoAlocadoRelatorioDTO> listarEquipamentosPorColaborador(
     		@PathVariable Long id,
     		@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
@@ -66,13 +61,12 @@ public class AlocacaoEquipamentoController {
             Pageable paginacao
     		) 
     {
-        return ResponseEntity.ok(alocacaoEquipamentoService.buscarEquipamentosPorColaborador(id, inicio, fim, paginacao));
+        return ResponseEntity.ok(equipamentoAlocadoService.buscarEquipamentosPorColaborador(id, inicio, fim, paginacao));
     }
 
-    
     @PutMapping("/confirmar-recebimento")
-    public ResponseEntity<String> confirmarRecebimento(@RequestBody @Valid AlocacaoEquipamentoRecebimentoDTO dto) {
-        alocacaoEquipamentoService.confirmarRecebimentoEquipamento(dto);
+    public ResponseEntity<String> confirmarRecebimento(@RequestBody @Valid EquipamentoAlocadoRecebimentoDTO dto) {
+    	equipamentoAlocadoService.confirmarRecebimentoEquipamento(dto);
         return ResponseEntity.ok("Equipamento recebido com sucesso.");
     }
     

@@ -10,10 +10,10 @@ import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
 import br.com.raroacademy.projetofinal.mapper.alocacao.MapeadorDeAlocacoes;
 import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
-import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
+import br.com.raroacademy.projetofinal.model.alocacao.EquipamentoAlocado;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
-import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoEquipamentoRepository;
+import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
 import br.com.raroacademy.projetofinal.service.alocacao.auxiliar.AuxiliarAlocacaoService;
 
 @Service
@@ -23,7 +23,7 @@ public class AlocacaoService {
 	private AuxiliarAlocacaoService auxiliarAlocacaoService;
 
     @Autowired
-    private AlocacaoEquipamentoRepository alocacaoEquipamentoRepository;
+    private EquipamentoAlocadoRepository equipamentoAlocadoRepository;
 
     public AlocacaoRespostaDTO cadastrar(AlocacaoRequisicaoDTO dto) {
         Equipamento equipamento = auxiliarAlocacaoService.buscarEquipamentoValido(dto.numeroSerie());
@@ -32,8 +32,8 @@ public class AlocacaoService {
         Alocacao alocacao = MapeadorDeAlocacoes.paraEntidadeAlocacao(dto, equipamento, colaborador);
         auxiliarAlocacaoService.processarAlocacaoComAtualizacoes(alocacao, equipamento);
         
-        AlocacaoEquipamento alocacaoEquipamento = MapeadorDeAlocacoes.paraEntidadeAlocacaoEquipamento(dto, equipamento, colaborador);
-        alocacaoEquipamentoRepository.save(alocacaoEquipamento);
+        EquipamentoAlocado equipamentoAlocado = MapeadorDeAlocacoes.paraEntidadeEquipamentoAlocado(dto, equipamento, colaborador);
+        equipamentoAlocadoRepository.save(equipamentoAlocado);
         
         return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }

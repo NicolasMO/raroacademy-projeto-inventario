@@ -28,7 +28,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 @NoArgsConstructor
-public class AlocacaoEquipamento {
+public class EquipamentoAlocado {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -62,7 +62,7 @@ public class AlocacaoEquipamento {
 
     private String observacao;
     
-    public AlocacaoEquipamento(
+    public EquipamentoAlocado(
     	    Equipamento equipamento,
     	    Colaborador colaborador,
     	    LocalDate dataEntregaPrevista,
@@ -79,5 +79,12 @@ public class AlocacaoEquipamento {
     	    this.statusEquipamento = statusEquipamento;
     	    this.observacao = observacao;
     	}
+    
+    public void atualizarRecebimento(STATUS_EQUIPAMENTO status, String observacao) {
+        this.statusEquipamento = status;
+        this.observacao = observacao;
+        this.dataDevolucao = LocalDate.now();
+        this.devolvido = true;
+    }
     
 }

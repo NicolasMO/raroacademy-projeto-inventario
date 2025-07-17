@@ -7,7 +7,7 @@ import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoAtualizarDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
-import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
+import br.com.raroacademy.projetofinal.model.alocacao.EquipamentoAlocado;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
@@ -50,8 +50,8 @@ public class MapeadorDeAlocacoes {
     		);
     }
 	
-	public static AlocacaoEquipamento paraEntidadeAlocacaoEquipamento(AlocacaoRequisicaoDTO dto, Equipamento equipamento, Colaborador colaborador) {
-		return new AlocacaoEquipamento(
+	public static EquipamentoAlocado paraEntidadeEquipamentoAlocado(AlocacaoRequisicaoDTO dto, Equipamento equipamento, Colaborador colaborador) {
+		return new EquipamentoAlocado(
 		        equipamento,
 		        colaborador,
 		        dto.dataEntregaPrevista(),
