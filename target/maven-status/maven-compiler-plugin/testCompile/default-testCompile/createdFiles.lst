@@ -1,1 +1,5 @@
-br\com\raroacademy\projetofinal\ProjetofinalApplicationTests.class
+br/com/raroacademy/projetofinal/usuario/RotaProtegidaTest.class
+br/com/raroacademy/projetofinal/usuario/UsuarioServiceTest.class
+br/com/raroacademy/projetofinal/usuario/EmailServicoTest.class
+br/com/raroacademy/projetofinal/ProjetofinalApplicationTests.class
+br/com/raroacademy/projetofinal/usuario/AutenticacaoControllerTest.class
