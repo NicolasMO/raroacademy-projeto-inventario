@@ -3,9 +3,7 @@ package br.com.raroacademy.projetofinal;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRecebimentoDTO;
-import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRespostaDTO;
-import br.com.raroacademy.projetofinal.dto.colaborador.EnderecoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.*;
 import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
@@ -102,6 +100,43 @@ public class TestMocks {
                 ),
                 Date.valueOf("2025-08-01"),
                 Date.valueOf("2026-08-01")
+        );
+    }
+
+    public static ColaboradorRequisicaoDTO novaRequisicaoColaboradorAtualizado() {
+        return new ColaboradorRequisicaoDTO(
+                "João Segundo",
+                "joaoteste2@gmail.com",
+                "32165498701",
+                "Dev Senior",
+                "(31) 998881111",
+                new EnderecoRequisicaoDTO(
+                        "32809-232",
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                ),
+                Date.valueOf("2025-08-01"),
+                Date.valueOf("2027-08-01")
+        );
+    }
+
+    public static ColaboradorAtualizacaoParcialDTO novaRequisicaoAtualizaParcial() {
+        return new ColaboradorAtualizacaoParcialDTO(
+                "João Segundo",
+                "joaoteste@gmail.com",
+                "32165498701",
+                "Dev Junior",
+                "(31) 988881111",
+                Date.valueOf("2025-08-01"),
+                Date.valueOf("2026-08-01"),
+                new EnderecoParcialDTO(
+                        "32809-232",
+                        null
+                )
         );
     }
 

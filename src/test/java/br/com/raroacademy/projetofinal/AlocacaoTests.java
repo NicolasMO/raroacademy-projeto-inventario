@@ -54,31 +54,16 @@ public class AlocacaoTests {
     private EquipamentoService equipamentoService;
 
     @Autowired
-    private EquipamentoRepository equipamentoRepository;
-
-    @Autowired
     private TipoEquipamentoService tipoEquipamentoService;
 
     @Autowired
-    private TipoEquipamentoRepository tipoEquipamentoRepository;
-
-    @Autowired
     private EspecificacaoService especificacaoService;
-
-    @Autowired
-    private EspecificacaoRepository especificacaoRepository;
 
     @Autowired
     private AlocacaoService alocacaoService;
 
     @Autowired
     private AlocacaoRepository alocacaoRepository;
-
-    @Autowired
-    private AlocacaoEquipamentoRepository alocacaoEquipamentoRepository;
-
-    @Autowired
-    private ColaboradorRepository colaboradorRepository;
 
     @Autowired
     private ColaboradorService colaboradorService;
@@ -129,7 +114,7 @@ public class AlocacaoTests {
         alocacaoService.cadastrar(dto);
 
         List<Alocacao> alocacoes = alocacaoRepository.findAll();
-        assertEquals(alocacoes.size(), 1);
+        assertEquals(1, alocacoes.size());
     }
 
     @Test
@@ -167,26 +152,15 @@ public class AlocacaoTests {
 
     @Test
     void naoDevePermitirAlocarSemColaboradorId() {
-        Colaborador colaborador = TestMocks.novoColaborador();
-        EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
-
-        colaborador.setEndereco(enderecoColaborador);
-
-        enderecoColaborador.setColaborador(colaborador);
         ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
         colaboradorService.salvarColaborador(requisicaoDTO);
 
-        TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
         TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
         tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
-        Especificacao especificacao = TestMocks.novaEspecificacao();
         EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
         especificacaoService.criar(especificacaoRequisicaoDTO);
 
-        Equipamento equipamento = TestMocks.novoEquipamento();
-        equipamento.setTipoEquipamento(tipoEquipamento);
-        equipamento.setEspecificacoes(Set.of(especificacao));
         EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
         equipamentoService.criar(equipamentoRequisicaoDTO);
 
@@ -199,34 +173,25 @@ public class AlocacaoTests {
 
     @Test
     void deveListarTodasAlocacoesPaginadas() {
-        Colaborador colaborador = TestMocks.novoColaborador();
-        EnderecoColaborador enderecoColaborador = TestMocks.novoEndereco();
-
-        colaborador.setEndereco(enderecoColaborador);
-
-        enderecoColaborador.setColaborador(colaborador);
         ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
         colaboradorService.salvarColaborador(requisicaoDTO);
 
-        TipoEquipamento tipoEquipamento = TestMocks.novoTipoEquipamento();
         TipoEquipamentoRequisicaoDTO tipoEquipamentoRequisicaoDTO = TestMocks.novaRequisicaoTipoEquipamento();
         tipoEquipamentoService.criar(tipoEquipamentoRequisicaoDTO);
 
-        Especificacao especificacao = TestMocks.novaEspecificacao();
         EspecificacaoRequisicaoDTO especificacaoRequisicaoDTO = TestMocks.novaRequisicaoEspecificacao();
         especificacaoService.criar(especificacaoRequisicaoDTO);
 
-        Equipamento equipamento = TestMocks.novoEquipamento();
-        equipamento.setTipoEquipamento(tipoEquipamento);
-        equipamento.setEspecificacoes(Set.of(especificacao));
         EquipamentoRequisicaoDTO equipamentoRequisicaoDTO = TestMocks.novaRequisicaoEquipamento();
         equipamentoService.criar(equipamentoRequisicaoDTO);
+
+        AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
+        alocacaoService.cadastrar(dto);
 
         Pageable pageable = PageRequest.of(0, 10);
         Page<AlocacaoRespostaDTO> respostaDTOS = alocacaoService.listarTodas(pageable);
 
-        System.out.println(respostaDTOS.getContent());
-        assertEquals(respostaDTOS.getContent().size(), 1);
+        assertEquals(1, respostaDTOS.getContent().size());
 
     }
 
@@ -305,7 +270,7 @@ public class AlocacaoTests {
         System.out.println("Data de envio alterada!");
         System.out.println("Data de envio anterior: " + dataEnvioAnterior);
         System.out.println("Data de envio nova: " + alocacaoEncontrada.get().getDataEnvio());
-        assertNotEquals(dataEnvioAnterior, alocacaoEncontrada.get().getDataEnvio());
+        assertNotEquals(alocacaoEncontrada.get().getDataEnvio(), dataEnvioAnterior);
     }
 
     @Test
@@ -348,7 +313,7 @@ public class AlocacaoTests {
         System.out.println("Data de entrega alterada!");
         System.out.println("Data de entrega anterior: " + dataEntregaAnterior);
         System.out.println("Data de entrega nova: " + alocacaoEncontrada.get().getDataEntrega());
-        assertNotEquals(dataEntregaAnterior, alocacaoEncontrada.get().getDataEntrega());
+        assertNotEquals(alocacaoEncontrada.get().getDataEntrega(), dataEntregaAnterior);
     }
 
     @Test
@@ -393,7 +358,7 @@ public class AlocacaoTests {
         System.out.println("Data de devolucao alterada!");
         System.out.println("Data de devolucao anterior: " + dataDevolucaoAnterior);
         System.out.println("Data de devolucao nova: " + alocacaoEncontrada.get().getDataDevolucao());
-        assertNotEquals(dataDevolucaoAnterior, alocacaoEncontrada.get().getDataDevolucao());
+        assertNotEquals(alocacaoEncontrada.get().getDataDevolucao(), dataDevolucaoAnterior);
     }
 
     @Test
@@ -439,7 +404,7 @@ public class AlocacaoTests {
             System.out.println(a);
         }
 
-        assertNotEquals(alocacoesAntes.size(), alocacoesDepois.size());
+        assertNotEquals(alocacoesDepois.size(), alocacoesAntes.size());
     }
 
     @Test
@@ -481,6 +446,6 @@ public class AlocacaoTests {
             System.out.println(a);
         }
 
-        assertEquals(alocacoes.size(), 2);
+        assertEquals(2, alocacoes.size());
     }
 }

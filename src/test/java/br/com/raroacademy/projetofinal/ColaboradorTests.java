@@ -1,22 +1,26 @@
 package br.com.raroacademy.projetofinal;
 
+import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorAtualizacaoParcialDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRespostaDTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
 import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 @SpringBootTest
 @Transactional
@@ -51,7 +55,7 @@ public class ColaboradorTests {
         colaboradorService.salvarColaborador(requisicaoDTO);
 
         List<Colaborador> colaboradores = colaboradorRepository.findAll();
-        assertEquals(colaboradores.size(), 1);
+        assertEquals(1, colaboradores.size());
     }
 
     @Test
@@ -60,11 +64,132 @@ public class ColaboradorTests {
         colaboradorService.salvarColaborador(requisicaoDTO);
 
         ColaboradorRespostaDTO colaborador = colaboradorService.buscarPorId(1L);
-        assertEquals(colaborador.id(), 1L);
+        assertEquals("João", colaborador.nome());
     }
 
     @Test
     void deveRetornarTodosColaboradoresPaginados() {
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
+
+        ColaboradorRequisicaoDTO requisicaoDTO2 = TestMocks.novaRequisicaoColaborador2();
+        colaboradorService.salvarColaborador(requisicaoDTO2);
+
+        Page<ColaboradorRespostaDTO> colaboradores = colaboradorService.buscarTodosColaboradoresPaginados();
+        assertEquals(1, colaboradores.getTotalPages());
+
+    }
+
+    @Test
+    void deveAtualizarColaboradorPorId() {
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
+
+        Colaborador colaborador = colaboradorRepository.findById(1L)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador não encontrado"));
+
+        String nome = colaborador.getNome();
+
+        ColaboradorRequisicaoDTO requisicaoAtualizacaoDTO = TestMocks.novaRequisicaoColaboradorAtualizado();
+        colaboradorService.atualizarPorId(1L, requisicaoAtualizacaoDTO);
+
+        Colaborador colaboradorAtualizado = colaboradorRepository.findById(1L)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador não encontrado"));
+
+        String nomeAtualizado = colaboradorAtualizado.getNome();
+
+        assertNotEquals(nomeAtualizado, nome);
+    }
+
+    @Test
+    void deveAtualizarColaboradorParcialmentePorId() {
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
+
+        Colaborador colaborador = colaboradorRepository.findById(1L)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador não encontrado"));
+
+        String nome = colaborador.getNome();
+
+        ColaboradorAtualizacaoParcialDTO requisicaoAtualizacaoDTO = TestMocks.novaRequisicaoAtualizaParcial();
+        colaboradorService.atualizarParcial(1L, requisicaoAtualizacaoDTO);
+
+        Colaborador colaboradorAtualizado = colaboradorRepository.findById(1L)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador não encontrado"));
+
+        String nomeAtualizado = colaboradorAtualizado.getNome();
+
+        assertNotEquals(nomeAtualizado, nome);
+    }
+
+    @Test
+    void deveDeletarColaboradorPorId() {
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
+
+        colaboradorService.deletarPorId(1L);
+
+        List<Colaborador> colaboradores = colaboradorRepository.findAll();
+
+        assertEquals(0, colaboradores.size());
+    }
+
+    @Test
+    void deveDesativarColaborador() {
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
+
+        Colaborador colaborador = colaboradorRepository.findById(1L)
+                        .orElseThrow(() -> new EntityNotFoundException("Colaborador não encontrado"));
+
+        boolean statusAnterior = colaborador.getStatusAtivo();
+
+        colaboradorService.desativarColaborador(1L);
+
+        Colaborador colaboradorInativado = colaboradorRepository.findById(1L)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador não encontrado"));
+
+        boolean statusNovo = colaboradorInativado.getStatusAtivo();
+
+        assertEquals(false, statusNovo);
+        assertNotEquals(statusNovo, statusAnterior);
+    }
+
+    @Test
+    void deveAtivarColaborador() {
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
+
+        colaboradorService.desativarColaborador(1L);
+
+        Colaborador colaboradorInativado = colaboradorRepository.findById(1L)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador não encontrado"));
+
+        boolean statusAnterior = colaboradorInativado.getStatusAtivo();
+
+        colaboradorService.ativarColaborador(1L);
+
+        Colaborador colaboradorAtivado = colaboradorRepository.findById(1L)
+                .orElseThrow(() -> new EntityNotFoundException("Colaborador não encontrado"));
+
+        boolean statusNovo = colaboradorAtivado.getStatusAtivo();
+
+        assertEquals(true, statusNovo);
+        assertNotEquals(statusNovo, statusAnterior);
+    }
+
+    @Test
+    void deveRetornarTodosColaboradoresInativados() {
+        ColaboradorRequisicaoDTO requisicaoDTO = TestMocks.novaRequisicaoColaborador();
+        colaboradorService.salvarColaborador(requisicaoDTO);
+
+        ColaboradorRequisicaoDTO requisicaoDTO2 = TestMocks.novaRequisicaoColaborador2();
+        colaboradorService.salvarColaborador(requisicaoDTO2);
+
+        colaboradorService.desativarColaborador(1L);
+
+        Page<ColaboradorRespostaDTO> colaboradores = colaboradorService.buscarColaboradoresInativos();
+        assertEquals(1, colaboradores.getContent().size());
 
     }
 }
