@@ -42,6 +42,11 @@ public class FiltroAutenticacaoJwt implements Filter {
                     SecurityContextHolder.getContext().setAuthentication(authToken);
                     System.out.println("Usuário autenticado via JWT: " + email);
                 });
+            } else {
+                ((jakarta.servlet.http.HttpServletResponse) response).sendError(
+                        jakarta.servlet.http.HttpServletResponse.SC_UNAUTHORIZED, "Token JWT inválido"
+                );
+                return;
             }
         }
 
