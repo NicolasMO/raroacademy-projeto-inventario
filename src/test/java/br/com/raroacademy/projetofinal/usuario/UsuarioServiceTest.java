@@ -163,6 +163,31 @@ class UsuarioServiceTest {
         assertEquals("Maria", resultado.get(1).getNome());
         verify(usuarioRepositorio).findAll();
     }
+
+    @Test
+    void deveAtualizarUsuarioComSucesso() {
+        Long id = 1L;
+        Usuario usuarioExistente = new Usuario();
+        usuarioExistente.setId(id);
+        usuarioExistente.setNome("Antigo");
+        usuarioExistente.setEmail("antigo@email.com");
+        usuarioExistente.setSenha("senhaAntiga");
+
+        UsuarioRequisicaoDTO dto = new UsuarioRequisicaoDTO("Novo Nome", "novo@email.com", "NovaSenha123");
+
+        when(usuarioRepositorio.findById(id)).thenReturn(Optional.of(usuarioExistente));
+        when(codificador.encode(dto.senha())).thenReturn("novaSenhaCodificada");
+        when(usuarioRepositorio.save(any(Usuario.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Usuario atualizado = usuarioService.atualizar(id, dto);
+
+        assertEquals("Novo Nome", atualizado.getNome());
+        assertEquals("novo@email.com", atualizado.getEmail());
+        assertEquals("novaSenhaCodificada", atualizado.getSenha());
+
+        verify(usuarioRepositorio).findById(id);
+        verify(usuarioRepositorio).save(usuarioExistente);
+    }
 }
 
 
