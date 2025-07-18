@@ -284,6 +284,27 @@ class UsuarioServiceTest {
             usuarioService.confirmarCadastro("token123");
         });
     }
+
+    @Test
+    void deveLancarExcecaoQuandoTokenExpiradoAoConfirmarCadastro() {
+        Usuario usuario = new Usuario();
+        TokenUsuario token = new TokenUsuario(
+                "tokenExpirado",
+                LocalDateTime.now().minusHours(1),
+                TipoToken.CONFIRMACAO_CADASTRO,
+                usuario
+        );
+        token.setUtilizado(false);
+
+        when(tokenUsuarioRepository.findByToken("tokenExpirado")).thenReturn(Optional.of(token));
+
+        assertThrows(RuntimeException.class, () -> {
+            usuarioService.confirmarCadastro("tokenExpirado");
+        });
+
+        verify(usuarioRepositorio, never()).save(any());
+        verify(tokenUsuarioRepository, never()).save(any());
+    }
 }
 
 
