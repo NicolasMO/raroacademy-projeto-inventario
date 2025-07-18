@@ -67,4 +67,5 @@ public class AlocacaoService {
     public void deletar(Long id) {
         auxiliarAlocacaoService.deletarAlocacao(id);
     }
+
 }
