@@ -1,10 +1,8 @@
-<<<<<<< HEAD
-=======
 br\com\raroacademy\projetofinal\service\equipamento\auxiliar\AuxiliarTipoEquipamentoService.class
->>>>>>> develop
 br\com\raroacademy\projetofinal\model\parametro\TempoEnvioPorRegiao.class
 br\com\raroacademy\projetofinal\repository\colaborador\ColaboradorRepository.class
 br\com\raroacademy\projetofinal\controller\usuario\AutenticacaoController.class
+br\com\raroacademy\projetofinal\dto\pedido\PedidoTotalEquipamentosPorPeriodoDTO.class
 br\com\raroacademy\projetofinal\exception\equipamento\tipoEquipamento\TipoEquipamentoNaoEncontradoException.class
 br\com\raroacademy\projetofinal\dto\pedido\PedidoConfirmarEquipamentoDTO.class
 br\com\raroacademy\projetofinal\dto\colaborador\ColaboradorRespostaDTO.class
@@ -14,20 +12,16 @@ br\com\raroacademy\projetofinal\dto\usuario\RedefinirSenhaDTO.class
 br\com\raroacademy\projetofinal\client\ViaCepClient.class
 br\com\raroacademy\projetofinal\exception\pedido\EquipamentoJaEntregueException.class
 br\com\raroacademy\projetofinal\dto\colaborador\ColaboradorRequisicaoDTO.class
+br\com\raroacademy\projetofinal\mapper\estoque\MapeadorDeEstoque.class
 br\com\raroacademy\projetofinal\service\pedido\PedidoService.class
-<<<<<<< HEAD
-br\com\raroacademy\projetofinal\dto\equipamento\EspecificacaoRespostaDTO.class
-=======
 br\com\raroacademy\projetofinal\dto\equipamento\especificacao\EspecificacaoRespostaDTO.class
 br\com\raroacademy\projetofinal\service\equipamento\auxiliar\AuxiliarEquipamentoService.class
 br\com\raroacademy\projetofinal\exception\equipamento\especificacao\EspecificacaoDuplicadaException.class
 br\com\raroacademy\projetofinal\service\equipamento\auxiliar\AuxiliarEspecificacaoService.class
->>>>>>> develop
 br\com\raroacademy\projetofinal\repository\equipamento\TipoEquipamentoRepository.class
 br\com\raroacademy\projetofinal\repository\usuario\TokenUsuarioRepository.class
 br\com\raroacademy\projetofinal\ProjetofinalApplication.class
 br\com\raroacademy\projetofinal\repository\equipamento\EquipamentoRepository.class
-br\com\raroacademy\projetofinal\mapper\estoque\EstoqueMapper.class
 br\com\raroacademy\projetofinal\service\usuario\UsuarioServico.class
 br\com\raroacademy\projetofinal\exception\usuario\UsuarioNaoEncontradoException.class
 br\com\raroacademy\projetofinal\dto\parametro\TempoEnvioRegiaoDTO.class
@@ -48,15 +42,12 @@ br\com\raroacademy\projetofinal\dto\alocacao\AlocacaoRequisicaoPorNomeDTO.class
 br\com\raroacademy\projetofinal\exception\usuario\EmailJaCadastradoException.class
 br\com\raroacademy\projetofinal\controller\equipamento\TipoEquipamentoController.class
 br\com\raroacademy\projetofinal\exception\equipamento\especificacao\EspecificacaoNaoEncontradaException.class
+br\com\raroacademy\projetofinal\mapper\pedido\MapeadorDePedidos.class
 br\com\raroacademy\projetofinal\config\desserializador\DesserializadorInteiro.class
-<<<<<<< HEAD
-=======
 br\com\raroacademy\projetofinal\dto\equipamento\equipamento\EquipamentoAtualizarDTO.class
->>>>>>> develop
 br\com\raroacademy\projetofinal\exception\alocacao\equipamento\EquipamentoAlocadoNaoEncontradoException.class
 br\com\raroacademy\projetofinal\dto\usuario\EsqueciSenhaRequisicaoDTO.class
 br\com\raroacademy\projetofinal\controller\estoque\EstoqueController.class
-br\com\raroacademy\projetofinal\builder\pedido\PedidoRespostaBuilder.class
 br\com\raroacademy\projetofinal\model\alocacao\AlocacaoEquipamento.class
 br\com\raroacademy\projetofinal\dto\estoque\EstoqueDetalhadoRespostaDTO.class
 br\com\raroacademy\projetofinal\exception\colaborador\ColaboradorHandler.class
@@ -65,11 +56,7 @@ br\com\raroacademy\projetofinal\exception\equipamento\equipamento\NumeroSerieDup
 br\com\raroacademy\projetofinal\service\alocacao\AlocacaoService.class
 br\com\raroacademy\projetofinal\enums\STATUS_EQUIPAMENTO.class
 br\com\raroacademy\projetofinal\repository\parametro\ParametroRepositorio.class
-<<<<<<< HEAD
-br\com\raroacademy\projetofinal\exception\equipamento\EspecificacaoDuplicadaException.class
-=======
 br\com\raroacademy\projetofinal\dto\equipamento\especificacao\EspecificacaoRequisicaoDTO.class
->>>>>>> develop
 br\com\raroacademy\projetofinal\controller\usuario\UsuarioController.class
 br\com\raroacademy\projetofinal\exception\enums\StatusEquipamentoInvalidoException.class
 br\com\raroacademy\projetofinal\exception\usuario\TokenInvalidoException.class
@@ -83,27 +70,15 @@ br\com\raroacademy\projetofinal\model\pedido\EquipamentoPedido.class
 br\com\raroacademy\projetofinal\mapper\equipamento\MapeadorDeEspecificacoes.class
 br\com\raroacademy\projetofinal\mapper\equipamento\MapeadorDeTiposEquipamentos.class
 br\com\raroacademy\projetofinal\model\alocacao\Alocacao.class
-<<<<<<< HEAD
-br\com\raroacademy\projetofinal\dto\equipamento\AtualizarTipoEquipamentoEstoqueMinimoDTO.class
-br\com\raroacademy\projetofinal\dto\equipamento\TipoEquipamentoRequisicaoDTO.class
-=======
 br\com\raroacademy\projetofinal\dto\equipamento\tipoEquipamento\AtualizarTipoEquipamentoEstoqueMinimoDTO.class
 br\com\raroacademy\projetofinal\dto\equipamento\equipamento\EquipamentoRequisicaoDTO.class
->>>>>>> develop
 br\com\raroacademy\projetofinal\dto\alocacaoEquipamento\AlocacaoEquipamentoRelatorioDTO.class
 br\com\raroacademy\projetofinal\exception\equipamento\tipoEquipamento\TipoEquipamentoDuplicadoException.class
 br\com\raroacademy\projetofinal\controller\alocacao\AlocacaoController.class
-<<<<<<< HEAD
-br\com\raroacademy\projetofinal\dto\pedido\EquipamentoPedidoDTO.class
-br\com\raroacademy\projetofinal\dto\usuario\LoginRequisicaoDTO.class
-br\com\raroacademy\projetofinal\service\alocacao\AlocacaoEquipamentoService.class
-br\com\raroacademy\projetofinal\exception\equipamento\EspecificacaoNaoEncontradaException.class
-=======
 br\com\raroacademy\projetofinal\mapper\equipamento\MapeadorDeEquipamentos.class
 br\com\raroacademy\projetofinal\dto\pedido\EquipamentoPedidoDTO.class
 br\com\raroacademy\projetofinal\dto\usuario\LoginRequisicaoDTO.class
 br\com\raroacademy\projetofinal\service\alocacao\AlocacaoEquipamentoService.class
->>>>>>> develop
 br\com\raroacademy\projetofinal\dto\parametro\ParametroDTO.class
 br\com\raroacademy\projetofinal\controller\colaborador\ColaboradorController.class
 br\com\raroacademy\projetofinal\controller\pedido\PedidoController.class
@@ -116,17 +91,13 @@ br\com\raroacademy\projetofinal\model\usuario\Usuario.class
 br\com\raroacademy\projetofinal\validation\usuario\SenhaForte.class
 br\com\raroacademy\projetofinal\service\colaborador\ColaboradorService.class
 br\com\raroacademy\projetofinal\repository\parametro\TempoEnvioPorRegiaoRepositorio.class
-<<<<<<< HEAD
-=======
 br\com\raroacademy\projetofinal\exception\equipamento\equipamento\EquipamentoNaoEncontradoException.class
->>>>>>> develop
 br\com\raroacademy\projetofinal\controller\equipamento\EquipamentoController.class
 br\com\raroacademy\projetofinal\model\equipamento\Equipamento.class
 br\com\raroacademy\projetofinal\service\equipamento\EspecificacaoService.class
 br\com\raroacademy\projetofinal\dto\equipamento\tipoEquipamento\TipoEquipamentoRespostaDTO.class
 br\com\raroacademy\projetofinal\repository\colaborador\EnderecoColaboradorRepository.class
 br\com\raroacademy\projetofinal\config\usuario\ServicoDetalhesDoUsuario.class
-br\com\raroacademy\projetofinal\mapper\pedido\PedidoMapper.class
 br\com\raroacademy\projetofinal\dto\colaborador\EnderecoParcialDTO.class
 br\com\raroacademy\projetofinal\dto\usuario\LoginRespostaDTO.class
 br\com\raroacademy\projetofinal\service\estoque\EstoqueService.class
@@ -135,6 +106,7 @@ br\com\raroacademy\projetofinal\controller\equipamento\EspecificacaoController.c
 br\com\raroacademy\projetofinal\service\equipamento\TipoEquipamentoService.class
 br\com\raroacademy\projetofinal\model\parametro\Parametro.class
 br\com\raroacademy\projetofinal\model\pedido\Pedido.class
+br\com\raroacademy\projetofinal\service\estoque\auxiliar\AuxiliarEstoqueService.class
 br\com\raroacademy\projetofinal\validation\usuario\SenhaForteValidator.class
 br\com\raroacademy\projetofinal\config\usuario\ConfiguracaoSeguranca.class
 br\com\raroacademy\projetofinal\controller\alocacao\AlocacaoEquipamentoController.class
@@ -154,6 +126,7 @@ br\com\raroacademy\projetofinal\enums\STATUS_PEDIDO.class
 br\com\raroacademy\projetofinal\repository\usuario\UsuarioRepositorio.class
 br\com\raroacademy\projetofinal\dto\pedido\PedidoRespostaDTO.class
 br\com\raroacademy\projetofinal\repository\pedido\PedidoRepository.class
+br\com\raroacademy\projetofinal\service\pedido\auxiliar\AuxiliarPedidoService.class
 br\com\raroacademy\projetofinal\dto\colaborador\EnderecoRespostaDTO.class
 br\com\raroacademy\projetofinal\repository\equipamento\EspecificacaoRepository.class
 br\com\raroacademy\projetofinal\dto\colaborador\ColaboradorAtualizacaoParcialDTO.class

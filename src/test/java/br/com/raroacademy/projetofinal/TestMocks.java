@@ -1,12 +1,21 @@
 package br.com.raroacademy.projetofinal;
 
+import java.sql.Date;
+import java.time.LocalDate;
+import java.time.Month;
+import java.util.ArrayList;
+import java.util.List;
+
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRecebimentoDTO;
-import br.com.raroacademy.projetofinal.dto.colaborador.*;
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorAtualizacaoParcialDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.EnderecoParcialDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.EnderecoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
@@ -15,12 +24,6 @@ import br.com.raroacademy.projetofinal.model.colaborador.EnderecoColaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
-
-import java.sql.Date;
-import java.time.LocalDate;
-import java.time.Month;
-import java.util.ArrayList;
-import java.util.List;
 
 public class TestMocks {
 
@@ -213,8 +216,9 @@ public class TestMocks {
                 "Galaxy S20",
                 "Samsung",
                 LocalDate.of(2022, Month.JUNE, 14),
+                STATUS_EQUIPAMENTO.DISPONIVEL,
                 1L,
-                new ArrayList<>(List.of(1L))
+                new ArrayList<>(List.of(1L)) // Lista compatível com o tipo
         );
     }
 
@@ -224,6 +228,7 @@ public class TestMocks {
                 "Galaxy S20",
                 "Samsung",
                 LocalDate.of(2022, Month.JUNE, 14),
+                STATUS_EQUIPAMENTO.DISPONIVEL,
                 1L,
                 new ArrayList<>(List.of(1L))
         );

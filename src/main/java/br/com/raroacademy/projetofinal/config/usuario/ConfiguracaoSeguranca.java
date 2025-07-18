@@ -1,12 +1,15 @@
 package br.com.raroacademy.projetofinal.config.usuario;
 
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
+import jakarta.servlet.http.HttpServletResponse;
+
 @Configuration
+@Profile("!segurancaParaTeste")
 public class ConfiguracaoSeguranca {
 
     private static final String[] ROTAS_PUBLICAS = {

@@ -3,6 +3,7 @@ package br.com.raroacademy.projetofinal.controller.equipamento;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -43,7 +44,8 @@ public class EspecificacaoController {
 
     @PostMapping
     public ResponseEntity<EspecificacaoRespostaDTO> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
-        return ResponseEntity.ok(especificacaoService.criar(dto));
+        EspecificacaoRespostaDTO criado = especificacaoService.criar(dto);
+    	return ResponseEntity.status(HttpStatus.CREATED).body(criado);
     }
     
     @PutMapping("/{id}")
@@ -54,7 +56,7 @@ public class EspecificacaoController {
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deletar(@PathVariable Long id) {
         especificacaoService.deletar(id);
-        return ResponseEntity.ok("Especificação excluída com sucesso!");
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Especificação excluída com sucesso!");
     }
     
 }

@@ -1,33 +1,16 @@
 package br.com.raroacademy.projetofinal;
 
-import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
-import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
-import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.exception.equipamento.NumeroSerieDuplicadoException;
-import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
-import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
-import br.com.raroacademy.projetofinal.model.colaborador.EnderecoColaborador;
-import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
-import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
-import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
-import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoEquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
-import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
-import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
-import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
-import br.com.raroacademy.projetofinal.service.alocacao.AlocacaoService;
-import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
-import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
-import br.com.raroacademy.projetofinal.service.equipamento.EspecificacaoService;
-import br.com.raroacademy.projetofinal.service.equipamento.TipoEquipamentoService;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.time.LocalDate;
+import java.time.Month;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,14 +20,29 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.time.LocalDate;
-import java.time.Month;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
-
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.NumeroSerieDuplicadoException;
+import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
+import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
+import br.com.raroacademy.projetofinal.model.colaborador.EnderecoColaborador;
+import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
+import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
+import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
+import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
+import br.com.raroacademy.projetofinal.service.alocacao.AlocacaoService;
+import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
+import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
+import br.com.raroacademy.projetofinal.service.equipamento.EspecificacaoService;
+import br.com.raroacademy.projetofinal.service.equipamento.TipoEquipamentoService;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
 
 @SpringBootTest
 @Transactional

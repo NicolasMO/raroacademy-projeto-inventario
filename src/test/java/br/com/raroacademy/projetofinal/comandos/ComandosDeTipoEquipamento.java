@@ -7,6 +7,7 @@ import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.Atualizar
 import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRespostaDTO;
 import br.com.raroacademy.projetofinal.mock.TestMocksTipoEquipamento;
+import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.equipamento.TipoEquipamentoService;
 
 @Component
@@ -14,9 +15,12 @@ public class ComandosDeTipoEquipamento {
 
 	@Autowired
 	private TipoEquipamentoService tipoEquipamentoService;
+	
+	@Autowired
+	private TipoEquipamentoRepository tipoEquipamentoRepository;
 
 	public TipoEquipamentoRespostaDTO criarTipo(TipoEquipamentoRequisicaoDTO dto) {
-		TipoEquipamentoRequisicaoDTO tipo = TestMocksTipoEquipamento.novaRequisicaoTipo(dto.nome(), dto.tempoConfiguracao(),dto.estoqueMinimo());
+		TipoEquipamentoRequisicaoDTO tipo = TestMocksTipoEquipamento.novaRequisicaoTipo(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
 		return tipoEquipamentoService.criar(tipo);
 	}
 
@@ -40,4 +44,11 @@ public class ComandosDeTipoEquipamento {
 	public TipoEquipamentoRespostaDTO buscarTipoPorId(Long id) {
 	    return tipoEquipamentoService.buscarPorId(id);
 	}
+	
+	public TipoEquipamentoRespostaDTO buscarPorNome(String nome) {
+        var tipo = tipoEquipamentoRepository.findByNomeIgnoreCase(nome)
+            .orElseThrow(() -> new RuntimeException("Tipo de equipamento não encontrado: " + nome));
+        
+        return new TipoEquipamentoRespostaDTO(tipo.getId(), tipo.getNome(), tipo.getTempoConfiguracao(), tipo.getEstoqueMinimo());
+    }
 }
