@@ -14,49 +14,48 @@ import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarTipo
 
 @Service
 public class TipoEquipamentoService {
-    
-    @Autowired
+
+	@Autowired
 	private AuxiliarTipoEquipamentoService auxiliarTipoEquipamentoService;
 
-    public TipoEquipamentoRespostaDTO criar(TipoEquipamentoRequisicaoDTO dto) {
-    	auxiliarTipoEquipamentoService.validarNomeDuplicado(dto.nome());
-    	
-        TipoEquipamento tipoEquipamento = new TipoEquipamento(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
-        auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
-        
-        return MapeadorDeTiposEquipamentos.paraTipoEquipamentoRespostaDTO(tipoEquipamento);
-    }
+	public TipoEquipamentoRespostaDTO criar(TipoEquipamentoRequisicaoDTO dto) {
+		auxiliarTipoEquipamentoService.validarNomeDuplicado(dto.nome());
 
-    public TipoEquipamentoRespostaDTO buscarPorId(Long id) {
-        return MapeadorDeTiposEquipamentos.paraTipoEquipamentoRespostaDTO(auxiliarTipoEquipamentoService.buscarTipoPorId(id));
-    }
+		TipoEquipamento tipoEquipamento = new TipoEquipamento(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
+		auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
 
-    public Page<TipoEquipamentoRespostaDTO> listarTodos(Pageable paginacao) {
-        return auxiliarTipoEquipamentoService.listarTodos(paginacao)
-        		.map(MapeadorDeTiposEquipamentos::paraTipoEquipamentoRespostaDTO);
-    }
-    
-    public TipoEquipamentoRespostaDTO atualizarTipoEquipamento(Long id, TipoEquipamentoRequisicaoDTO dto) {
-    	auxiliarTipoEquipamentoService.validarEstoqueValido(dto.estoqueMinimo());
-        TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
-        tipoEquipamento.atualizarDados(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
-        auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
-        
-        return MapeadorDeTiposEquipamentos.paraTipoEquipamentoRespostaDTO(tipoEquipamento);
-    }
-    
-    public TipoEquipamentoRespostaDTO atualizarEstoqueMinimo(Long id, AtualizarTipoEquipamentoEstoqueMinimoDTO dto) {
-    	auxiliarTipoEquipamentoService.validarEstoqueValido(dto.estoqueMinimo());
-        TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
-        tipoEquipamento.setEstoqueMinimo(dto.estoqueMinimo());
-        auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
-        
-        return MapeadorDeTiposEquipamentos.paraTipoEquipamentoRespostaDTO(tipoEquipamento);
-    }
+		return MapeadorDeTiposEquipamentos.paraTipoEquipamentoRespostaDTO(tipoEquipamento);
+	}
 
-    public void deletar(Long id) {
-        TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
-        auxiliarTipoEquipamentoService.deletarTipoEquipamento(tipoEquipamento);
-    }
-    
+	public TipoEquipamentoRespostaDTO buscarPorId(Long id) {
+		return MapeadorDeTiposEquipamentos
+				.paraTipoEquipamentoRespostaDTO(auxiliarTipoEquipamentoService.buscarTipoPorId(id));
+	}
+
+	public Page<TipoEquipamentoRespostaDTO> listarTodos(Pageable paginacao) {
+		return auxiliarTipoEquipamentoService.listarTodos(paginacao)
+				.map(MapeadorDeTiposEquipamentos::paraTipoEquipamentoRespostaDTO);
+	}
+
+	public TipoEquipamentoRespostaDTO atualizarTipoEquipamento(Long id, TipoEquipamentoRequisicaoDTO dto) {
+		TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
+		tipoEquipamento.atualizarDados(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
+		auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
+
+		return MapeadorDeTiposEquipamentos.paraTipoEquipamentoRespostaDTO(tipoEquipamento);
+	}
+
+	public TipoEquipamentoRespostaDTO atualizarEstoqueMinimo(Long id, AtualizarTipoEquipamentoEstoqueMinimoDTO dto) {
+		TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
+		tipoEquipamento.setEstoqueMinimo(dto.estoqueMinimo());
+		auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
+
+		return MapeadorDeTiposEquipamentos.paraTipoEquipamentoRespostaDTO(tipoEquipamento);
+	}
+
+	public void deletar(Long id) {
+		TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
+		auxiliarTipoEquipamentoService.deletarTipoEquipamento(tipoEquipamento);
+	}
+
 }

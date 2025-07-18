@@ -13,6 +13,6 @@ public class MapeadorDeEspecificacoes {
 				especificacao.getId(),
 				especificacao.getDescricao(),
 				especificacao.getValor()
-				);
+			);
 	}
 }

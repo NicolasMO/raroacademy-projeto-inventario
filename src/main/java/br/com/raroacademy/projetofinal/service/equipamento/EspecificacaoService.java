@@ -17,37 +17,37 @@ public class EspecificacaoService {
 
 	@Autowired
 	private AuxiliarEspecificacaoService auxiliarEspecificacaoService;
-	
-	
+
 	public EspecificacaoRespostaDTO criar(EspecificacaoRequisicaoDTO dto) {
 		auxiliarEspecificacaoService.validarEspecificacaoPorDescricaoEValor(dto);
-		
-	    Especificacao especificacao = new Especificacao(dto.descricao(), dto.valor());
-	    auxiliarEspecificacaoService.salvarEspecificacao(especificacao);
-	    
-	    return MapeadorDeEspecificacoes.paraEspecificacaoRespostaDTO(especificacao);
+
+		Especificacao especificacao = new Especificacao(dto.descricao(), dto.valor());
+		auxiliarEspecificacaoService.salvarEspecificacao(especificacao);
+
+		return MapeadorDeEspecificacoes.paraEspecificacaoRespostaDTO(especificacao);
 	}
 
 	public EspecificacaoRespostaDTO buscarPorId(Long id) {
-	    return MapeadorDeEspecificacoes.paraEspecificacaoRespostaDTO(auxiliarEspecificacaoService.buscarEspecificacaoPorId(id));
+		return MapeadorDeEspecificacoes
+				.paraEspecificacaoRespostaDTO(auxiliarEspecificacaoService.buscarEspecificacaoPorId(id));
 	}
 
 	public Page<EspecificacaoRespostaDTO> listarTodos(Pageable paginacao) {
 		return auxiliarEspecificacaoService.listarTodos(paginacao)
 				.map(MapeadorDeEspecificacoes::paraEspecificacaoRespostaDTO);
 	}
-	
+
 	public EspecificacaoRespostaDTO atualizar(Long id, @Valid EspecificacaoRequisicaoDTO dto) {
-	    Especificacao especificacao = auxiliarEspecificacaoService.buscarEspecificacaoPorId(id);
-	    especificacao.atualizarDados(dto.descricao(), dto.valor());
-        auxiliarEspecificacaoService.salvarEspecificacao(especificacao);
-        
-        return MapeadorDeEspecificacoes.paraEspecificacaoRespostaDTO(especificacao);
-    }
+		Especificacao especificacao = auxiliarEspecificacaoService.buscarEspecificacaoPorId(id);
+		especificacao.atualizarDados(dto.descricao(), dto.valor());
+		auxiliarEspecificacaoService.salvarEspecificacao(especificacao);
+
+		return MapeadorDeEspecificacoes.paraEspecificacaoRespostaDTO(especificacao);
+	}
 
 	public void deletar(Long id) {
-	    Especificacao especificacao = auxiliarEspecificacaoService.buscarEspecificacaoPorId(id);
-	    auxiliarEspecificacaoService.deletarEspecificaocao(especificacao);
+		Especificacao especificacao = auxiliarEspecificacaoService.buscarEspecificacaoPorId(id);
+		auxiliarEspecificacaoService.deletarEspecificaocao(especificacao);
 	}
-	
+
 }

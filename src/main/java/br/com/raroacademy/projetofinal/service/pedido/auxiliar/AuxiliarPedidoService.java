@@ -26,60 +26,58 @@ import br.com.raroacademy.projetofinal.repository.pedido.PedidoRepository;
 
 @Component
 public class AuxiliarPedidoService {
-	
+
 	@Autowired
 	private PedidoRepository pedidoRepository;
 
 	@Autowired
 	private EquipamentoRepository equipamentoRepository;
-	
+
 	public void salvarPedido(Pedido pedido) {
 		pedidoRepository.save(pedido);
 	}
-	
+
 	public void confirmarDevolucaoEquipamento(Equipamento equipamento) {
 		equipamentoRepository.save(equipamento);
 	}
-	
-	public List<PedidoRespostaDTO> mapearEValidarPedidos(Page<Pedido> pedidos, 
-			Function<Pedido, PedidoRespostaDTO> mapeador
-			)
-	{
-	    List<PedidoRespostaDTO> pedidosDTO = pedidos.map(mapeador).getContent();
-	    validacaoPedidosExistentes(pedidosDTO);
-	    return pedidosDTO;
+
+	public List<PedidoRespostaDTO> mapearEValidarPedidos(Page<Pedido> pedidos,
+			Function<Pedido, PedidoRespostaDTO> mapeador) {
+		List<PedidoRespostaDTO> pedidosDTO = pedidos.map(mapeador).getContent();
+		validacaoPedidosExistentes(pedidosDTO);
+		return pedidosDTO;
 	}
-	
+
 	public PedidoTotalEquipamentosPorPeriodoDTO calcularTotalSolicitado(LocalDate inicio, LocalDate fim) {
-		long totalSolicitados = contarTotalEquipamentosSolicitadosNoPeriodo(inicio, fim);
-		long totalEntregues = contarTotalEquipamentosEntreguesNoPeriodo(inicio, fim);
+		long totalSolicitados = pedidoRepository.contarTotalEquipamentosSolicitadosNoPeriodo(inicio, fim);
+		long totalEntregues = pedidoRepository.contarTotalEquipamentosEntreguesNoPeriodo(inicio, fim);
 		long totalPendentes = totalSolicitados - totalEntregues;
-		
+
 		return new PedidoTotalEquipamentosPorPeriodoDTO(totalSolicitados, totalEntregues, totalPendentes);
 	}
-	
+
 	public PedidoTotalEquipamentosPorPeriodoDTO calcularTotalPrevisto(LocalDate inicio, LocalDate fim) {
-		long totalPrevistos = contarEquipamentosComPrevisaoNoPeriodo(inicio, fim);
-		long totalEntregues = contarEquipamentosEntreguesComPrevisaoNoPeriodo(inicio, fim);
+		long totalPrevistos = pedidoRepository.contarEquipamentosComPrevisaoNoPeriodo(inicio, fim);
+		long totalEntregues = pedidoRepository.contarEquipamentosEntreguesComPrevisaoNoPeriodo(inicio, fim);
 		long totalPendentes = totalPrevistos - totalEntregues;
-		
+
 		return new PedidoTotalEquipamentosPorPeriodoDTO(totalPrevistos, totalEntregues, totalPendentes);
 	}
-	
+
 	public void verificacaoEquipamentosEntreguesDoPedido(EquipamentoPedido equipamentoPedido) {
 		Pedido pedido = equipamentoPedido.getPedido();
 
-	    boolean todosEntregues = pedido.getEquipamentos().stream().allMatch(EquipamentoPedido::isEntregue);
+		boolean todosEntregues = pedido.getEquipamentos().stream().allMatch(EquipamentoPedido::isEntregue);
 
-	    if (todosEntregues) {
-	        pedido.setStatus(STATUS_PEDIDO.ENTREGUE);
-	        if (pedido.getDataEntrega() == null) {
-	            pedido.setDataEntrega(LocalDate.now());
-	        }
-	        pedidoRepository.save(pedido);
-	    }
+		if (todosEntregues) {
+			pedido.setStatus(STATUS_PEDIDO.ENTREGUE);
+			if (pedido.getDataEntrega() == null) {
+				pedido.setDataEntrega(LocalDate.now());
+			}
+			pedidoRepository.save(pedido);
+		}
 	}
-	
+
 	public void validacaoPedidosExistentes(List<PedidoRespostaDTO> pedidosDTO) {
 		if (pedidosDTO.isEmpty()) {
 			throw new NenhumPedidoEncontradoException("Não há pedidos no período informado.");
@@ -98,52 +96,34 @@ public class AuxiliarPedidoService {
 			throw new IllegalArgumentException("O intervalo máximo permitido é de 90 dias.");
 		}
 	}
-	
-	public void validacaoEquipamentoConfirmado(PedidoConfirmarEquipamentoDTO dto,
-			EquipamentoPedido equipamentoPedido
-			)
-	{
+
+	public void validacaoEquipamentoConfirmado(PedidoConfirmarEquipamentoDTO dto, EquipamentoPedido equipamentoPedido) {
 		if (equipamentoPedido.isEntregue()) {
 			throw new EquipamentoJaEntregueException("Esse equipamento já foi dado baixa.");
 		}
-		
+
 		if (equipamentoRepository.existsById(dto.numeroSerie())) {
-		    throw new NumeroSerieDuplicadoException("Já existe um equipamento com o número de série informado.");
+			throw new NumeroSerieDuplicadoException("Já existe um equipamento com o número de série informado.");
 		}
-		
+
 		equipamentoPedido.setEntregue(true);
 	}
-	
+
 	public Pedido buscarPedidoPorId(Long id) {
 		return pedidoRepository.findById(id)
 				.orElseThrow(() -> new NenhumPedidoEncontradoException("Pedido com ID " + id + " não encontrado."));
 	}
-	
+
 	public Page<Pedido> buscarPedidosSolicitadosPorPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {
 		return pedidoRepository.findByDataSolicitacaoBetween(inicio, fim, pageable);
 	}
-	
-	public long contarTotalEquipamentosSolicitadosNoPeriodo(LocalDate inicio, LocalDate fim) {
-		return pedidoRepository.contarTotalEquipamentosSolicitadosNoPeriodo(inicio, fim);
-	}
 
-	public long contarTotalEquipamentosEntreguesNoPeriodo(LocalDate inicio, LocalDate fim) {
-		return pedidoRepository.contarTotalEquipamentosEntreguesNoPeriodo(inicio, fim);
-	}
-	
 	public Page<Pedido> buscarPedidosPendentesNoPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {
 		return pedidoRepository.findPedidosComEquipamentosPendentesNoPeriodo(inicio, fim, pageable);
 	}
 
-	public long contarEquipamentosComPrevisaoNoPeriodo(LocalDate inicio, LocalDate fim) {
-		return pedidoRepository.contarEquipamentosComPrevisaoNoPeriodo(inicio, fim);
-	}
-
-	public long contarEquipamentosEntreguesComPrevisaoNoPeriodo(LocalDate inicio, LocalDate fim) {
-		return pedidoRepository.contarEquipamentosEntreguesComPrevisaoNoPeriodo(inicio, fim);
-	}
-
-	public Page<Pedido> buscarPedidosNoPeriodoComEquipamentosEntregues(LocalDate inicio, LocalDate fim, Pageable pageable) {
+	public Page<Pedido> buscarPedidosNoPeriodoComEquipamentosEntregues(LocalDate inicio, LocalDate fim,
+			Pageable pageable) {
 		return pedidoRepository.findPedidosComEquipamentosEntreguesNoPeriodo(inicio, fim, pageable);
 	}
 
@@ -151,5 +131,5 @@ public class AuxiliarPedidoService {
 		return pedidoRepository.buscarEquipamentoEntregaPorId(id)
 				.orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento de entrega não encontrado."));
 	}
-	
+
 }

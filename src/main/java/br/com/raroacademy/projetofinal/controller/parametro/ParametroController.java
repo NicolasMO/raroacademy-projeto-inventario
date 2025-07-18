@@ -15,28 +15,28 @@ import java.util.List;
 public class ParametroController {
 
     @Autowired
-    private ParametroService service;
+    private ParametroService parametroService;
 
     @PostMapping
     public ResponseEntity<String> criar(@Valid @RequestBody ParametroDTO dto) {
-        service.criar(dto);
+        parametroService.criar(dto);
         return ResponseEntity.ok("Parâmetro criado com sucesso.");
     }
 
     @GetMapping
     public ResponseEntity<List<Parametro>> listar() {
-        return ResponseEntity.ok(service.listar());
+        return ResponseEntity.ok(parametroService.listar());
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<String> atualizar(@PathVariable Long id, @Valid @RequestBody ParametroDTO dto) {
-        service.atualizar(id, dto);
+        parametroService.atualizar(id, dto);
         return ResponseEntity.ok("Parâmetro atualizado com sucesso.");
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deletar(@PathVariable Long id) {
-        service.deletar(id);
+        parametroService.deletar(id);
         return ResponseEntity.ok("Parâmetro removido com sucesso.");
     }
 }

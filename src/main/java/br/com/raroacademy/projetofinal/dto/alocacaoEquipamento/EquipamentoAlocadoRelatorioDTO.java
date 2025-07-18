@@ -2,7 +2,7 @@ package br.com.raroacademy.projetofinal.dto.alocacaoEquipamento;
 
 import java.util.List;
 
-public record AlocacaoEquipamentoRelatorioDTO(
+public record EquipamentoAlocadoRelatorioDTO(
 		long totalPrevisto,
 	    long totalDevolvido,
 	    long totalPendente,
@@ -10,5 +10,5 @@ public record AlocacaoEquipamentoRelatorioDTO(
 	    int totalPaginas,
 	    long totalElementos,
 	    int quantidadePorPagina,
-	    List<AlocacaoEquipamentoRespostaDTO> detalhes
+	    List<EquipamentoAlocadoRespostaDTO> detalhes
 ) {}

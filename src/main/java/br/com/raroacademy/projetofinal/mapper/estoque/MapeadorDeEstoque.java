@@ -42,25 +42,25 @@ public class MapeadorDeEstoque {
                     .collect(Collectors.toList());
 
             return new EquipamentoRespostaDTO(
-                    e.getNumeroSerie(),
-                    e.getModelo(),
-                    e.getMarca(),
-                    e.getDataAquisicao(),
+            		e.getNumeroSerie(),
+            		e.getModelo(),
+            		e.getMarca(),
+            		e.getDataAquisicao(),
                     e.getTempoUso(),
                     e.getStatus(),
                     tipo.getNome(),
                     especificacoes
-            );
-        }).toList();
+	            );
+	        }).toList();
 
-        return new EstoqueDetalhadoRespostaDTO(
-                tipo.getId(),
-                tipo.getNome(),
-                tipo.getEstoqueMinimo(),
-                total,
-                totalComStatus,
-                equipamentosDTO
-        );
+        	return new EstoqueDetalhadoRespostaDTO(
+        			tipo.getId(),
+        			tipo.getNome(),
+        			tipo.getEstoqueMinimo(),
+        			total,
+        			totalComStatus,
+        			equipamentosDTO
+    			);
     }
 	
 	public static EstoqueDetalhadoPaginaDTO mapearParaPaginaDTO(

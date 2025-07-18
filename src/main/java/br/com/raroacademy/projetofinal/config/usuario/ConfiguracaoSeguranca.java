@@ -1,10 +1,14 @@
 package br.com.raroacademy.projetofinal.config.usuario;
 
+import br.com.raroacademy.projetofinal.security.FiltroAutenticacaoJwt;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -21,13 +25,15 @@ public class ConfiguracaoSeguranca {
     };
 
     @Bean
-    public SecurityFilterChain configurarSeguranca(HttpSecurity http) throws Exception {
+    public SecurityFilterChain configurarSeguranca(HttpSecurity http, FiltroAutenticacaoJwt filtroAutenticacaoJwt) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> {
                     auth.requestMatchers(ROTAS_PUBLICAS).permitAll();
                     auth.anyRequest().authenticated();
                 })
+                .addFilterBefore(filtroAutenticacaoJwt, UsernamePasswordAuthenticationFilter.class)
+                .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .formLogin(form -> form.disable())
                 .httpBasic(basic -> basic.disable())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(this::tratarNaoAutenticado));

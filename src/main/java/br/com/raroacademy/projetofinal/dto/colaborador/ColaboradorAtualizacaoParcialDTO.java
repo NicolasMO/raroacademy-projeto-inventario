@@ -1,7 +1,6 @@
 package br.com.raroacademy.projetofinal.dto.colaborador;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.br.CPF;
 
 import java.sql.Date;
@@ -9,10 +8,11 @@ import java.sql.Date;
 public record ColaboradorAtualizacaoParcialDTO(
 
         @Pattern(regexp = "^[A-Za-zÀ-ÿ\\s]+$", message = "O nome deve conter apenas letras e espaços.")
+        @Size(max = 150, message = "O nome deve ter no máximo 150 caracteres.")
         String nome,
-        @Email
+        @Email(message = "Formato de e-mail inválido.")
         String email,
-        @CPF(message = "CPF inválido. Insira o CPF valido e sem pontuação,")
+        @CPF(message = "CPF inválido. Insira o CPF valido e sem pontuação.")
         String cpf,
         @Pattern(regexp = "^[A-Za-zÀ-ÿ\\s]+$", message = "O cargo deve conter apenas letras e espaços.")
         String cargo,
