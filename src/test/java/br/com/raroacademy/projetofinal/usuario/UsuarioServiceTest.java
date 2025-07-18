@@ -237,6 +237,18 @@ class UsuarioServiceTest {
             usuarioService.buscarPorId(id);
         });
     }
+
+    @Test
+    void deveLancarExcecaoAoAtualizarUsuarioInexistente() {
+        Long id = 999L;
+        var dto = new UsuarioRequisicaoDTO("Nome", "email@email.com", "Senha123");
+
+        when(usuarioRepositorio.findById(id)).thenReturn(Optional.empty());
+
+        assertThrows(UsuarioNaoEncontradoException.class, () -> {
+            usuarioService.atualizar(id, dto);
+        });
+    }
 }
 
 
