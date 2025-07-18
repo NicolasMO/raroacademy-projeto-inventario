@@ -49,20 +49,19 @@ public class AlocacaoService {
 
     public void cadastrar(AlocacaoRequisicaoDTO dto) {
 
-        Colaborador colaborador = new Colaborador();
-        List<Equipamento> equipamentos = equipamentoRepository.findAll();
+        Colaborador colaborador;
         Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
                 .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
 
-        if (equipamento.getStatus() == STATUS_EQUIPAMENTO.ALOCADO) {
-            throw new NumeroSerieDuplicadoException("Equipamento já alocado");
+        if (equipamento.getStatus() == STATUS_EQUIPAMENTO.ENVIADO) {
+            throw new NumeroSerieDuplicadoException("Equipamento já enviado");
         }
 
         if (dto.colaboradorId() != null) {
             colaborador = colaboradorRepository.findById(dto.colaboradorId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
         } else {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Campos de ID não informado");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Campo de ID não informado");
         }
 
         EquipamentoAtualizarDTO atualizarDTO = new EquipamentoAtualizarDTO(
@@ -72,7 +71,7 @@ public class AlocacaoService {
                 equipamento.getEspecificacoes().stream().map(Especificacao::getId).toList()
         );
 
-        equipamentoService.atualizar(equipamento.getNumeroSerie(), atualizarDTO, STATUS_EQUIPAMENTO.ALOCADO);
+        equipamentoService.atualizar(equipamento.getNumeroSerie(), atualizarDTO, STATUS_EQUIPAMENTO.ENVIADO);
 
         Alocacao alocacao = new Alocacao(
                 equipamento,

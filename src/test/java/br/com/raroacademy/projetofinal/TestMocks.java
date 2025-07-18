@@ -26,7 +26,7 @@ public class TestMocks {
 
     public static Colaborador novoColaborador() {
         return new Colaborador (
-                null,
+                1L,
                 "Mateus",
                 "mateusteste@gmail.com",
                 "12345678910",
@@ -41,7 +41,7 @@ public class TestMocks {
 
     public static Colaborador novoColaborador2() {
         return new Colaborador (
-                null,
+                2L,
                 "João",
                 "joaoteste@gmail.com",
                 "32165498701",
@@ -231,7 +231,7 @@ public class TestMocks {
 
     public static Alocacao novaAlocacao() {
         return new Alocacao(
-                null,
+                1L,
                 null,
                 null,
                 LocalDate.of(2025, Month.AUGUST, 1),
@@ -244,7 +244,7 @@ public class TestMocks {
 
     public static Alocacao novaAlocacao2() {
         return new Alocacao(
-                null,
+                2L,
                 null,
                 null,
                 LocalDate.of(2025, Month.AUGUST, 5),
