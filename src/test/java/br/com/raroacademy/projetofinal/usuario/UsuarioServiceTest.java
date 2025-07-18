@@ -271,6 +271,19 @@ class UsuarioServiceTest {
             usuarioService.confirmarCadastro("invalido");
         });
     }
+
+    @Test
+    void deveLancarExcecaoQuandoTipoTokenInvalidoParaConfirmacao() {
+        Usuario usuario = new Usuario();
+        TokenUsuario token = new TokenUsuario("token123", LocalDateTime.now().plusHours(1), TipoToken.RECUPERACAO_SENHA, usuario);
+        token.setUtilizado(false);
+
+        when(tokenUsuarioRepository.findByToken("token123")).thenReturn(Optional.of(token));
+
+        assertThrows(RuntimeException.class, () -> {
+            usuarioService.confirmarCadastro("token123");
+        });
+    }
 }
 
 
