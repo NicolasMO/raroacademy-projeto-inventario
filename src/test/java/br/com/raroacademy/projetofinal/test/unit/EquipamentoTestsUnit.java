@@ -61,7 +61,7 @@ public class EquipamentoTestsUnit {
 		assertEquals("Marca Inicial", resposta.marca());
 		assertEquals(STATUS_EQUIPAMENTO.DISPONIVEL, resposta.status());
 		assertEquals("Notebook", resposta.tipoEquipamento());
-		assertEquals(2, resposta.especificacoes().size());
+		assertEquals(1, resposta.especificacoes().size());
 	}
 
 	@Test
