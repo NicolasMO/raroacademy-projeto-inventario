@@ -249,6 +249,19 @@ class UsuarioServiceTest {
             usuarioService.atualizar(id, dto);
         });
     }
+
+    @Test
+    void deveLancarExcecaoQuandoTokenExpiradoOuUtilizado() {
+        Usuario usuario = new Usuario();
+        TokenUsuario token = new TokenUsuario("token123", LocalDateTime.now().minusHours(1), TipoToken.CONFIRMACAO_CADASTRO, usuario);
+        token.setUtilizado(false);
+
+        when(tokenUsuarioRepository.findByToken("token123")).thenReturn(Optional.of(token));
+
+        assertThrows(TokenExpiradoOuUtilizadoException.class, () -> {
+            usuarioService.confirmarCadastro("token123");
+        });
+    }
 }
 
 
