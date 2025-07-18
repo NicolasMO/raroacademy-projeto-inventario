@@ -226,6 +226,17 @@ class UsuarioServiceTest {
         assertNotNull(resultado);
         assertEquals(id, resultado.getId());
     }
+
+    @Test
+    void deveLancarExcecaoQuandoUsuarioNaoEncontradoPorId() {
+        Long id = 999L;
+
+        when(usuarioRepositorio.findById(id)).thenReturn(Optional.empty());
+
+        assertThrows(UsuarioNaoEncontradoException.class, () -> {
+            usuarioService.buscarPorId(id);
+        });
+    }
 }
 
 
