@@ -262,6 +262,15 @@ class UsuarioServiceTest {
             usuarioService.confirmarCadastro("token123");
         });
     }
+
+    @Test
+    void deveLancarExcecaoQuandoTokenNaoEncontradoNaConfirmacao() {
+        when(tokenUsuarioRepository.findByToken("invalido")).thenReturn(Optional.empty());
+
+        assertThrows(TokenInvalidoException.class, () -> {
+            usuarioService.confirmarCadastro("invalido");
+        });
+    }
 }
 
 
