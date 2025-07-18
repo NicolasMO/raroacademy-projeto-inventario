@@ -320,6 +320,18 @@ class UsuarioServiceTest {
 
         verify(usuarioRepositorio, never()).save(any());
     }
+
+    @Test
+    void deveLancarExcecaoQuandoTokenNaoEncontrado() {
+        when(tokenUsuarioRepository.findByToken("tokenInexistente")).thenReturn(Optional.empty());
+
+        assertThrows(RuntimeException.class, () -> {
+            usuarioService.confirmarCadastro("tokenInexistente");
+        });
+
+        verify(usuarioRepositorio, never()).save(any());
+    }
+}
 }
 
 
