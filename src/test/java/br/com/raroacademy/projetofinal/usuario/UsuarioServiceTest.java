@@ -87,6 +87,24 @@ class UsuarioServiceTest {
                 anyString()
         );
     }
+
+    @Test
+    void deveConfirmarCadastroComTokenValido() {
+        Usuario usuario = new Usuario();
+        usuario.setAtivo(false);
+
+        TokenUsuario token = new TokenUsuario("token123", LocalDateTime.now().plusHours(1), TipoToken.CONFIRMACAO_CADASTRO, usuario);
+        token.setUtilizado(false);
+
+        when(tokenUsuarioRepository.findByToken("token123")).thenReturn(Optional.of(token));
+
+        usuarioService.confirmarCadastro("token123");
+
+        assertTrue(usuario.isAtivo());
+        assertTrue(token.isUtilizado());
+        verify(usuarioRepositorio).save(usuario);
+        verify(tokenUsuarioRepository).save(token);
+    }
 }
 
 
