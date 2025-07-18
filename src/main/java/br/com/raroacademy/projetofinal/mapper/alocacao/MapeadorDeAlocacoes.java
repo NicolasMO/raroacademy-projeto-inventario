@@ -57,7 +57,7 @@ public class MapeadorDeAlocacoes {
 		        dto.dataEntregaPrevista(),
 		        dto.dataDevolucaoPrevista(),
 		        false,
-		        STATUS_EQUIPAMENTO.ALOCADO,
+		        STATUS_EQUIPAMENTO.ENVIADO,
 		        "Registro gerado a partir da movimentação"
 			);
 	}
