@@ -20,5 +20,14 @@ class EmailServicoTest {
 
     @InjectMocks
     private EmailServico emailServico;
-    
+
+    @Test
+    void deveEnviarEmailComSucesso() {
+        MimeMessage mimeMessage = mock(MimeMessage.class);
+        when(mailSender.createMimeMessage()).thenReturn(mimeMessage);
+
+        emailServico.enviarEmail("destinatario@email.com", "Assunto", "<h1>Corpo</h1>");
+
+        verify(mailSender).send(mimeMessage);
+    }
 }
