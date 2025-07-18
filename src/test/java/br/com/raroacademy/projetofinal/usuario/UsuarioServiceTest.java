@@ -1,15 +1,29 @@
 package br.com.raroacademy.projetofinal.usuario;
 
+import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRequisicaoDTO;
+import br.com.raroacademy.projetofinal.enums.TipoToken;
+import br.com.raroacademy.projetofinal.exception.usuario.*;
+import br.com.raroacademy.projetofinal.model.usuario.TokenUsuario;
+import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.usuario.TokenUsuarioRepository;
 import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
 import br.com.raroacademy.projetofinal.service.usuario.EmailServico;
 import br.com.raroacademy.projetofinal.service.usuario.UsuarioServico;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+import static org.mockito.ArgumentMatchers.eq;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class UsuarioServiceTest {
@@ -29,6 +43,17 @@ class UsuarioServiceTest {
     @InjectMocks
     private UsuarioServico usuarioService;
 
+    @Test
+    void deveLancarExcecaoQuandoEmailJaCadastrado() {
+        // Arrange
+        var dto = new UsuarioRequisicaoDTO("Joice", "joice@email.com", "SenhaForte1");
+        when(usuarioRepositorio.findByEmail(dto.email())).thenReturn(Optional.of(new Usuario()));
+
+        // Act & Assert
+        assertThrows(EmailJaCadastradoException.class, () -> {
+            usuarioService.criarDTO(dto);
+        });
+    }
 }
 
 
