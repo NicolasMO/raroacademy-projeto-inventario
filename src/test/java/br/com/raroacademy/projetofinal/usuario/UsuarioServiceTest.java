@@ -145,6 +145,24 @@ class UsuarioServiceTest {
         verify(usuarioRepositorio).save(usuario);
         verify(tokenUsuarioRepository).save(token);
     }
+
+    @Test
+    void deveListarTodosUsuarios() {
+        Usuario usuario1 = new Usuario();
+        usuario1.setNome("João");
+
+        Usuario usuario2 = new Usuario();
+        usuario2.setNome("Maria");
+
+        when(usuarioRepositorio.findAll()).thenReturn(List.of(usuario1, usuario2));
+
+        List<Usuario> resultado = usuarioService.listarTodos();
+
+        assertEquals(2, resultado.size());
+        assertEquals("João", resultado.get(0).getNome());
+        assertEquals("Maria", resultado.get(1).getNome());
+        verify(usuarioRepositorio).findAll();
+    }
 }
 
 
