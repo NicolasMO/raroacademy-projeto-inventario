@@ -30,4 +30,16 @@ class EmailServicoTest {
 
         verify(mailSender).send(mimeMessage);
     }
+
+    @Test
+    void deveLancarExcecaoQuandoEmailFalha() {
+        MimeMessage mimeMessage = mock(MimeMessage.class);
+        when(mailSender.createMimeMessage()).thenReturn(mimeMessage);
+
+        doThrow(new RuntimeException("Erro simulado")).when(mailSender).send(any(MimeMessage.class));
+
+        assertThrows(RuntimeException.class, () -> {
+            emailServico.enviarEmail("test@email.com", "Assunto", "<p>Corpo</p>");
+        });
+    }
 }
