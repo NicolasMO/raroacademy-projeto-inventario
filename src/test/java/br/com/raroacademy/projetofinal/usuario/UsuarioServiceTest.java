@@ -305,6 +305,21 @@ class UsuarioServiceTest {
         verify(usuarioRepositorio, never()).save(any());
         verify(tokenUsuarioRepository, never()).save(any());
     }
+
+    @Test
+    void deveLancarExcecaoQuandoTokenJaUtilizado() {
+        Usuario usuario = new Usuario();
+        TokenUsuario token = new TokenUsuario("token123", LocalDateTime.now().plusHours(1), TipoToken.CONFIRMACAO_CADASTRO, usuario);
+        token.setUtilizado(true);
+
+        when(tokenUsuarioRepository.findByToken("token123")).thenReturn(Optional.of(token));
+
+        assertThrows(RuntimeException.class, () -> {
+            usuarioService.confirmarCadastro("token123");
+        });
+
+        verify(usuarioRepositorio, never()).save(any());
+    }
 }
 
 
