@@ -188,6 +188,17 @@ class UsuarioServiceTest {
         verify(usuarioRepositorio).findById(id);
         verify(usuarioRepositorio).save(usuarioExistente);
     }
+
+    @Test
+    void deveDeletarUsuarioComSucesso() {
+        Long id = 1L;
+
+        when(usuarioRepositorio.existsById(id)).thenReturn(true);
+
+        usuarioService.deletar(id);
+
+        verify(usuarioRepositorio).deleteById(id);
+    }
 }
 
 
