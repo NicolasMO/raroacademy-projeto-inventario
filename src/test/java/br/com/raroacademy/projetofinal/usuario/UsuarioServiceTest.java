@@ -54,6 +54,22 @@ class UsuarioServiceTest {
             usuarioService.criarDTO(dto);
         });
     }
+
+    @Test
+    void deveCriarUsuarioComSucesso() {
+        var dto = new UsuarioRequisicaoDTO("Joice", "novo@email.com", "SenhaForte1");
+
+        when(usuarioRepositorio.findByEmail(dto.email())).thenReturn(Optional.empty());
+
+        when(usuarioRepositorio.save(any(Usuario.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Usuario resultado = usuarioService.criarDTO(dto);
+
+        assertEquals(dto.email(), resultado.getEmail());
+        assertFalse(resultado.isAtivo());
+        verify(tokenUsuarioRepository).save(any(TokenUsuario.class));
+        verify(emailServico).enviarEmail(eq(dto.email()), anyString(), contains("Confirmação de Cadastro"));
+    }
 }
 
 
