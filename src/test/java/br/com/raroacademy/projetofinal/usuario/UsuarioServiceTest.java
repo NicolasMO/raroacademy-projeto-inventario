@@ -332,6 +332,5 @@ class UsuarioServiceTest {
         verify(usuarioRepositorio, never()).save(any());
     }
 }
-}
 
 
