@@ -2,7 +2,6 @@ package br.com.raroacademy.projetofinal.controller.equipamento;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,40 +25,36 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/equipamentos")
 @RequiredArgsConstructor
 public class EquipamentoController {
-	
-	@Autowired
-    private final EquipamentoService equipamentoService;
 
-    @GetMapping("/{numeroSerie}")
-    public ResponseEntity<EquipamentoRespostaDTO> buscarPorNumeroSerie(@PathVariable String numeroSerie) {
-        return ResponseEntity.ok(equipamentoService.buscarPorNumeroSerie(numeroSerie));
-    }
-    
-    @GetMapping
-    public ResponseEntity<Page<EquipamentoRespostaDTO>> listarPaginado(
-    		@RequestParam(defaultValue = "0") int pagina,
-    	    @RequestParam(defaultValue = "10") int tamanho
-    		) 
-    {
-    	Pageable paginacao = PageRequest.of(pagina, tamanho);
-        Page<EquipamentoRespostaDTO> paginaResultado = equipamentoService.listarTodos(paginacao);
-        return ResponseEntity.ok(paginaResultado);
-    }
-    
-    @PostMapping
-    public ResponseEntity<EquipamentoRespostaDTO> cadastrar(@Valid @RequestBody EquipamentoRequisicaoDTO dto) {
-        return ResponseEntity.ok(equipamentoService.criar(dto));
-    }
-    
-    @PutMapping("/{numeroSerie}")
-    public ResponseEntity<EquipamentoRespostaDTO> atualizar(@PathVariable String numeroSerie, @Valid @RequestBody EquipamentoAtualizarDTO dto) {
-        return ResponseEntity.ok(equipamentoService.atualizarEquipamento(numeroSerie, dto));
-    }
-    
-    @DeleteMapping("/{numeroSerie}")
-    public ResponseEntity<String> deletar(@PathVariable String numeroSerie) {
-        equipamentoService.deletarEquipamento(numeroSerie);
-        return ResponseEntity.ok("Equipamento excluído com sucesso!");
-    }
-    
+	@Autowired
+	private final EquipamentoService equipamentoService;
+
+	@GetMapping("/{numeroSerie}")
+	public ResponseEntity<EquipamentoRespostaDTO> buscarPorNumeroSerie(@PathVariable String numeroSerie) {
+		return ResponseEntity.ok(equipamentoService.buscarPorNumeroSerie(numeroSerie));
+	}
+
+	@GetMapping
+	public ResponseEntity<Page<EquipamentoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
+			@RequestParam(defaultValue = "10") int tamanho, Pageable paginacao) {
+		return ResponseEntity.ok(equipamentoService.listarTodos(paginacao));
+	}
+
+	@PostMapping
+	public ResponseEntity<EquipamentoRespostaDTO> cadastrar(@Valid @RequestBody EquipamentoRequisicaoDTO dto) {
+		return ResponseEntity.ok(equipamentoService.criar(dto));
+	}
+
+	@PutMapping("/{numeroSerie}")
+	public ResponseEntity<EquipamentoRespostaDTO> atualizar(@PathVariable String numeroSerie,
+			@Valid @RequestBody EquipamentoAtualizarDTO dto) {
+		return ResponseEntity.ok(equipamentoService.atualizarEquipamento(numeroSerie, dto));
+	}
+
+	@DeleteMapping("/{numeroSerie}")
+	public ResponseEntity<String> deletar(@PathVariable String numeroSerie) {
+		equipamentoService.deletarEquipamento(numeroSerie);
+		return ResponseEntity.ok("Equipamento excluído com sucesso!");
+	}
+
 }
