@@ -86,13 +86,11 @@ public class AuxiliarAlocacaoService {
     }
     
     public Colaborador buscarColaborador(AlocacaoRequisicaoDTO dto) {
-        if (dto.colaboradorId() != null) {
+    	if (dto.colaboradorId() != null) {
             return colaboradorRepository.findById(dto.colaboradorId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
-        } else if (dto.colaboradorNome() != null) {
-            return colaboradorRepository.findByNome(dto.colaboradorNome());
         } else {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Campos de ID e nome de colaborador não informados");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "ID do colaborador não informado");
         }
     }
     
