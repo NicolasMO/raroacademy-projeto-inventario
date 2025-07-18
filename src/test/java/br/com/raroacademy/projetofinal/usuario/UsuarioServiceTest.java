@@ -212,6 +212,20 @@ class UsuarioServiceTest {
 
         verify(usuarioRepositorio, never()).deleteById(id);
     }
+
+    @Test
+    void deveBuscarUsuarioPorIdComSucesso() {
+        Long id = 1L;
+        Usuario usuario = new Usuario();
+        usuario.setId(id);
+
+        when(usuarioRepositorio.findById(id)).thenReturn(Optional.of(usuario));
+
+        Usuario resultado = usuarioService.buscarPorId(id);
+
+        assertNotNull(resultado);
+        assertEquals(id, resultado.getId());
+    }
 }
 
 
