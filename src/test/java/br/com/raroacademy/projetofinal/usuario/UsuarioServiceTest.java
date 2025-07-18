@@ -46,9 +46,10 @@ class UsuarioServiceTest {
     @Test
     void deveLancarExcecaoQuandoEmailJaCadastrado() {
 
-        var dto = new UsuarioRequisicaoDTO("Joice", "joice@email.com", "SenhaForte1");
+        var dto = new UsuarioRequisicaoDTO("João", "joao@email.com", "SenhaForte1");
+
         when(usuarioRepositorio.findByEmail(dto.email())).thenReturn(Optional.of(new Usuario()));
-        
+
         assertThrows(EmailJaCadastradoException.class, () -> {
             usuarioService.criarDTO(dto);
         });
@@ -123,6 +124,26 @@ class UsuarioServiceTest {
 
         verify(usuarioRepositorio, never()).save(any());
         verify(tokenUsuarioRepository, never()).save(any());
+    }
+
+    @Test
+    void deveRedefinirSenhaComSucesso() {
+        Usuario usuario = new Usuario();
+        usuario.setSenha("senhaAntigaCriptografada");
+
+        TokenUsuario token = new TokenUsuario("token123", LocalDateTime.now().plusHours(1), TipoToken.RECUPERACAO_SENHA, usuario);
+        token.setUtilizado(false);
+
+        when(tokenUsuarioRepository.findByToken("token123")).thenReturn(Optional.of(token));
+        when(codificador.matches("NovaSenha123", usuario.getSenha())).thenReturn(false);
+        when(codificador.encode("NovaSenha123")).thenReturn("novaSenhaCriptografada");
+
+        usuarioService.redefinirSenha("token123", "NovaSenha123");
+
+        assertTrue(token.isUtilizado());
+        assertEquals("novaSenhaCriptografada", usuario.getSenha());
+        verify(usuarioRepositorio).save(usuario);
+        verify(tokenUsuarioRepository).save(token);
     }
 }
 
