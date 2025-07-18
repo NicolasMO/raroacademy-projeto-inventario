@@ -199,6 +199,19 @@ class UsuarioServiceTest {
 
         verify(usuarioRepositorio).deleteById(id);
     }
+
+    @Test
+    void deveLancarExcecaoAoDeletarUsuarioInexistente() {
+        Long id = 999L;
+
+        when(usuarioRepositorio.existsById(id)).thenReturn(false);
+
+        assertThrows(UsuarioNaoEncontradoException.class, () -> {
+            usuarioService.deletar(id);
+        });
+
+        verify(usuarioRepositorio, never()).deleteById(id);
+    }
 }
 
 
