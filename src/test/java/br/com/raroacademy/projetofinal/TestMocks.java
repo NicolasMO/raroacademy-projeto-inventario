@@ -54,6 +54,27 @@ public class TestMocks {
         );
     }
 
+    public static ColaboradorRespostaDTO novaRespostaDTO() {
+        return new ColaboradorRespostaDTO(
+                1L,
+                "Teste",
+                "testemail@gmail.com",
+                "12345678910",
+                "Dev Junior",
+                "31987651234",
+                Date.valueOf("2025-08-01"),
+                Date.valueOf("2026-08-01"),
+                new EnderecoRespostaDTO(
+                        "Rua teste",
+                        "Bairro teste",
+                        "MG",
+                        "Minas Gerais",
+                        "32000-123",
+                        "Sudeste"
+                )
+        );
+    }
+
     public static EnderecoColaborador novoEndereco() {
         return new EnderecoColaborador(
                 null,
@@ -79,6 +100,18 @@ public class TestMocks {
                 "31313-111",
                 "Belo Horizonte",
                 null
+        );
+    }
+
+    public static EnderecoRequisicaoDTO enderecoRequisicaoDTO() {
+        return new EnderecoRequisicaoDTO(
+                "32809-232",
+                "Tipo teste",
+                "Rua Teste",
+                "Bairro Teste",
+                "MG",
+                "Minas Gerais",
+                "Sudeste"
         );
     }
 
