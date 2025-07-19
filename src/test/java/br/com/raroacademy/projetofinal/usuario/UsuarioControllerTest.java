@@ -1,6 +1,9 @@
 package br.com.raroacademy.projetofinal.usuario;
 
 import br.com.raroacademy.projetofinal.dto.usuario.LoginRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.usuario.UsuarioRequisicaoDTO;
+import br.com.raroacademy.projetofinal.enums.TipoToken;
+import br.com.raroacademy.projetofinal.model.usuario.TokenUsuario;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.usuario.TokenUsuarioRepository;
 import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
@@ -40,5 +43,23 @@ public class UsuarioControllerTest {
     @BeforeEach
     void limparBanco() {
         usuarioRepositorio.deleteAll();
+    }
+
+    @Test
+    void deveRetornarTokenQuandoLoginForValido() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("joao@email.com");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuarioRepositorio.save(usuario);
+
+        LoginRequisicaoDTO dados = new LoginRequisicaoDTO("joao@email.com", "SenhaForte1");
+
+        mockMvc.perform(post("/autenticacao/login")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(dados)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tokenJwt").exists());
     }
 }
