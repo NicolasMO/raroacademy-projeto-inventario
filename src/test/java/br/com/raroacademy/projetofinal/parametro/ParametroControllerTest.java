@@ -7,7 +7,7 @@ import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
 import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
+import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -36,7 +36,7 @@ public class ParametroControllerTest {
     private ObjectMapper objectMapper;
 
     @Autowired
-    private ParametroRepositorio parametroRepositorio;
+    private ParametroRepository parametroRepository;
 
     @Autowired
     private TipoEquipamentoRepository tipoEquipamentoRepository;
@@ -57,7 +57,7 @@ public class ParametroControllerTest {
         equipamentoAlocadoRepository.deleteAll();
         alocacaoRepository.deleteAll();
         equipamentoRepository.deleteAll();
-        parametroRepositorio.deleteAll();
+        parametroRepository.deleteAll();
         tipoEquipamentoRepository.deleteAll();
 
         tipoEquipamento = new TipoEquipamento();
@@ -92,7 +92,7 @@ public class ParametroControllerTest {
     void deveAtualizarParametro() throws Exception {
         ParametroDTO dto = criarParametroDTO();
         mockMvc.perform(post("/parametros").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isOk());
-        Long id = parametroRepositorio.findAll().getFirst().getId();
+        Long id = parametroRepository.findAll().getFirst().getId();
 
         List<TempoEnvioRegiaoDTO> tempos = List.of(new TempoEnvioRegiaoDTO("Sul", 5));
         ParametroDTO dtoAtualizado = new ParametroDTO(10, 20, 1.5, tempos, tipoEquipamento.getId());
@@ -106,7 +106,7 @@ public class ParametroControllerTest {
         ParametroDTO dto = criarParametroDTO();
         mockMvc.perform(post("/parametros").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isOk());
 
-        Long id = parametroRepositorio.findAll().get(0).getId();
+        Long id = parametroRepository.findAll().get(0).getId();
 
         mockMvc.perform(delete("/parametros/" + id).with(csrf())).andExpect(status().isOk());
         mockMvc.perform(get("/parametros")).andExpect(jsonPath("$.length()").value(0));

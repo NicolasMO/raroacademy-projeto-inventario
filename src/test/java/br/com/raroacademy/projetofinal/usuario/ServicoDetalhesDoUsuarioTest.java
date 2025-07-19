@@ -2,7 +2,7 @@ package br.com.raroacademy.projetofinal.usuario;
 
 import br.com.raroacademy.projetofinal.config.usuario.ServicoDetalhesDoUsuario;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -20,7 +20,7 @@ import static org.mockito.Mockito.*;
 class ServicoDetalhesDoUsuarioTest {
 
     @Mock
-    private UsuarioRepositorio usuarioRepositorio;
+    private UsuarioRepository usuarioRepository;
 
     @InjectMocks
     private ServicoDetalhesDoUsuario servicoDetalhesDoUsuario;
@@ -31,7 +31,7 @@ class ServicoDetalhesDoUsuarioTest {
         usuario.setEmail("teste@email.com");
         usuario.setSenha("senhaCriptografada");
 
-        when(usuarioRepositorio.findByEmail("teste@email.com")).thenReturn(Optional.of(usuario));
+        when(usuarioRepository.findByEmail("teste@email.com")).thenReturn(Optional.of(usuario));
 
         UserDetails userDetails = servicoDetalhesDoUsuario.loadUserByUsername("teste@email.com");
 
@@ -43,7 +43,7 @@ class ServicoDetalhesDoUsuarioTest {
     @Test
     void deveLancarUsernameNotFoundExceptionQuandoUsuarioNaoForEncontrado() {
         String emailInexistente = "naoexiste@email.com";
-        when(usuarioRepositorio.findByEmail(emailInexistente)).thenReturn(Optional.empty());
+        when(usuarioRepository.findByEmail(emailInexistente)).thenReturn(Optional.empty());
 
         UsernameNotFoundException exception = assertThrows(
                 UsernameNotFoundException.class,

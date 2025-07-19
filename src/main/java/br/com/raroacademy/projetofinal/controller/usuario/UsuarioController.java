@@ -2,7 +2,7 @@ package br.com.raroacademy.projetofinal.controller.usuario;
 
 import br.com.raroacademy.projetofinal.dto.usuario.*;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
-import br.com.raroacademy.projetofinal.service.usuario.UsuarioServico;
+import br.com.raroacademy.projetofinal.service.usuario.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -15,60 +15,60 @@ import java.util.stream.Collectors;
 @RequestMapping("/usuarios")
 public class UsuarioController {
 
-    private final UsuarioServico usuarioServico;
+    private final UsuarioService usuarioService;
 
     @Autowired
-    public UsuarioController(UsuarioServico usuarioServico) {
-        this.usuarioServico = usuarioServico;
+    public UsuarioController(UsuarioService usuarioService) {
+        this.usuarioService = usuarioService;
     }
 
     @PostMapping
     public ResponseEntity<UsuarioRespostaDTO> criar(@Valid @RequestBody UsuarioRequisicaoDTO dto) {
-        Usuario novoUsuario = usuarioServico.criarDTO(dto);
+        Usuario novoUsuario = usuarioService.criarDTO(dto);
         UsuarioRespostaDTO resposta = new UsuarioRespostaDTO(novoUsuario);
         return ResponseEntity.created(URI.create("/usuarios/" + novoUsuario.getId())).body(resposta);
     }
 
     @GetMapping("/confirmar")
     public ResponseEntity<String> confirmarCadastro(@RequestParam String token) {
-        usuarioServico.confirmarCadastro(token);
+        usuarioService.confirmarCadastro(token);
         return ResponseEntity.ok("Cadastro confirmado com sucesso.");
     }
 
     @PostMapping("/esqueci-senha")
     public ResponseEntity<String> esqueciSenha(@Valid @RequestBody EsqueciSenhaRequisicaoDTO dto) {
-        usuarioServico.solicitarRecuperacaoSenha(dto.email());
+        usuarioService.solicitarRecuperacaoSenha(dto.email());
         return ResponseEntity.ok("E-mail de recuperação enviado com sucesso.");
     }
 
     @PostMapping("/redefinir-senha")
     public ResponseEntity<String> redefinirSenha(@Valid @RequestBody RedefinirSenhaDTO dto) {
-        usuarioServico.redefinirSenha(dto.token(), dto.novaSenha());
+        usuarioService.redefinirSenha(dto.token(), dto.novaSenha());
         return ResponseEntity.ok("Senha redefinida com sucesso.");
     }
 
     @GetMapping
     public ResponseEntity<List<UsuarioRespostaDTO>> listarTodos() {
-        List<UsuarioRespostaDTO> usuarios = usuarioServico.listarTodos().stream().map(UsuarioRespostaDTO::new).collect(Collectors.toList());
+        List<UsuarioRespostaDTO> usuarios = usuarioService.listarTodos().stream().map(UsuarioRespostaDTO::new).collect(Collectors.toList());
 
         return ResponseEntity.ok(usuarios);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioRespostaDTO> buscarPorId(@PathVariable Long id) {
-        Usuario usuario = usuarioServico.buscarPorId(id);
+        Usuario usuario = usuarioService.buscarPorId(id);
         return ResponseEntity.ok(new UsuarioRespostaDTO(usuario));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<UsuarioRespostaDTO> atualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequisicaoDTO dto) {
-        Usuario atualizado = usuarioServico.atualizar(id, dto);
+        Usuario atualizado = usuarioService.atualizar(id, dto);
         return ResponseEntity.ok(new UsuarioRespostaDTO(atualizado));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deletar(@PathVariable Long id) {
-        usuarioServico.deletar(id);
+        usuarioService.deletar(id);
         return ResponseEntity.ok("Usuário excluído com sucesso.");
     }
 

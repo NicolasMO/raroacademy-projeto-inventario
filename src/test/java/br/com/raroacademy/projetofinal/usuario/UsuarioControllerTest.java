@@ -6,7 +6,7 @@ import br.com.raroacademy.projetofinal.enums.TipoToken;
 import br.com.raroacademy.projetofinal.model.usuario.TokenUsuario;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.usuario.TokenUsuarioRepository;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,7 +35,7 @@ public class UsuarioControllerTest {
     private ObjectMapper objectMapper;
 
     @Autowired
-    private UsuarioRepositorio usuarioRepositorio;
+    private UsuarioRepository usuarioRepository;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -45,7 +45,7 @@ public class UsuarioControllerTest {
 
     @BeforeEach
     void limparBanco() {
-        usuarioRepositorio.deleteAll();
+        usuarioRepository.deleteAll();
     }
 
     @Test
@@ -54,7 +54,7 @@ public class UsuarioControllerTest {
         usuario.setEmail("joao@email.com");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         LoginRequisicaoDTO dados = new LoginRequisicaoDTO("joao@email.com", "SenhaForte1");
 
@@ -72,7 +72,7 @@ public class UsuarioControllerTest {
         usuario.setEmail("joao@email.com");
         usuario.setSenha(passwordEncoder.encode("SenhaCorreta"));
         usuario.setAtivo(true);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         LoginRequisicaoDTO dados = new LoginRequisicaoDTO("joao@email.com", "senhaErrada");
 
@@ -89,7 +89,7 @@ public class UsuarioControllerTest {
         usuario.setEmail("joao@email.com");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(false);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         LoginRequisicaoDTO dados = new LoginRequisicaoDTO("joao@email.com", "SenhaForte1");
 
@@ -119,7 +119,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Maria");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         String json = """
             {"email": "maria@email.com"}
@@ -153,7 +153,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Antigo");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         String json = """
         {
@@ -178,7 +178,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Listar");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         mockMvc.perform(get("/usuarios"))
                 .andExpect(status().isOk())
@@ -204,7 +204,7 @@ public class UsuarioControllerTest {
         usuario.setNome("ParaDeletar");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         mockMvc.perform(delete("/usuarios/" + usuario.getId())
                         .with(csrf()))
@@ -222,7 +222,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Buscar Teste");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         mockMvc.perform(get("/usuarios/" + usuario.getId()))
                 .andExpect(status().isOk())
@@ -238,7 +238,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Redefinir");
         usuario.setSenha(passwordEncoder.encode("SenhaAntiga1"));
         usuario.setAtivo(true);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         TokenUsuario token = new TokenUsuario();
         token.setUsuario(usuario);
@@ -280,7 +280,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Token Usado");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(false);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         TokenUsuario token = new TokenUsuario();
         token.setUsuario(usuario);
@@ -304,7 +304,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Expira");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(false);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         TokenUsuario token = new TokenUsuario();
         token.setUsuario(usuario);
@@ -346,7 +346,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Expirado");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         TokenUsuario token = new TokenUsuario();
         token.setUsuario(usuario);
@@ -422,8 +422,8 @@ public class UsuarioControllerTest {
         usuario2.setSenha(passwordEncoder.encode("SenhaForte2"));
         usuario2.setAtivo(true);
 
-        usuarioRepositorio.save(usuario1);
-        usuarioRepositorio.save(usuario2);
+        usuarioRepository.save(usuario1);
+        usuarioRepository.save(usuario2);
 
         mockMvc.perform(get("/usuarios"))
                 .andExpect(status().isOk())
@@ -447,7 +447,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Teste");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         String json = """
             {
@@ -494,7 +494,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Teste");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         mockMvc.perform(delete("/usuarios/" + usuario.getId())
                         .with(csrf()))
@@ -508,7 +508,7 @@ public class UsuarioControllerTest {
         usuario.setNome("SemAuth");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         String json = """
         {
@@ -533,7 +533,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Confirmar");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(false);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         TokenUsuario token = new TokenUsuario();
         token.setUsuario(usuario);
@@ -556,7 +556,7 @@ public class UsuarioControllerTest {
         usuarioExistente.setEmail("joao@email.com");
         usuarioExistente.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuarioExistente.setAtivo(true);
-        usuarioRepositorio.save(usuarioExistente);
+        usuarioRepository.save(usuarioExistente);
 
         UsuarioRequisicaoDTO dto = new UsuarioRequisicaoDTO("Outro João", "joao@email.com", "SenhaForte1");
 
@@ -577,7 +577,7 @@ public class UsuarioControllerTest {
         usuario.setNome("Senha Repetida");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuario = usuarioRepositorio.save(usuario);
+        usuario = usuarioRepository.save(usuario);
 
         TokenUsuario token = new TokenUsuario();
         token.setUsuario(usuario);

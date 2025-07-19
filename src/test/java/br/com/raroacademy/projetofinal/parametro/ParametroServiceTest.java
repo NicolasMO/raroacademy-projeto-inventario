@@ -8,7 +8,7 @@ import br.com.raroacademy.projetofinal.model.parametro.Parametro;
 import br.com.raroacademy.projetofinal.model.parametro.TempoEnvioPorRegiao;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
+import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepository;
 import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,7 +26,7 @@ import static org.mockito.Mockito.*;
 class ParametroServiceTest {
 
     @Mock
-    private ParametroRepositorio parametroRepositorio;
+    private ParametroRepository parametroRepository;
 
     @Mock
     private TipoEquipamentoRepository tipoEquipamentoRepository;
@@ -46,11 +46,11 @@ class ParametroServiceTest {
         tipoEquipamento.setId(1L);
 
         when(tipoEquipamentoRepository.findById(1L)).thenReturn(Optional.of(tipoEquipamento));
-        when(parametroRepositorio.save(any(Parametro.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(parametroRepository.save(any(Parametro.class))).thenAnswer(inv -> inv.getArgument(0));
 
         parametroService.criar(dto);
 
-        verify(parametroRepositorio).save(any(Parametro.class));
+        verify(parametroRepository).save(any(Parametro.class));
     }
 
     @Test
@@ -64,10 +64,10 @@ class ParametroServiceTest {
 
     @Test
     void deveListarParametros() {
-        when(parametroRepositorio.findAll()).thenReturn(List.of(new Parametro(), new Parametro()));
+        when(parametroRepository.findAll()).thenReturn(List.of(new Parametro(), new Parametro()));
         List<Parametro> parametros = parametroService.listar();
         assertEquals(2, parametros.size());
-        verify(parametroRepositorio).findAll();
+        verify(parametroRepository).findAll();
     }
 
     @Test
@@ -79,8 +79,8 @@ class ParametroServiceTest {
         tempo.setParametro(parametro);
         parametro.setTemposEnvio(List.of(tempo));
 
-        when(parametroRepositorio.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
-        when(parametroRepositorio.save(any())).thenReturn(parametro);
+        when(parametroRepository.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
+        when(parametroRepository.save(any())).thenReturn(parametro);
 
         parametroService.atualizarTempoEnvioPorRegiao(1L, "Sul", 6);
 
@@ -92,8 +92,8 @@ class ParametroServiceTest {
         Parametro parametro = new Parametro();
         parametro.setTemposEnvio(new java.util.ArrayList<>());
 
-        when(parametroRepositorio.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
-        when(parametroRepositorio.save(any())).thenReturn(parametro);
+        when(parametroRepository.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
+        when(parametroRepository.save(any())).thenReturn(parametro);
 
         parametroService.atualizarTempoEnvioPorRegiao(1L, "Centro-Oeste", 7);
 
@@ -106,7 +106,7 @@ class ParametroServiceTest {
         Parametro parametro = new Parametro();
         parametro.setTempoMedioConsumoEstoqueDias(4);
 
-        when(parametroRepositorio.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
+        when(parametroRepository.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
 
         parametroService.atualizarTempoConsumoEstoque(1L, 6);
 
@@ -118,13 +118,13 @@ class ParametroServiceTest {
         TipoEquipamento tipo = new TipoEquipamento();
         tipo.setId(1L);
 
-        when(parametroRepositorio.findByTipoEquipamentoId(1L)).thenReturn(Optional.empty());
+        when(parametroRepository.findByTipoEquipamentoId(1L)).thenReturn(Optional.empty());
         when(tipoEquipamentoRepository.findById(1L)).thenReturn(Optional.of(tipo));
-        when(parametroRepositorio.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        when(parametroRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
         parametroService.atualizarTempoConsumoEstoque(1L, 5);
 
-        verify(parametroRepositorio, atLeastOnce()).save(any(Parametro.class));
+        verify(parametroRepository, atLeastOnce()).save(any(Parametro.class));
     }
 
     @Test
@@ -137,12 +137,12 @@ class ParametroServiceTest {
         Parametro parametroExistente = new Parametro();
         parametroExistente.setTaxaMediaDefeituososPercentual(0.0);
 
-        when(parametroRepositorio.findByTipoEquipamentoId(tipoEquipamentoId)).thenReturn(Optional.of(parametroExistente));
-        when(parametroRepositorio.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        when(parametroRepository.findByTipoEquipamentoId(tipoEquipamentoId)).thenReturn(Optional.of(parametroExistente));
+        when(parametroRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
         parametroService.atualizarTaxaMediaDefeituosos(tipoEquipamentoId);
 
-        verify(parametroRepositorio).save(parametroExistente);
+        verify(parametroRepository).save(parametroExistente);
         assertEquals(30.00, parametroExistente.getTaxaMediaDefeituososPercentual());
     }
 

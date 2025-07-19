@@ -9,7 +9,7 @@ import br.com.raroacademy.projetofinal.model.parametro.Parametro;
 import br.com.raroacademy.projetofinal.model.parametro.TempoEnvioPorRegiao;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
+import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -23,7 +23,7 @@ import java.util.List;
 public class ParametroService {
 
     @Autowired
-    private ParametroRepositorio parametroRepositorio;
+    private ParametroRepository parametroRepository;
 
     @Autowired
     private TipoEquipamentoRepository tipoEquipamentoRepository;
@@ -57,15 +57,15 @@ public class ParametroService {
         }
 
         parametro.setTemposEnvio(tempos);
-        parametroRepositorio.save(parametro);
+        parametroRepository.save(parametro);
     }
 
     public List<Parametro> listar() {
-        return parametroRepositorio.findAll();
+        return parametroRepository.findAll();
     }
 
     public void atualizar(Long id, ParametroDTO dto) {
-        Parametro parametro = parametroRepositorio.findById(id).orElseThrow(() -> new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado."));
+        Parametro parametro = parametroRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado."));
 
         parametro.setTempoMedioReposicaoDias(dto.tempoMedioReposicaoDias());
         parametro.setTempoMedioConsumoEstoqueDias(dto.tempoMedioConsumoEstoqueDias());
@@ -84,21 +84,21 @@ public class ParametroService {
 
         parametro.getTemposEnvio().addAll(novosTempos);
 
-        parametroRepositorio.save(parametro);
+        parametroRepository.save(parametro);
     }
 
     public void deletar(Long id) {
-        if (!parametroRepositorio.existsById(id)) {
+        if (!parametroRepository.existsById(id)) {
             throw new IllegalArgumentException("Parâmetro com ID " + id + " não encontrado.");
         }
-        parametroRepositorio.deleteById(id);
+        parametroRepository.deleteById(id);
     }
 
     @Transactional
     public void atualizarTempoEnvioPorRegiao(Long tipoEquipamentoId, String nomeRegiao, int novoTempoEmDias) {
         Parametro parametro = buscarOuCriarParametro(tipoEquipamentoId);
         atualizarOuAdicionarTempoEnvio(parametro, nomeRegiao, novoTempoEmDias);
-        parametroRepositorio.save(parametro);
+        parametroRepository.save(parametro);
     }
 
     @Transactional
@@ -109,12 +109,12 @@ public class ParametroService {
         int novaMedia = mediaAtual == 0 ? diasDesdeUltimoEnvio : (mediaAtual + diasDesdeUltimoEnvio) / 2;
 
         parametro.setTempoMedioConsumoEstoqueDias(novaMedia);
-        parametroRepositorio.save(parametro);
+        parametroRepository.save(parametro);
     }
 
 
     private Parametro buscarOuCriarParametro(Long tipoEquipamentoId) {
-        return parametroRepositorio.findByTipoEquipamentoId(tipoEquipamentoId).orElseGet(() -> criarNovoParametro(tipoEquipamentoId));
+        return parametroRepository.findByTipoEquipamentoId(tipoEquipamentoId).orElseGet(() -> criarNovoParametro(tipoEquipamentoId));
     }
 
     private Parametro criarNovoParametro(Long tipoEquipamentoId) {
@@ -127,7 +127,7 @@ public class ParametroService {
         parametro.setTipoEquipamento(tipoEquipamento);
         parametro.setTemposEnvio(new ArrayList<>());
 
-        return parametroRepositorio.save(parametro);
+        return parametroRepository.save(parametro);
     }
 
     private void atualizarOuAdicionarTempoEnvio(Parametro parametro, String nomeRegiao, int novoTempoEmDias) {
@@ -163,6 +163,6 @@ public class ParametroService {
 
         Parametro parametro = buscarOuCriarParametro(tipoEquipamentoId);
         parametro.setTaxaMediaDefeituososPercentual(porcentagem.doubleValue());
-        parametroRepositorio.save(parametro);
+        parametroRepository.save(parametro);
     }
 }
