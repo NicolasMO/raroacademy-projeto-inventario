@@ -16,6 +16,7 @@ import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.Equipam
 import br.com.raroacademy.projetofinal.mapper.alocacao.MapeadorDeEquipamentosAlocados;
 import br.com.raroacademy.projetofinal.model.alocacao.EquipamentoAlocado;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
+import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
 import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
 import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
 import jakarta.transaction.Transactional;
@@ -25,6 +26,9 @@ public class AuxiliarEquipamentoAlocadoService {
 
 	@Autowired
 	private EquipamentoAlocadoRepository equipamentoAlocadoRepository;
+
+	@Autowired
+	private AlocacaoRepository alocacaoRepository;
 
 	@Autowired
 	AuxiliarEquipamentoService auxiliarEquipamentoService;
@@ -41,6 +45,19 @@ public class AuxiliarEquipamentoAlocadoService {
 
 		equipamentoAlocado.atualizarRecebimento(dto.statusEquipamento(), dto.observacao(), dto.dataDevolucao());
 		equipamentoAlocadoRepository.save(equipamentoAlocado);
+		
+		salvarDataDeDevolucaoEmAlocacao(dto, equipamentoAlocado);
+	}
+
+	private void salvarDataDeDevolucaoEmAlocacao(EquipamentoAlocadoRecebimentoDTO dto,
+			EquipamentoAlocado equipamentoAlocado) {
+		alocacaoRepository.findByColaboradorIdAndEquipamentoNumeroSerie(
+		        equipamentoAlocado.getColaborador().getId(),
+		        equipamentoAlocado.getEquipamento().getNumeroSerie()		
+		    ).ifPresent(alocacao -> {
+		        alocacao.setDataDevolucao(dto.dataDevolucao());
+		        alocacaoRepository.save(alocacao);
+		    });
 	}
 
 	public Page<EquipamentoAlocadoRespostaDTO> listarTodos(Pageable paginacao) {
