@@ -229,4 +229,37 @@ public class UsuarioControllerTest {
                 .andExpect(jsonPath("$.email").value("buscar@email.com"))
                 .andExpect(jsonPath("$.nome").value("Buscar Teste"));
     }
+
+    @Test
+    @WithMockUser
+    void deveRedefinirSenhaComTokenValido() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("senha@email.com");
+        usuario.setNome("Redefinir");
+        usuario.setSenha(passwordEncoder.encode("SenhaAntiga1"));
+        usuario.setAtivo(true);
+        usuario = usuarioRepositorio.save(usuario);
+
+        TokenUsuario token = new TokenUsuario();
+        token.setUsuario(usuario);
+        token.setToken("token-redefinir");
+        token.setTipo(TipoToken.RECUPERACAO_SENHA);
+        token.setUtilizado(false);
+        token.setDataExpiracao(LocalDateTime.now().plusHours(1));
+        tokenUsuarioRepository.save(token);
+
+        String json = """
+            {
+                "token": "token-redefinir",
+                "novaSenha": "SenhaNova1"
+            }
+        """;
+
+        mockMvc.perform(post("/usuarios/redefinir-senha")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Senha redefinida com sucesso."));
+    }
 }
