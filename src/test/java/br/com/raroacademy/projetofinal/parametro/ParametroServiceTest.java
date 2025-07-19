@@ -158,4 +158,23 @@ class ParametroServiceTest {
 
         assertTrue(exception.getMessage().contains("Tipo de equipamento não encontrado"));
     }
+
+    @Test
+    void deveManterTemposExistentesAoAdicionarNovaRegiao() {
+        TempoEnvioPorRegiao tempoExistente = new TempoEnvioPorRegiao();
+        tempoExistente.setRegiao("Norte");
+        tempoExistente.setTempoEnvioDias(2);
+
+        Parametro parametro = new Parametro();
+        parametro.setTemposEnvio(new java.util.ArrayList<>(List.of(tempoExistente)));
+
+        when(parametroRepository.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
+        when(parametroRepository.save(any())).thenReturn(parametro);
+
+        parametroService.atualizarTempoEnvioPorRegiao(1L, "Sul", 5);
+
+        assertEquals(2, parametro.getTemposEnvio().size());
+        assertTrue(parametro.getTemposEnvio().stream().anyMatch(t -> t.getRegiao().equals("Norte")));
+        assertTrue(parametro.getTemposEnvio().stream().anyMatch(t -> t.getRegiao().equals("Sul")));
+    }
 }
