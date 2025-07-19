@@ -368,6 +368,17 @@ class UsuarioServiceTest {
         verify(usuarioRepository, never()).save(any());
         verify(tokenUsuarioRepository, never()).save(any());
     }
+
+    @Test
+    void deveLancarExcecaoAoSolicitarRecuperacaoSenhaDeEmailInexistente() {
+        when(usuarioRepository.findByEmail("inexistente@email.com")).thenReturn(Optional.empty());
+
+        assertThrows(UsuarioNaoEncontradoException.class, () -> {
+            usuarioService.solicitarRecuperacaoSenha("inexistente@email.com");
+        });
+
+        verify(emailService, never()).enviarEmail(any(), any(), any());
+    }
 }
 
 

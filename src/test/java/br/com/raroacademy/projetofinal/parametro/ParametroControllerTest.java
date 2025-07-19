@@ -130,7 +130,6 @@ public class ParametroControllerTest {
         mockMvc.perform(put("/parametros/999999").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isBadRequest());
     }
 
-
     @Test
     @WithMockUser
     void deveRetornar400AoDeletarParametroInexistente() throws Exception {
