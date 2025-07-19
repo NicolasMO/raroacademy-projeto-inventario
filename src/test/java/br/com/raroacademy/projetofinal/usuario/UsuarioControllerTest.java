@@ -170,4 +170,18 @@ public class UsuarioControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nome").value("Atualizado"));
     }
+
+    @Test
+    void deveListarTodosUsuarios() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("listar@email.com");
+        usuario.setNome("Listar");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuarioRepositorio.save(usuario);
+
+        mockMvc.perform(get("/usuarios"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].email").value("listar@email.com"));
+    }
 }
