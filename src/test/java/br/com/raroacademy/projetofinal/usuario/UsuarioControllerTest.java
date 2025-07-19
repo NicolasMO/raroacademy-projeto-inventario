@@ -79,4 +79,22 @@ public class UsuarioControllerTest {
                         .content(objectMapper.writeValueAsString(dados)))
                 .andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void deveRetornar403QuandoUsuarioNaoConfirmado() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("joao@email.com");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(false);
+        usuarioRepositorio.save(usuario);
+
+        LoginRequisicaoDTO dados = new LoginRequisicaoDTO("joao@email.com", "SenhaForte1");
+
+        mockMvc.perform(post("/autenticacao/login")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(dados)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.tokenJwt").value("Conta ainda não confirmada."));
+    }
 }
