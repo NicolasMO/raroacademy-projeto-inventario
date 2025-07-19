@@ -1,5 +1,6 @@
 br\com\raroacademy\projetofinal\ProjetofinalApplicationTests.class
-br\com\raroacademy\projetofinal\AlocacaoTests.class
+br\com\raroacademy\projetofinal\service\alocacao\AlocacaoTests.class
 br\com\raroacademy\projetofinal\ColaboradorTests.class
 br\com\raroacademy\projetofinal\TestMocks.class
-br\com\raroacademy\projetofinal\AlocacaoEquipamentoTests.class
+br\com\raroacademy\projetofinal\service\alocacao\AlocacaoEquipamentoTests.class
+br\com\raroacademy\projetofinal\service\estoque\EstoqueServiceTest.class

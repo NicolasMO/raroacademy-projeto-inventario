@@ -2,14 +2,14 @@ package br.com.raroacademy.projetofinal;
 
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.AlocacaoEquipamentoRecebimentoDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRecebimentoDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.*;
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EspecificacaoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.TipoEquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
-import br.com.raroacademy.projetofinal.model.alocacao.AlocacaoEquipamento;
+import br.com.raroacademy.projetofinal.model.alocacao.EquipamentoAlocado;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.colaborador.EnderecoColaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
@@ -213,6 +213,7 @@ public class TestMocks {
                 "Galaxy S20",
                 "Samsung",
                 LocalDate.of(2022, Month.JUNE, 14),
+                STATUS_EQUIPAMENTO.ENVIADO,
                 1L,
                 new ArrayList<>(List.of(1L))
         );
@@ -224,6 +225,7 @@ public class TestMocks {
                 "Galaxy S20",
                 "Samsung",
                 LocalDate.of(2022, Month.JUNE, 14),
+                STATUS_EQUIPAMENTO.ENVIADO,
                 1L,
                 new ArrayList<>(List.of(1L))
         );
@@ -297,8 +299,8 @@ public class TestMocks {
         );
     }
 
-    public static AlocacaoEquipamento novaAlocacaoEquipamento() {
-        return new AlocacaoEquipamento(
+    public static EquipamentoAlocado novaAlocacaoEquipamento() {
+        return new EquipamentoAlocado(
                 null,
                 null,
                 null,
@@ -312,8 +314,8 @@ public class TestMocks {
         );
     }
 
-    public static AlocacaoEquipamento novoEquipamentoAlocado() {
-        return new AlocacaoEquipamento(
+    public static EquipamentoAlocado novoEquipamentoAlocado() {
+        return new EquipamentoAlocado(
                 null,
                 null,
                 null,
@@ -327,9 +329,9 @@ public class TestMocks {
         );
     }
 
-    public static AlocacaoEquipamentoRecebimentoDTO novoRecebimento(AlocacaoEquipamento alocacaoEquipamento, Equipamento equipamento) {
-        return new AlocacaoEquipamentoRecebimentoDTO(
-                alocacaoEquipamento.getId(),
+    public static EquipamentoAlocadoRecebimentoDTO novoRecebimento(EquipamentoAlocadoRecebimentoDTO alocacaoEquipamento, Equipamento equipamento) {
+        return new EquipamentoAlocadoRecebimentoDTO(
+                alocacaoEquipamento.equipamentoAlocadoId(),
                 equipamento.getNumeroSerie(),
                 STATUS_EQUIPAMENTO.ALOCADO,
                 "Teste"

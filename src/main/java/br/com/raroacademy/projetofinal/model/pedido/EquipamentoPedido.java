@@ -16,14 +16,16 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
 @Table(name = "equipamento_pedidos")
 public class EquipamentoPedido {
-
+	
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -48,4 +50,11 @@ public class EquipamentoPedido {
     @Column(nullable = false)
     private boolean entregue = false;
     
+    public EquipamentoPedido(Pedido pedido, String marca, String modelo, TipoEquipamento tipoEquipamento) {
+		this.pedido = pedido;
+		this.marca = marca;
+		this.modelo = modelo;
+		this.tipoEquipamento = tipoEquipamento;
+	}
+
 }

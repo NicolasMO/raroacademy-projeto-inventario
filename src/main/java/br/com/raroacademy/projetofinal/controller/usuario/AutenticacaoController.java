@@ -3,6 +3,7 @@ package br.com.raroacademy.projetofinal.controller.usuario;
 import br.com.raroacademy.projetofinal.dto.usuario.LoginRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.usuario.LoginRespostaDTO;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
+import br.com.raroacademy.projetofinal.security.JwtService;
 import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,14 +20,19 @@ public class AutenticacaoController {
 
     private final UsuarioRepositorio usuarioRepository;
     private final PasswordEncoder codificadorSenha;
+    private final JwtService jwtService;
 
-    public AutenticacaoController(UsuarioRepositorio usuarioRepository, PasswordEncoder passwordEncoder) {
+    public AutenticacaoController(
+            UsuarioRepositorio usuarioRepository,
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService) {
         this.usuarioRepository = usuarioRepository;
         this.codificadorSenha = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginRespostaDTO> login(@RequestBody LoginRequisicaoDTO dadosLogin, HttpServletRequest request) throws ServletException {
+    public ResponseEntity<LoginRespostaDTO> login(@RequestBody LoginRequisicaoDTO dadosLogin) {
         Optional<Usuario> usuarioOptional = usuarioRepository.findByEmail(dadosLogin.email());
 
         if (usuarioOptional.isEmpty() || !codificadorSenha.matches(dadosLogin.senha(), usuarioOptional.get().getSenha())) {
@@ -39,17 +45,10 @@ public class AutenticacaoController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new LoginRespostaDTO("Conta ainda não confirmada."));
         }
 
-        if (request.getUserPrincipal() != null) {
-            return ResponseEntity.status(HttpStatus.CONFLICT)
-                    .body(new LoginRespostaDTO("Usuário já está autenticado."));
-        }
+        String tokenJwt = jwtService.gerarToken(usuario.getEmail());
 
-        request.getSession(true);
-        request.login(dadosLogin.email(), dadosLogin.senha());
-
-        return ResponseEntity.ok(new LoginRespostaDTO("Login realizado com sucesso"));
+        return ResponseEntity.ok(new LoginRespostaDTO(tokenJwt));
     }
-
 
     @PostMapping("/logout")
     public ResponseEntity<LoginRespostaDTO> fazerLogout(HttpServletRequest requisicao) throws ServletException {
