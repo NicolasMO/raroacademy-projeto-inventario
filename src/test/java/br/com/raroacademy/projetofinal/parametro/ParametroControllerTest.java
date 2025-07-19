@@ -126,4 +126,13 @@ public class ParametroControllerTest {
     void deveRetornar400AoDeletarParametroInexistente() throws Exception {
         mockMvc.perform(delete("/parametros/999999").with(csrf())).andExpect(status().isBadRequest());
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar404QuandoCriarParametroComTipoEquipamentoInvalido() throws Exception {
+        List<TempoEnvioRegiaoDTO> tempos = List.of(new TempoEnvioRegiaoDTO("Sul", 4));
+        ParametroDTO dto = new ParametroDTO(5, 10, 1.0, tempos, 999L);
+
+        mockMvc.perform(post("/parametros").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isNotFound());
+    }
 }
