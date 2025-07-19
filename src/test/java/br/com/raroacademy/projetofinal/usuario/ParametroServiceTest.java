@@ -64,4 +64,21 @@ class ParametroServiceTest {
         assertEquals(2, parametros.size());
         verify(parametroRepositorio).findAll();
     }
+
+    @Test
+    void deveAtualizarTempoEnvioPorRegiaoExistente() {
+        Parametro parametro = new Parametro();
+        TempoEnvioPorRegiao tempo = new TempoEnvioPorRegiao();
+        tempo.setRegiao("Sul");
+        tempo.setTempoEnvioDias(4);
+        tempo.setParametro(parametro);
+        parametro.setTemposEnvio(List.of(tempo));
+
+        when(parametroRepositorio.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
+        when(parametroRepositorio.save(any())).thenReturn(parametro);
+
+        parametroService.atualizarTempoEnvioPorRegiao(1L, "Sul", 6);
+
+        assertEquals(5, tempo.getTempoEnvioDias());
+    }
 }
