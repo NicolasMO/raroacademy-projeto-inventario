@@ -337,4 +337,37 @@ public class UsuarioControllerTest {
                         .content(json))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar400QuandoTokenRedefinicaoEstiverExpirado() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("expirado@email.com");
+        usuario.setNome("Expirado");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuario = usuarioRepositorio.save(usuario);
+
+        TokenUsuario token = new TokenUsuario();
+        token.setUsuario(usuario);
+        token.setToken("token-expirado");
+        token.setTipo(TipoToken.RECUPERACAO_SENHA);
+        token.setUtilizado(false);
+        token.setDataExpiracao(LocalDateTime.now().minusHours(1));
+        tokenUsuarioRepository.save(token);
+
+        String json = """
+        {
+            "token": "token-expirado",
+            "novaSenha": "SenhaNova1"
+        }
+        """;
+
+        mockMvc.perform(post("/usuarios/redefinir-senha")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Token expirado ou já utilizado"));
+    }
 }
