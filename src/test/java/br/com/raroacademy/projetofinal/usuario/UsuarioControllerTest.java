@@ -195,4 +195,22 @@ public class UsuarioControllerTest {
                         .content(json))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    @WithMockUser
+    void deveDeletarUsuarioEBuscarDepoisRetorna404() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("deletar@email.com");
+        usuario.setNome("ParaDeletar");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuarioRepositorio.save(usuario);
+
+        mockMvc.perform(delete("/usuarios/" + usuario.getId())
+                        .with(csrf()))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/usuarios/" + usuario.getId()))
+                .andExpect(status().isNotFound());
+    }
 }
