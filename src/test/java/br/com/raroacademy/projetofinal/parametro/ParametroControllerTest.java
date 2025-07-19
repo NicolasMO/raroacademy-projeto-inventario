@@ -77,4 +77,13 @@ public class ParametroControllerTest {
 
         mockMvc.perform(post("/parametros").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isOk());
     }
+
+    @Test
+    @WithMockUser
+    void deveListarParametros() throws Exception {
+        ParametroDTO dto = criarParametroDTO();
+        mockMvc.perform(post("/parametros").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isOk());
+
+        mockMvc.perform(get("/parametros")).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1));
+    }
 }
