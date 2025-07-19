@@ -131,4 +131,17 @@ public class UsuarioControllerTest {
                         .content(json))
                 .andExpect(status().isOk());
     }
+
+    @Test
+    void deveRetornar404QuandoEmailNaoExistirNaRecuperacao() throws Exception {
+        String json = """
+        {"email": "naoexiste@email.com"}
+    """;
+
+        mockMvc.perform(post("/usuarios/esqueci-senha")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isNotFound());
+    }
 }
