@@ -354,6 +354,20 @@ class UsuarioServiceTest {
         verify(usuarioRepositorio, never()).save(any());
         verify(tokenUsuarioRepository, never()).save(any());
     }
+
+    @Test
+    void deveLancarExcecaoQuandoTokenRedefinicaoNaoExiste() {
+        String tokenInvalido = "tokenInvalido";
+
+        when(tokenUsuarioRepository.findByToken(tokenInvalido)).thenReturn(Optional.empty());
+
+        assertThrows(TokenInvalidoException.class, () -> {
+            usuarioService.redefinirSenha(tokenInvalido, "NovaSenha123");
+        });
+
+        verify(usuarioRepositorio, never()).save(any());
+        verify(tokenUsuarioRepository, never()).save(any());
+    }
 }
 
 
