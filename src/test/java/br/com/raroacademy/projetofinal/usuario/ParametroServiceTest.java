@@ -95,4 +95,16 @@ class ParametroServiceTest {
         assertEquals(1, parametro.getTemposEnvio().size());
         assertEquals("Centro-Oeste", parametro.getTemposEnvio().get(0).getRegiao());
     }
+
+    @Test
+    void deveAtualizarTempoConsumoEstoque() {
+        Parametro parametro = new Parametro();
+        parametro.setTempoMedioConsumoEstoqueDias(4);
+
+        when(parametroRepositorio.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
+
+        parametroService.atualizarTempoConsumoEstoque(1L, 6);
+
+        assertEquals(5, parametro.getTempoMedioConsumoEstoqueDias());
+    }
 }
