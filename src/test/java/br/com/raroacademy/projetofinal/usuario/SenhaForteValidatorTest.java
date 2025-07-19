@@ -40,4 +40,9 @@ class SenhaForteValidatorTest {
         String longa = "A1".repeat(130);
         assertFalse(validator.isValid(longa, context));
     }
+
+    @Test
+    void deveRetornarFalsoQuandoSenhaNaoTemMaiuscula() {
+        assertFalse(validator.isValid("senha123", context));
+    }
 }
