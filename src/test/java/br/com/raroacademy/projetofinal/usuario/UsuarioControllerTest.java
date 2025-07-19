@@ -184,4 +184,15 @@ public class UsuarioControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].email").value("listar@email.com"));
     }
+
+    @Test
+    void deveRetornar400QuandoCamposObrigatoriosFaltarem() throws Exception {
+        String json = "{}";
+
+        mockMvc.perform(post("/usuarios")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isBadRequest());
+    }
 }
