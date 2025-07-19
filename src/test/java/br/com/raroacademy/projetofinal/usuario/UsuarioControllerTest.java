@@ -62,4 +62,21 @@ public class UsuarioControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.tokenJwt").exists());
     }
+
+    @Test
+    void deveRetornar401QuandoSenhaIncorreta() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("joao@email.com");
+        usuario.setSenha(passwordEncoder.encode("SenhaCorreta"));
+        usuario.setAtivo(true);
+        usuarioRepositorio.save(usuario);
+
+        LoginRequisicaoDTO dados = new LoginRequisicaoDTO("joao@email.com", "senhaErrada");
+
+        mockMvc.perform(post("/autenticacao/login")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(dados)))
+                .andExpect(status().isUnauthorized());
+    }
 }
