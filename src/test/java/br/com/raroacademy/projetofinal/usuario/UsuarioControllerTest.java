@@ -370,4 +370,12 @@ public class UsuarioControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.erro").value("Token expirado ou já utilizado"));
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar404AoTentarDeletarUsuarioInexistente() throws Exception {
+        mockMvc.perform(delete("/usuarios/999999")
+                        .with(csrf()))
+                .andExpect(status().isNotFound());
+    }
 }
