@@ -50,4 +50,9 @@ class SenhaForteValidatorTest {
     void deveRetornarFalsoQuandoSenhaNaoTemNumero() {
         assertFalse(validator.isValid("SenhaForte", context));
     }
+
+    @Test
+    void deveRetornarVerdadeiroQuandoSenhaForValida() {
+        assertTrue(validator.isValid("SenhaForte1", context));
+    }
 }
