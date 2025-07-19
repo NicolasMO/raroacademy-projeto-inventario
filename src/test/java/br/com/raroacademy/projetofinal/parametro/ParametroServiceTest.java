@@ -2,9 +2,11 @@ package br.com.raroacademy.projetofinal.parametro;
 
 import br.com.raroacademy.projetofinal.dto.parametro.ParametroDTO;
 import br.com.raroacademy.projetofinal.dto.parametro.TempoEnvioRegiaoDTO;
+import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.model.parametro.Parametro;
 import br.com.raroacademy.projetofinal.model.parametro.TempoEnvioPorRegiao;
+import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
 import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
@@ -28,6 +30,9 @@ class ParametroServiceTest {
 
     @Mock
     private TipoEquipamentoRepository tipoEquipamentoRepository;
+
+    @Mock
+    private EquipamentoRepository equipamentoRepository;
 
     @InjectMocks
     private ParametroService parametroService;
@@ -120,5 +125,37 @@ class ParametroServiceTest {
         parametroService.atualizarTempoConsumoEstoque(1L, 5);
 
         verify(parametroRepositorio, atLeastOnce()).save(any(Parametro.class));
+    }
+
+    @Test
+    void deveAtualizarTaxaMediaDeDefeituosos() {
+        Long tipoEquipamentoId = 1L;
+
+        when(equipamentoRepository.countByTipoEquipamentoId(tipoEquipamentoId)).thenReturn(10L);
+        when(equipamentoRepository.countByTipoEquipamentoIdAndStatus(tipoEquipamentoId, STATUS_EQUIPAMENTO.DANIFICADO)).thenReturn(3L);
+
+        Parametro parametroExistente = new Parametro();
+        parametroExistente.setTaxaMediaDefeituososPercentual(0.0);
+
+        when(parametroRepositorio.findByTipoEquipamentoId(tipoEquipamentoId)).thenReturn(Optional.of(parametroExistente));
+        when(parametroRepositorio.save(any())).thenAnswer(inv -> inv.getArgument(0));
+
+        parametroService.atualizarTaxaMediaDefeituosos(tipoEquipamentoId);
+
+        verify(parametroRepositorio).save(parametroExistente);
+        assertEquals(30.00, parametroExistente.getTaxaMediaDefeituososPercentual());
+    }
+
+    @Test
+    void deveLancarExcecaoAoCriarNovoParametroComTipoInexistente() {
+        Long tipoEquipamentoId = 999L;
+
+        when(tipoEquipamentoRepository.findById(tipoEquipamentoId)).thenReturn(Optional.empty());
+
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> {
+            parametroService.atualizarTaxaMediaDefeituosos(tipoEquipamentoId);
+        });
+
+        assertTrue(exception.getMessage().contains("Tipo de equipamento não encontrado"));
     }
 }
