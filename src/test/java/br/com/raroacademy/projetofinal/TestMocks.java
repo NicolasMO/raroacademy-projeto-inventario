@@ -1,8 +1,9 @@
 package br.com.raroacademy.projetofinal;
 
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoConfirmacaoColaboradorDTO;
 import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRecebimentoDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.*;
 import br.com.raroacademy.projetofinal.dto.colaborador.*;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRequisicaoDTO;
@@ -21,6 +22,7 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class TestMocks {
 
@@ -332,11 +334,31 @@ public class TestMocks {
         );
     }
 
-    public static EquipamentoAlocado novaAlocacaoEquipamento() {
+    public static EquipamentoAlocado novoEquipamentoAlocado() {
         return new EquipamentoAlocado(
-                null,
-                null,
-                null,
+                1L,
+                new Equipamento(
+                        "SG001",
+                        "Galaxy S20",
+                        "Samsung",
+                        LocalDate.of(2022, Month.JUNE, 14),
+                        4,
+                        STATUS_EQUIPAMENTO.DISPONIVEL,
+                        novoTipoEquipamento(),
+                        Set.of(novaEspecificacao())
+                ),
+                new Colaborador(
+                        1L,
+                        "Mateus",
+                        "mateusteste@gmail.com",
+                        "12345678910",
+                        "Dev Junior",
+                        "(31) 988881111",
+                        Date.valueOf("2025-08-01"),
+                        Date.valueOf("2026-08-01"),
+                        true,
+                        novoEndereco()
+                ),
                 LocalDate.of(2025, Month.AUGUST, 8),
                 LocalDate.of(2025, Month.AUGUST, 8),
                 LocalDate.of(2026, Month.AUGUST, 8),
@@ -347,26 +369,75 @@ public class TestMocks {
         );
     }
 
-    public static EquipamentoAlocado novoEquipamentoAlocado() {
-        return new EquipamentoAlocado(
+    public static EquipamentoAlocadoRespostaDTO novaRespostaAlocado() {
+        return new EquipamentoAlocadoRespostaDTO(
+                1L,
+                "SG001",
+                "Samsung S20",
+                "Samsung",
+                "Mateus",
+                LocalDate.of(2025, Month.AUGUST, 1),
                 null,
+                LocalDate.of(2026, Month.AUGUST, 1),
                 null,
-                null,
-                LocalDate.of(2025, Month.AUGUST, 8),
-                LocalDate.of(2025, Month.AUGUST, 8),
-                LocalDate.of(2026, Month.AUGUST, 8),
-                LocalDate.of(2026, Month.AUGUST, 8),
                 false,
                 STATUS_EQUIPAMENTO.ALOCADO,
                 "Teste"
         );
     }
 
-    public static EquipamentoAlocadoRecebimentoDTO novoRecebimento(EquipamentoAlocadoRecebimentoDTO alocacaoEquipamento, Equipamento equipamento) {
+    public static EquipamentoAlocadoRelatorioDTO novoRelatrioAlocado() {
+        return new EquipamentoAlocadoRelatorioDTO(
+                1L,
+                0L,
+                0L,
+                0,
+                1,
+                1,
+                10,
+                new ArrayList<>(List.of(novaRespostaAlocado()))
+        );
+    }
+
+    public static EquipamentoAlocadoRecebimentoDTO novoRecebimento() {
         return new EquipamentoAlocadoRecebimentoDTO(
-                alocacaoEquipamento.equipamentoAlocadoId(),
-                equipamento.getNumeroSerie(),
+                1L,
+                "SG001",
                 STATUS_EQUIPAMENTO.ALOCADO,
+                "Teste"
+        );
+    }
+
+    public static EquipamentoAlocadoResumoProjection novoAlocadoResumo() {
+        return new EquipamentoAlocadoResumoProjection(
+
+        ) {
+            @Override
+            public Long getTotalPrevisto() {
+                return 1L;
+            }
+
+            @Override
+            public Long getTotalEntregue() {
+                return 0L;
+            }
+
+            @Override
+            public Long getTotalPendente() {
+                return 0L;
+            }
+        };
+    }
+
+    public static AlocacaoConfirmacaoColaboradorDTO novaConfirmacaoAlocadoColaborador() {
+        return new AlocacaoConfirmacaoColaboradorDTO(
+                LocalDate.of(2026, Month.AUGUST, 1),
+                LocalDate.of(2026, Month.AUGUST, 1)
+        );
+    }
+
+    public static EquipamentoDevolucaoDTO novaDevolucao() {
+        return new EquipamentoDevolucaoDTO(
                 "Teste"
         );
     }
