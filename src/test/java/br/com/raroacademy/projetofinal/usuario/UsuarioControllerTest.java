@@ -111,4 +111,24 @@ public class UsuarioControllerTest {
                         .content(objectMapper.writeValueAsString(dto)))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void deveEnviarEmailRecuperacaoSenhaComEmailValido() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("maria@email.com");
+        usuario.setNome("Maria");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuarioRepositorio.save(usuario);
+
+        String json = """
+            {"email": "maria@email.com"}
+        """;
+
+        mockMvc.perform(post("/usuarios/esqueci-senha")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk());
+    }
 }
