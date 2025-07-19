@@ -189,4 +189,14 @@ class ParametroServiceTest {
 
         assertTrue(ex.getMessage().contains("Tipo de equipamento não encontrado"));
     }
+
+    @Test
+    void naoDeveLancarExcecaoSeTotalEquipamentosForZeroNaTaxaDeDefeitos() {
+        Long tipoId = 1L;
+
+        when(equipamentoRepository.countByTipoEquipamentoId(tipoId)).thenReturn(0L);
+        when(parametroRepository.findByTipoEquipamentoId(tipoId)).thenReturn(Optional.of(new Parametro()));
+
+        assertDoesNotThrow(() -> parametroService.atualizarTaxaMediaDefeituosos(tipoId));
+    }
 }
