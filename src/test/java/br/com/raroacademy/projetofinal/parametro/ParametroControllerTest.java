@@ -86,4 +86,17 @@ public class ParametroControllerTest {
 
         mockMvc.perform(get("/parametros")).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1));
     }
+
+    @Test
+    @WithMockUser
+    void deveAtualizarParametro() throws Exception {
+        ParametroDTO dto = criarParametroDTO();
+        mockMvc.perform(post("/parametros").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isOk());
+        Long id = parametroRepositorio.findAll().getFirst().getId();
+
+        List<TempoEnvioRegiaoDTO> tempos = List.of(new TempoEnvioRegiaoDTO("Sul", 5));
+        ParametroDTO dtoAtualizado = new ParametroDTO(10, 20, 1.5, tempos, tipoEquipamento.getId());
+
+        mockMvc.perform(put("/parametros/" + id).with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dtoAtualizado))).andExpect(status().isOk());
+    }
 }
