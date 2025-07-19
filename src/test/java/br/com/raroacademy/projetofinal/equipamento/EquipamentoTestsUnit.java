@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.test.unit;
+package br.com.raroacademy.projetofinal.equipamento;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -14,9 +14,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import br.com.raroacademy.projetofinal.comandos.ComandosDeEquipamento;
-import br.com.raroacademy.projetofinal.comandos.ComandosDeEspecificacao;
-import br.com.raroacademy.projetofinal.comandos.ComandosDeTipoEquipamento;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoAtualizarDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRespostaDTO;
@@ -26,7 +23,6 @@ import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.EquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.NumeroSerieDuplicadoException;
 import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
-import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
 import jakarta.transaction.Transactional;
 
 @SpringBootTest
@@ -36,9 +32,6 @@ public class EquipamentoTestsUnit {
 
 	@Autowired
 	private EquipamentoService equipamentoService;
-
-	@Autowired
-	private AuxiliarEquipamentoService auxiliarEquipamentoService;
 
 	@Autowired
 	private ComandosDeTipoEquipamento comandosDeTipoEquipamento;
@@ -51,7 +44,7 @@ public class EquipamentoTestsUnit {
 
 	@Test
 	void deveCriarEquipamento() {
-		var numeroSerie = comandosDeEquipamento.criarEquipamentoTeste("NUMSERIE123");
+		var numeroSerie = comandosDeEquipamento.criarEquipamentoTeste("NUMSERdsdsIE123");
 
 		EquipamentoRespostaDTO resposta = equipamentoService.buscarPorNumeroSerie(numeroSerie.numeroSerie());
 

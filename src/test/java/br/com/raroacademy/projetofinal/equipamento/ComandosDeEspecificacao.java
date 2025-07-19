@@ -1,11 +1,10 @@
-package br.com.raroacademy.projetofinal.comandos;
+package br.com.raroacademy.projetofinal.equipamento;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRespostaDTO;
-import br.com.raroacademy.projetofinal.mock.TestMocksEspecificacao;
 import br.com.raroacademy.projetofinal.service.equipamento.EspecificacaoService;
 
 @Component

@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.test.controller;
+package br.com.raroacademy.projetofinal.equipamento;
 
 import static org.hamcrest.Matchers.equalTo;
 
@@ -44,7 +44,7 @@ public class TipoEquipamentoTests {
     }
     
     @Test
-    void naoDeveCadastrarEquipamentoComNomeExistente() {
+    void naoDeveCadastrarTipoEquipamentoComNomeExistente() {
         var dto = new TipoEquipamentoRequisicaoDTO("Celular", 5, 10);
 
         RestAssuredMockMvc

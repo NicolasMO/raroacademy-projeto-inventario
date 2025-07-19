@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.comandos;
+package br.com.raroacademy.projetofinal.equipamento;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -12,7 +12,6 @@ import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRe
 import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
-import br.com.raroacademy.projetofinal.mock.TestMocksEquipamento;
 import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
 
 @Component

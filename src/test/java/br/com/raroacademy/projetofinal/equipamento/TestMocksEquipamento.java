@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.mock;
+package br.com.raroacademy.projetofinal.equipamento;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.mock;
+package br.com.raroacademy.projetofinal.equipamento;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;

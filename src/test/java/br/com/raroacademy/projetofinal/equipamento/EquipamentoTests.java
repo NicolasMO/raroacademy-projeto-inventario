@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.test.controller;
+package br.com.raroacademy.projetofinal.equipamento;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasItems;

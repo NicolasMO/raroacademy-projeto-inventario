@@ -30,11 +30,6 @@ public class EquipamentoController {
 	@Autowired
     private final EquipamentoService equipamentoService;
 
-    @GetMapping("/{numeroSerie}")
-    public ResponseEntity<EquipamentoRespostaDTO> buscarPorNumeroSerie(@PathVariable String numeroSerie) {
-        return ResponseEntity.ok(equipamentoService.buscarPorNumeroSerie(numeroSerie));
-    }
-    
     @GetMapping
     public ResponseEntity<Page<EquipamentoRespostaDTO>> listarTodos(
     		@RequestParam(defaultValue = "0") int pagina,
@@ -49,6 +44,11 @@ public class EquipamentoController {
     public ResponseEntity<EquipamentoRespostaDTO> cadastrar(@Valid @RequestBody EquipamentoRequisicaoDTO dto) {
     	EquipamentoRespostaDTO criado = equipamentoService.criar(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+    }
+    
+    @GetMapping("/{numeroSerie}")
+    public ResponseEntity<EquipamentoRespostaDTO> buscarPorNumeroSerie(@PathVariable String numeroSerie) {
+        return ResponseEntity.ok(equipamentoService.buscarPorNumeroSerie(numeroSerie));
     }
     
     @PutMapping("/{numeroSerie}")
