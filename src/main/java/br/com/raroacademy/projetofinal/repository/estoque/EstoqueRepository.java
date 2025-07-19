@@ -30,8 +30,7 @@ public interface EstoqueRepository extends JpaRepository<Equipamento, String>{
 	@Query("SELECT e FROM Equipamento e " +
 		       "JOIN FETCH e.tipoEquipamento t " +
 		       "LEFT JOIN FETCH e.especificacoes " +
-		       "WHERE (:tipoEquipamento IS NULL OR LOWER(t.nome) = LOWER(CAST(:tipoEquipamento AS string))) " +
-		       "AND (:status IS NULL OR e.status IN :status)")
+		       "WHERE (:tipoEquipamento IS NULL OR LOWER(t.nome) = LOWER(CAST(:tipoEquipamento AS string))) ")
     Page<Equipamento> buscarEquipamentosDetalhado(
         @Param("tipoEquipamento") String tipoEquipamento,
         @Param("status") List<STATUS_EQUIPAMENTO> status,
