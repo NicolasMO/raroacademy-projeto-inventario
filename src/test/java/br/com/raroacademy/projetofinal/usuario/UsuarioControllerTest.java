@@ -488,4 +488,18 @@ public class UsuarioControllerTest {
         mockMvc.perform(get("/usuarios/999999"))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void deveRetornar401AoDeletarUsuarioSemAutenticacao() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("semAuth@email.com");
+        usuario.setNome("Teste");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuario = usuarioRepositorio.save(usuario);
+
+        mockMvc.perform(delete("/usuarios/" + usuario.getId())
+                        .with(csrf()))
+                .andExpect(status().isUnauthorized());
+    }
 }
