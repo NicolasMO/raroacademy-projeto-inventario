@@ -66,4 +66,11 @@ public class AutenticacaoControllerTest {
 
         mockMvc.perform(post("/autenticacao/login").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(login))).andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void deveRetornar401QuandoEmailNaoExistir() throws Exception {
+        LoginRequisicaoDTO login = new LoginRequisicaoDTO("inexistente@email.com", "SenhaForte1");
+
+        mockMvc.perform(post("/autenticacao/login").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(login))).andExpect(status().isUnauthorized());
+    }
 }
