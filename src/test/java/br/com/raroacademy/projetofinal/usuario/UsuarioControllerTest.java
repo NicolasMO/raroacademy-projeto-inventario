@@ -269,7 +269,7 @@ public class UsuarioControllerTest {
         mockMvc.perform(get("/usuarios/confirmar")
                         .param("token", "token-invalido"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.erro").value("Token inválido"));
+                .andExpect(jsonPath("$.detalhes").value("Token inválido"));
     }
 
     @Test
@@ -293,7 +293,7 @@ public class UsuarioControllerTest {
         mockMvc.perform(get("/usuarios/confirmar")
                         .param("token", "token-usado"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.erro").value("Token expirado ou já utilizado"));
+                .andExpect(jsonPath("$.detalhes").value("Token expirado ou já utilizado"));
     }
 
     @Test
@@ -317,7 +317,7 @@ public class UsuarioControllerTest {
         mockMvc.perform(get("/usuarios/confirmar")
                         .param("token", "token-expirado"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.erro").value("Token expirado ou já utilizado"));
+                .andExpect(jsonPath("$.detalhes").value("Token expirado ou já utilizado"));
     }
 
     @Test
@@ -368,7 +368,7 @@ public class UsuarioControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.erro").value("Token expirado ou já utilizado"));
+                .andExpect(jsonPath("$.detalhes").value("Token expirado ou já utilizado"));
     }
 
     @Test
@@ -436,7 +436,7 @@ public class UsuarioControllerTest {
         mockMvc.perform(get("/usuarios/confirmar")
                         .param("token", "inexistente"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.erro").value("Token inválido"));
+                .andExpect(jsonPath("$.detalhes").value("Token inválido"));
     }
 
     @Test
