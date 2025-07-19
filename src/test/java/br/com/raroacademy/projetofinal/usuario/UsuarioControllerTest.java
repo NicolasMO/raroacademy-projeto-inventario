@@ -549,4 +549,57 @@ public class UsuarioControllerTest {
                 .andExpect(content().string("Cadastro confirmado com sucesso."));
     }
 
+    @Test
+    void deveRetornar400QuandoEmailJaEstiverCadastrado() throws Exception {
+        Usuario usuarioExistente = new Usuario();
+        usuarioExistente.setNome("João");
+        usuarioExistente.setEmail("joao@email.com");
+        usuarioExistente.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuarioExistente.setAtivo(true);
+        usuarioRepositorio.save(usuarioExistente);
+
+        UsuarioRequisicaoDTO dto = new UsuarioRequisicaoDTO("Outro João", "joao@email.com", "SenhaForte1");
+
+        mockMvc.perform(post("/usuarios")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(dto)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Email já cadastrado"))
+                .andExpect(jsonPath("$.detalhes").value("Informe um e-mail diferente"));
+    }
+
+    @Test
+    @WithMockUser
+    void deveRetornar400QuandoSenhaRepetidaNaRedefinicao() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("repetida@email.com");
+        usuario.setNome("Senha Repetida");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuario = usuarioRepositorio.save(usuario);
+
+        TokenUsuario token = new TokenUsuario();
+        token.setUsuario(usuario);
+        token.setToken("token-repetida");
+        token.setTipo(TipoToken.RECUPERACAO_SENHA);
+        token.setUtilizado(false);
+        token.setDataExpiracao(LocalDateTime.now().plusHours(1));
+        tokenUsuarioRepository.save(token);
+
+        String json = """
+            {
+                "token": "token-repetida",
+                "novaSenha": "SenhaForte1"
+            }
+        """;
+
+        mockMvc.perform(post("/usuarios/redefinir-senha")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Senha inválida"))
+                .andExpect(jsonPath("$.detalhes").value("Escolha uma senha diferente da anterior."));
+    }
 }
