@@ -2,6 +2,8 @@ package br.com.raroacademy.projetofinal.service.colaborador;
 
 import br.com.raroacademy.projetofinal.client.ViaCepClient;
 import br.com.raroacademy.projetofinal.dto.colaborador.*;
+import br.com.raroacademy.projetofinal.exception.colaborador.CpfDuplicadoException;
+import br.com.raroacademy.projetofinal.exception.colaborador.EmailDuplicadoException;
 import br.com.raroacademy.projetofinal.mapper.colaborador.ColaboradorMapper;
 import br.com.raroacademy.projetofinal.mapper.colaborador.EnderecoMapper;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
@@ -52,8 +54,16 @@ public class ColaboradorService {
             throw new IllegalArgumentException("CEP não encontrado ou inválido na API ViaCep.");
     }
 
-    @jakarta.transaction.Transactional
+    @Transactional
     public void salvarColaborador(ColaboradorRequisicaoDTO reqDTO) {
+        if (colaboradorRepository.existsByCpf(reqDTO.cpf())) {
+            throw new CpfDuplicadoException(reqDTO.cpf());
+        }
+
+        if (colaboradorRepository.existsByEmail(reqDTO.email())) {
+            throw new EmailDuplicadoException(reqDTO.email());
+        }
+
         String cepLimpo = validarECepLimpo(reqDTO.endereco().cep());
         EnderecoRequisicaoDTO viaCepDTO = viaCepClient.getEndereco(cepLimpo);
         validarEnderecoViaCep(viaCepDTO);
@@ -69,9 +79,18 @@ public class ColaboradorService {
         Colaborador colaborador = colaboradorRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Colaborador com ID " + id + " não encontrado."));
 
+
         String cepLimpo = validarECepLimpo(dto.endereco().cep());
         EnderecoRequisicaoDTO viaCepDTO = viaCepClient.getEndereco(cepLimpo);
         validarEnderecoViaCep(viaCepDTO);
+
+        if (colaboradorRepository.cpfDuplicadoParaOutro(id, dto.cpf())) {
+            throw new CpfDuplicadoException(dto.cpf());
+        }
+
+        if (colaboradorRepository.emailDuplicadoParaOutro(id, dto.email())) {
+            throw new EmailDuplicadoException(dto.email());
+        }
 
         EnderecoColaborador endereco = colaborador.getEndereco();
         if (endereco == null) {
@@ -90,6 +109,14 @@ public class ColaboradorService {
     public void atualizarParcial(Long id, ColaboradorAtualizacaoParcialDTO dto) {
         Colaborador colaborador = colaboradorRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Colaborador com ID " + id + " não encontrado."));
+
+        if (colaboradorRepository.cpfDuplicadoParaOutro(id, dto.cpf())) {
+            throw new CpfDuplicadoException(dto.cpf());
+        }
+
+        if (colaboradorRepository.emailDuplicadoParaOutro(id, dto.email())) {
+            throw new EmailDuplicadoException(dto.email());
+        }
 
         colaboradorMapper.atualizarParcial(colaborador, dto);
 
