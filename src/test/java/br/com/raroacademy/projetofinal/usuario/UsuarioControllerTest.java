@@ -262,4 +262,13 @@ public class UsuarioControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string("Senha redefinida com sucesso."));
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar400QuandoTokenDeConfirmacaoForInvalido() throws Exception {
+        mockMvc.perform(get("/usuarios/confirmar")
+                        .param("token", "token-invalido"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Token inválido"));
+    }
 }
