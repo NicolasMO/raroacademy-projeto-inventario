@@ -1,5 +1,7 @@
 package br.com.raroacademy.projetofinal.parametro;
 
+import br.com.raroacademy.projetofinal.dto.parametro.ParametroDTO;
+import br.com.raroacademy.projetofinal.dto.parametro.TempoEnvioRegiaoDTO;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
 import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
@@ -7,10 +9,21 @@ import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoReposit
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.List;
+
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -39,4 +52,21 @@ public class ParametroControllerTest {
 
     private TipoEquipamento tipoEquipamento;
 
+    @BeforeEach
+    void setup() {
+        equipamentoAlocadoRepository.deleteAll();
+        alocacaoRepository.deleteAll();
+        equipamentoRepository.deleteAll();
+        parametroRepositorio.deleteAll();
+        tipoEquipamentoRepository.deleteAll();
+
+        tipoEquipamento = new TipoEquipamento();
+        tipoEquipamento.setNome("Notebook");
+        tipoEquipamento = tipoEquipamentoRepository.save(tipoEquipamento);
+    }
+
+    private ParametroDTO criarParametroDTO() {
+        List<TempoEnvioRegiaoDTO> tempos = List.of(new TempoEnvioRegiaoDTO("Sudeste", 3));
+        return new ParametroDTO(7, 14, 2.0, tempos, tipoEquipamento.getId());
+    }
 }
