@@ -403,6 +403,7 @@ public class TestMocks {
         return new EquipamentoAlocadoRecebimentoDTO(
                 1L,
                 "SG001",
+                LocalDate.of(2026, Month.AUGUST, 1),
                 STATUS_EQUIPAMENTO.ALOCADO,
                 "Teste"
         );
@@ -438,7 +439,8 @@ public class TestMocks {
 
     public static EquipamentoDevolucaoDTO novaDevolucao() {
         return new EquipamentoDevolucaoDTO(
-                "Teste"
+                "Teste",
+                LocalDate.of(2026, Month.AUGUST, 1)
         );
     }
 }

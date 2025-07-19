@@ -1,6 +1,5 @@
 package br.com.raroacademy.projetofinal.service.alocacao;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,9 +19,7 @@ import br.com.raroacademy.projetofinal.service.alocacao.auxiliar.AuxiliarAlocaca
 @Service
 public class AlocacaoService {
 
-
     private final AuxiliarAlocacaoService auxiliarAlocacaoService;
-
 
     private final EquipamentoAlocadoRepository equipamentoAlocadoRepository;
 
@@ -33,34 +30,35 @@ public class AlocacaoService {
         this.equipamentoAlocadoRepository = equipamentoAlocadoRepository;
     }
 
+
     public AlocacaoRespostaDTO cadastrar(AlocacaoRequisicaoDTO dto) {
         Equipamento equipamento = auxiliarAlocacaoService.buscarEquipamentoValido(dto.numeroSerie());
         Colaborador colaborador = auxiliarAlocacaoService.buscarColaborador(dto);
-
+        
         Alocacao alocacao = MapeadorDeAlocacoes.paraEntidadeAlocacao(dto, equipamento, colaborador);
         auxiliarAlocacaoService.processarAlocacaoComAtualizacoes(alocacao, equipamento);
-
+        
         EquipamentoAlocado equipamentoAlocado = MapeadorDeAlocacoes.paraEntidadeEquipamentoAlocado(dto, equipamento, colaborador);
         equipamentoAlocadoRepository.save(equipamentoAlocado);
-
+        
         return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
     public AlocacaoRespostaDTO atualizaDataEnvio(Long id, AlocacaoAtualizarDatasDTO dto) {
-        Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataEnvio);
-        auxiliarAlocacaoService.salvarAlocacao(alocacao);
+    	Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataEnvio);
+        auxiliarAlocacaoService.salvarAlocacao(alocacao);      
         return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
     public AlocacaoRespostaDTO atualizaDataEntrega(Long id, AlocacaoAtualizarDatasDTO dto) {
-        Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataEntrega);
-        auxiliarAlocacaoService.salvarAlocacao(alocacao);
-        return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
+    	Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataEntrega);
+    	auxiliarAlocacaoService.salvarAlocacao(alocacao);   	
+    	return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
     public AlocacaoRespostaDTO atualizaDataDevolucao(Long id, AlocacaoAtualizarDatasDTO dto) {
-        Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataDevolucao);
-        auxiliarAlocacaoService.salvarAlocacao(alocacao);
+    	Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataDevolucao);
+        auxiliarAlocacaoService.salvarAlocacao(alocacao);      
         return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 

@@ -5,9 +5,10 @@ import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocad
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRelatorioDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoResumoProjection;
+import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
 import br.com.raroacademy.projetofinal.model.alocacao.EquipamentoAlocado;
-import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
+import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
 import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
@@ -28,7 +29,6 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -36,6 +36,9 @@ class AuxiliarEquipamentoAlocadoServiceTest {
 
     @Mock
     private EquipamentoRepository equipamentoRepository;
+
+    @Mock
+    private AlocacaoRepository alocacaoRepository;
 
     @Mock
     private EquipamentoAlocadoRepository equipamentoAlocadoRepository;
@@ -51,12 +54,16 @@ class AuxiliarEquipamentoAlocadoServiceTest {
         Equipamento equipamento = TestMocks.novoEquipamento();
         EquipamentoAlocado alocado = TestMocks.novoEquipamentoAlocado();
         EquipamentoAlocadoRecebimentoDTO recebimentoDTO = TestMocks.novoRecebimento();
+        Alocacao alocacao = TestMocks.novaAlocacao();
 
         when(auxiliarEquipamentoService.buscarEquipamentoPorNumSerie(recebimentoDTO.numeroSerie()))
                 .thenReturn(equipamento);
 
         when(equipamentoAlocadoRepository.findById(1L))
                 .thenReturn(Optional.of(alocado));
+
+        when(alocacaoRepository.findByColaboradorIdAndEquipamentoNumeroSerie(1L, recebimentoDTO.numeroSerie()))
+                .thenReturn(Optional.of(alocacao));
 
         auxiliarEquipamentoAlocadoService.confirmarRecebimento(recebimentoDTO);
 
@@ -120,19 +127,6 @@ class AuxiliarEquipamentoAlocadoServiceTest {
         assertEquals(1, relatorioDTO.totalElementos());
         assertEquals(1, relatorioDTO.totalPrevisto());
     }
-
-//    @Test
-//    void buscarEquipamentosAlocadosPorColaborador() {
-//        LocalDate inicio = LocalDate.of(2025, Month.JULY, 15);
-//        LocalDate fim = LocalDate.of(2025, Month.AUGUST, 15);
-//        Pageable pageable = PageRequest.of(0, 10);
-//        EquipamentoAlocadoResumoProjection resumoProjection = TestMocks.novoAlocadoResumo();
-//        EquipamentoAlocado alocado = TestMocks.novoEquipamentoAlocado();
-//        Page<EquipamentoAlocado> paginacao = new PageImpl<>(List.of(alocado), pageable, 1);
-//
-//        when(equipamentoAlocadoRepository.findByColaboradorIdAndDataDevolucaoPrevistaBetween(1L, inicio, fim, pageable))
-//                .thenReturn(paginacao);
-//    }
 
     @Test
     void buscarResumoPorColaborador() {

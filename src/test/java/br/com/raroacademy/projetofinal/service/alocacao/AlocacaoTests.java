@@ -178,7 +178,7 @@ public class AlocacaoTests {
             alocacaoService.cadastrar(dto);
         });
 
-        assertEquals("400 BAD_REQUEST \"Campo de ID não informado\"", colaboradorIdNaoExistente.getMessage());
+        assertEquals("400 BAD_REQUEST \"ID do colaborador não informado\"", colaboradorIdNaoExistente.getMessage());
     }
 
     @Test
