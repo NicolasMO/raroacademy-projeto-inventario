@@ -431,4 +431,13 @@ public class UsuarioControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2));
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar400QuandoTokenConfirmacaoNaoExistir() throws Exception {
+        mockMvc.perform(get("/usuarios/confirmar")
+                        .param("token", "inexistente"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Token inválido"));
+    }
 }
