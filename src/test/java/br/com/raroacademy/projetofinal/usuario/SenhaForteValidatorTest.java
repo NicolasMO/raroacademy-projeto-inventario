@@ -34,4 +34,10 @@ class SenhaForteValidatorTest {
     void deveRetornarFalsoQuandoSenhaForMuitoCurta() {
         assertFalse(validator.isValid("Ab1", context));
     }
+
+    @Test
+    void deveRetornarFalsoQuandoSenhaForMuitoLonga() {
+        String longa = "A1".repeat(130);
+        assertFalse(validator.isValid(longa, context));
+    }
 }
