@@ -502,4 +502,28 @@ public class UsuarioControllerTest {
                         .with(csrf()))
                 .andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void deveRetornar401AoAtualizarUsuarioSemAutenticacao() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("semAuthAtualiza@email.com");
+        usuario.setNome("SemAuth");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuario = usuarioRepositorio.save(usuario);
+
+        String json = """
+        {
+            "nome": "Novo Nome",
+            "email": "semAuthAtualiza@email.com",
+            "senha": "SenhaForte1"
+        }
+        """;
+
+        mockMvc.perform(put("/usuarios/" + usuario.getId())
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isUnauthorized());
+    }
 }
