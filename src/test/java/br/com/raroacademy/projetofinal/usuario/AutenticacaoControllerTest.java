@@ -87,4 +87,10 @@ public class AutenticacaoControllerTest {
 
         mockMvc.perform(post("/autenticacao/login").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(login))).andExpect(status().isForbidden());
     }
+
+    @Test
+    @WithMockUser
+    void deveRealizarLogoutComSucesso() throws Exception {
+        mockMvc.perform(post("/autenticacao/logout")).andExpect(status().isOk());
+    }
 }
