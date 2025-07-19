@@ -69,4 +69,12 @@ public class ParametroControllerTest {
         List<TempoEnvioRegiaoDTO> tempos = List.of(new TempoEnvioRegiaoDTO("Sudeste", 3));
         return new ParametroDTO(7, 14, 2.0, tempos, tipoEquipamento.getId());
     }
+
+    @Test
+    @WithMockUser
+    void deveCriarParametroComDadosValidos() throws Exception {
+        ParametroDTO dto = criarParametroDTO();
+
+        mockMvc.perform(post("/parametros").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isOk());
+    }
 }
