@@ -177,4 +177,16 @@ class ParametroServiceTest {
         assertTrue(parametro.getTemposEnvio().stream().anyMatch(t -> t.getRegiao().equals("Norte")));
         assertTrue(parametro.getTemposEnvio().stream().anyMatch(t -> t.getRegiao().equals("Sul")));
     }
+
+    @Test
+    void deveLancarExcecaoSeTipoEquipamentoNaoExisteAoAtualizarConsumo() {
+        when(parametroRepository.findByTipoEquipamentoId(123L)).thenReturn(Optional.empty());
+        when(tipoEquipamentoRepository.findById(123L)).thenReturn(Optional.empty());
+
+        RuntimeException ex = assertThrows(RuntimeException.class, () ->
+                parametroService.atualizarTempoConsumoEstoque(123L, 10)
+        );
+
+        assertTrue(ex.getMessage().contains("Tipo de equipamento não encontrado"));
+    }
 }
