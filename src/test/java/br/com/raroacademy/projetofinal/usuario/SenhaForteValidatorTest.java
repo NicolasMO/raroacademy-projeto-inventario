@@ -3,7 +3,9 @@ package br.com.raroacademy.projetofinal.usuario;
 import br.com.raroacademy.projetofinal.validation.usuario.SenhaForteValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class SenhaForteValidatorTest {
@@ -21,5 +23,10 @@ class SenhaForteValidatorTest {
 
         when(context.buildConstraintViolationWithTemplate(anyString())).thenReturn(builder);
         when(builder.addConstraintViolation()).thenReturn(context);
+    }
+
+    @Test
+    void deveRetornarFalsoQuandoSenhaForNula() {
+        assertFalse(validator.isValid(null, context));
     }
 }
