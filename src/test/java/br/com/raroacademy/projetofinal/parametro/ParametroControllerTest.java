@@ -111,4 +111,12 @@ public class ParametroControllerTest {
         mockMvc.perform(delete("/parametros/" + id).with(csrf())).andExpect(status().isOk());
         mockMvc.perform(get("/parametros")).andExpect(jsonPath("$.length()").value(0));
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar400AoAtualizarParametroInexistente() throws Exception {
+        ParametroDTO dto = criarParametroDTO();
+
+        mockMvc.perform(put("/parametros/999999").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isBadRequest());
+    }
 }
