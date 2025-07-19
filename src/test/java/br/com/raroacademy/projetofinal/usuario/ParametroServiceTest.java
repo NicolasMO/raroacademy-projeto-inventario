@@ -81,4 +81,18 @@ class ParametroServiceTest {
 
         assertEquals(5, tempo.getTempoEnvioDias());
     }
+
+    @Test
+    void deveAdicionarNovaRegiaoAoAtualizarTempoEnvio() {
+        Parametro parametro = new Parametro();
+        parametro.setTemposEnvio(new java.util.ArrayList<>());
+
+        when(parametroRepositorio.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
+        when(parametroRepositorio.save(any())).thenReturn(parametro);
+
+        parametroService.atualizarTempoEnvioPorRegiao(1L, "Centro-Oeste", 7);
+
+        assertEquals(1, parametro.getTemposEnvio().size());
+        assertEquals("Centro-Oeste", parametro.getTemposEnvio().get(0).getRegiao());
+    }
 }
