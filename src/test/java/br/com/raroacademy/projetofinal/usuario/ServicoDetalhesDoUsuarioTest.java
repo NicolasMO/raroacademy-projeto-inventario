@@ -37,7 +37,19 @@ class ServicoDetalhesDoUsuarioTest {
 
         assertEquals("teste@email.com", userDetails.getUsername());
         assertEquals("senhaCriptografada", userDetails.getPassword());
-        assertTrue(userDetails.getAuthorities().stream()
-                .anyMatch(auth -> auth.getAuthority().equals("ROLE_USUARIO")));
+        assertTrue(userDetails.getAuthorities().stream().anyMatch(auth -> auth.getAuthority().equals("ROLE_USUARIO")));
+    }
+
+    @Test
+    void deveLancarUsernameNotFoundExceptionQuandoUsuarioNaoForEncontrado() {
+        String emailInexistente = "naoexiste@email.com";
+        when(usuarioRepositorio.findByEmail(emailInexistente)).thenReturn(Optional.empty());
+
+        UsernameNotFoundException exception = assertThrows(
+                UsernameNotFoundException.class,
+                () -> servicoDetalhesDoUsuario.loadUserByUsername(emailInexistente)
+        );
+
+        assertEquals("Usuário com e-mail '" + emailInexistente + "' não encontrado.", exception.getMessage());
     }
 }
