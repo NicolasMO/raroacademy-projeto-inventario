@@ -56,4 +56,12 @@ class ParametroServiceTest {
 
         assertThrows(RuntimeException.class, () -> parametroService.criar(dto));
     }
+
+    @Test
+    void deveListarParametros() {
+        when(parametroRepositorio.findAll()).thenReturn(List.of(new Parametro(), new Parametro()));
+        List<Parametro> parametros = parametroService.listar();
+        assertEquals(2, parametros.size());
+        verify(parametroRepositorio).findAll();
+    }
 }
