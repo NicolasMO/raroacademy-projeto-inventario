@@ -409,4 +409,26 @@ public class UsuarioControllerTest {
                 .andExpect(jsonPath("$.email").value("novo@email.com"))
                 .andExpect(jsonPath("$.nome").value("Novo Usuário"));
     }
+
+    @Test
+    void deveListarMultiplosUsuarios() throws Exception {
+        Usuario usuario1 = new Usuario();
+        usuario1.setNome("Usuario Um");
+        usuario1.setEmail("um@email.com");
+        usuario1.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario1.setAtivo(true);
+
+        Usuario usuario2 = new Usuario();
+        usuario2.setNome("Usuario Dois");
+        usuario2.setEmail("dois@email.com");
+        usuario2.setSenha(passwordEncoder.encode("SenhaForte2"));
+        usuario2.setAtivo(true);
+
+        usuarioRepositorio.save(usuario1);
+        usuarioRepositorio.save(usuario2);
+
+        mockMvc.perform(get("/usuarios"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
+    }
 }
