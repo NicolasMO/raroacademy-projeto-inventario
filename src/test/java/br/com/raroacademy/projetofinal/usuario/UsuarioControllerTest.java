@@ -374,9 +374,7 @@ public class UsuarioControllerTest {
     @Test
     @WithMockUser
     void deveRetornar404AoTentarDeletarUsuarioInexistente() throws Exception {
-        mockMvc.perform(delete("/usuarios/999999")
-                        .with(csrf()))
-                .andExpect(status().isNotFound());
+        mockMvc.perform(delete("/usuarios/999999").with(csrf())).andExpect(status().isNotFound());
     }
 
     @Test
@@ -412,20 +410,20 @@ public class UsuarioControllerTest {
 
     @Test
     void deveListarMultiplosUsuarios() throws Exception {
-        Usuario u1 = new Usuario();
-        u1.setNome("Usuario Um");
-        u1.setEmail("um@email.com");
-        u1.setSenha(passwordEncoder.encode("SenhaForte1"));
-        u1.setAtivo(true);
+        Usuario usuario1 = new Usuario();
+        usuario1.setNome("Usuario Um");
+        usuario1.setEmail("um@email.com");
+        usuario1.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario1.setAtivo(true);
 
-        Usuario u2 = new Usuario();
-        u2.setNome("Usuario Dois");
-        u2.setEmail("dois@email.com");
-        u2.setSenha(passwordEncoder.encode("SenhaForte2"));
-        u2.setAtivo(true);
+        Usuario usuario2 = new Usuario();
+        usuario2.setNome("Usuario Dois");
+        usuario2.setEmail("dois@email.com");
+        usuario2.setSenha(passwordEncoder.encode("SenhaForte2"));
+        usuario2.setAtivo(true);
 
-        usuarioRepositorio.save(u1);
-        usuarioRepositorio.save(u2);
+        usuarioRepositorio.save(usuario1);
+        usuarioRepositorio.save(usuario2);
 
         mockMvc.perform(get("/usuarios"))
                 .andExpect(status().isOk())
@@ -526,4 +524,29 @@ public class UsuarioControllerTest {
                         .content(json))
                 .andExpect(status().isUnauthorized());
     }
+
+    @Test
+    @WithMockUser
+    void deveConfirmarCadastroComTokenValido() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("confirmar@email.com");
+        usuario.setNome("Confirmar");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(false);
+        usuario = usuarioRepositorio.save(usuario);
+
+        TokenUsuario token = new TokenUsuario();
+        token.setUsuario(usuario);
+        token.setToken("token-confirmar");
+        token.setTipo(TipoToken.CONFIRMACAO_CADASTRO);
+        token.setUtilizado(false);
+        token.setDataExpiracao(LocalDateTime.now().plusHours(1));
+        tokenUsuarioRepository.save(token);
+
+        mockMvc.perform(get("/usuarios/confirmar")
+                        .param("token", "token-confirmar"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Cadastro confirmado com sucesso."));
+    }
+
 }
