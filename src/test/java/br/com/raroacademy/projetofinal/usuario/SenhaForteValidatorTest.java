@@ -45,4 +45,9 @@ class SenhaForteValidatorTest {
     void deveRetornarFalsoQuandoSenhaNaoTemMaiuscula() {
         assertFalse(validator.isValid("senha123", context));
     }
+
+    @Test
+    void deveRetornarFalsoQuandoSenhaNaoTemNumero() {
+        assertFalse(validator.isValid("SenhaForte", context));
+    }
 }
