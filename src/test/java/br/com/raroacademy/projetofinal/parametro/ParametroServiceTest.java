@@ -199,4 +199,21 @@ class ParametroServiceTest {
 
         assertDoesNotThrow(() -> parametroService.atualizarTaxaMediaDefeituosos(tipoId));
     }
+
+    @Test
+    void deveAtualizarTempoIgnorandoCaseDaRegiao() {
+        Parametro parametro = new Parametro();
+        TempoEnvioPorRegiao tempo = new TempoEnvioPorRegiao();
+        tempo.setRegiao("Sul");
+        tempo.setTempoEnvioDias(3);
+        tempo.setParametro(parametro);
+        parametro.setTemposEnvio(List.of(tempo));
+
+        when(parametroRepository.findByTipoEquipamentoId(1L)).thenReturn(Optional.of(parametro));
+        when(parametroRepository.save(any())).thenReturn(parametro);
+
+        parametroService.atualizarTempoEnvioPorRegiao(1L, "sul", 5);
+
+        assertEquals(4, tempo.getTempoEnvioDias());
+    }
 }
