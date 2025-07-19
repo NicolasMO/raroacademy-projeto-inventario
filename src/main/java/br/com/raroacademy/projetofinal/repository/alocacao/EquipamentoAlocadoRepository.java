@@ -18,7 +18,7 @@ public interface EquipamentoAlocadoRepository extends JpaRepository<EquipamentoA
 	@Query(value = "SELECT COUNT(*) AS totalPrevisto, " +
 		            "SUM(CASE WHEN devolvido = TRUE THEN 1 ELSE 0 END) AS totalEntregue, " +
 		            "SUM(CASE WHEN devolvido = FALSE THEN 1 ELSE 0 END) AS totalPendente " +
-		            "FROM alocacao_equipamento " +
+		            "FROM equipamento_alocado " +
 		            "WHERE data_devolucao_prevista BETWEEN :inicio AND :fim", 
 		    nativeQuery = true)
 	EquipamentoAlocadoResumoProjection buscarResumoGeral(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);

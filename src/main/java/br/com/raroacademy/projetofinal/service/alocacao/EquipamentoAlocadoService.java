@@ -2,18 +2,22 @@ package br.com.raroacademy.projetofinal.service.alocacao;
 
 import java.time.LocalDate;
 
-import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoConfirmacaoColaboradorDTO;
-import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.*;
-import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
-import br.com.raroacademy.projetofinal.exception.alocacao.equipamento.EquipamentoAlocadoNaoEncontradoException;
-import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoConfirmacaoColaboradorDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRecebimentoDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRelatorioDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoResumoProjection;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoDevolucaoDTO;
+import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
+import br.com.raroacademy.projetofinal.exception.alocacao.equipamento.EquipamentoAlocadoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.mapper.alocacao.MapeadorDeEquipamentosAlocados;
 import br.com.raroacademy.projetofinal.model.alocacao.EquipamentoAlocado;
+import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
 import br.com.raroacademy.projetofinal.service.alocacao.auxiliar.AuxiliarEquipamentoAlocadoService;
 import jakarta.transaction.Transactional;
 
@@ -77,7 +81,7 @@ public class EquipamentoAlocadoService {
 		EquipamentoAlocado equipamentoAlocado = equipamentoAlocadoRepository.findById(alocacaoId)
 				.orElseThrow(() -> new EquipamentoAlocadoNaoEncontradoException("Alocação não encontrada"));
 
-		equipamentoAlocado.setDataDevolucao(LocalDate.now());
+		equipamentoAlocado.setDataDevolucao(dto.dataDevolucao());
 		equipamentoAlocado.setStatusEquipamento(STATUS_EQUIPAMENTO.ENVIADO);
 		equipamentoAlocado.setObservacao(dto.observacao());
 

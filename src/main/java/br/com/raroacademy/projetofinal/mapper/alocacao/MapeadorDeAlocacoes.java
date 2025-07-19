@@ -54,8 +54,10 @@ public class MapeadorDeAlocacoes {
 		return new EquipamentoAlocado(
 		        equipamento,
 		        colaborador,
+		        dto.dataEntrega(),
 		        dto.dataEntregaPrevista(),
 		        dto.dataDevolucaoPrevista(),
+		        dto.dataDevolucao(),
 		        false,
 		        STATUS_EQUIPAMENTO.ENVIADO,
 		        "Registro gerado a partir da movimentação"

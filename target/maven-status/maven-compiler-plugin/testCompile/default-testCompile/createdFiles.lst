@@ -1,1 +1,12 @@
+br\com\raroacademy\projetofinal\equipamento\equipamento\TestMocksEquipamento.class
+br\com\raroacademy\projetofinal\equipamento\equipamento\EquipamentoTests.class
+br\com\raroacademy\projetofinal\equipamento\equipamento\EquipamentoTestsUnit.class
+br\com\raroacademy\projetofinal\equipamento\especificacoes\EspecificacaoTests.class
+br\com\raroacademy\projetofinal\equipamento\especificacoes\TestMocksEspecificacao.class
+br\com\raroacademy\projetofinal\equipamento\especificacoes\ComandosDeEspecificacao.class
+br\com\raroacademy\projetofinal\equipamento\tipoequipamento\ComandosDeTipoEquipamento.class
 br\com\raroacademy\projetofinal\ProjetofinalApplicationTests.class
+br\com\raroacademy\projetofinal\ConfiguracaoDeSegurancaTeste.class
+br\com\raroacademy\projetofinal\equipamento\tipoequipamento\TipoEquipamentoTests.class
+br\com\raroacademy\projetofinal\equipamento\equipamento\ComandosDeEquipamento.class
+br\com\raroacademy\projetofinal\equipamento\tipoequipamento\TestMocksTipoEquipamento.class
