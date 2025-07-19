@@ -30,7 +30,7 @@ public class TipoEquipamentoTests {
 
     @Test
     void deveCriarTipoEquipamento() {
-        var dto = new TipoEquipamentoRequisicaoDTO("notebook", 5, 10);
+        var dto = new TipoEquipamentoRequisicaoDTO("Grampeador", 5, 10);
 
         RestAssuredMockMvc
             .given()
@@ -40,12 +40,12 @@ public class TipoEquipamentoTests {
                 .post("/tipos-equipamentos")
             .then()
                 .statusCode(201)
-                .body("nome", equalTo("notebook"));
+                .body("nome", equalTo("Grampeador"));
     }
     
     @Test
     void naoDeveCadastrarTipoEquipamentoComNomeExistente() {
-        var dto = new TipoEquipamentoRequisicaoDTO("Celular", 5, 10);
+        var dto = new TipoEquipamentoRequisicaoDTO("Grampeador", 5, 10);
 
         RestAssuredMockMvc
             .given()
@@ -65,7 +65,7 @@ public class TipoEquipamentoTests {
             .then()
                 .statusCode(400)
                 .body("erro", equalTo("Tipo de equipamento duplicado"))
-                .body("detalhes[0]", equalTo("Celular")) ;
+                .body("detalhes[0]", equalTo("Grampeador")) ;
     }
     
     
@@ -83,7 +83,7 @@ public class TipoEquipamentoTests {
                 .extract()
                 .as(TipoEquipamentoRespostaDTO.class);
 
-        var dtoAtualizado = new TipoEquipamentoRequisicaoDTO("Notebook", 7, 15);
+        var dtoAtualizado = new TipoEquipamentoRequisicaoDTO("Grampeador", 7, 15);
 
         RestAssuredMockMvc
             .given()
@@ -93,7 +93,7 @@ public class TipoEquipamentoTests {
                 .put("/tipos-equipamentos/{id}", respostaCriacao.id().toString())
             .then()
                 .statusCode(201)
-                .body("nome", equalTo("Notebook"))
+                .body("nome", equalTo("Grampeador"))
                 .body("tempoConfiguracao", equalTo(7))
                 .body("estoqueMinimo", equalTo(15));
     }

@@ -80,7 +80,7 @@ public class EspecificacaoTests {
     
     @Test
     void deveBuscarEspecificacaoPorId() {
-        var dtoCriacao = new EspecificacaoRequisicaoDTO("Processador", "Intel i7");
+        var dtoCriacao = new EspecificacaoRequisicaoDTO("Memória RAM", "8 GB");
 
         var especificacaoCriada = RestAssuredMockMvc.given()
             .contentType("application/json")
@@ -98,8 +98,8 @@ public class EspecificacaoTests {
             .get("/especificacoes/{id}", especificacaoCriada.id().toString())
             .then()
             .statusCode(200)
-            .body("descricao", equalTo("Processador"))
-            .body("valor", equalTo("Intel i7"));
+            .body("descricao", equalTo("Memória RAM"))
+            .body("valor", equalTo("8 GB"));
     }
 
     @Test

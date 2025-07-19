@@ -54,8 +54,8 @@ public class ComandosDeEquipamento {
     }
     
     public EquipamentoRespostaDTO criarEquipamentoTeste(String numeroSerie) {
-        var tipoCriado = comandosDeTipoEquipamento.criarTipo(new TipoEquipamentoRequisicaoDTO("Notebook", 10, 50));
-        var especificacao = comandosDeEspecificacao.criarEspecificacao(new EspecificacaoRequisicaoDTO("Armazenamento", "256 GB"));
+        var tipoCriado = comandosDeTipoEquipamento.criarTipo(new TipoEquipamentoRequisicaoDTO("Grampeador", 10, 50));
+        var especificacao = comandosDeEspecificacao.criarEspecificacao(new EspecificacaoRequisicaoDTO("Quantidade de grampos", "500"));
 
         var dto = new EquipamentoRequisicaoDTO(
             numeroSerie,

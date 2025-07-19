@@ -46,7 +46,7 @@ public class EquipamentoTestsUnit {
 
 	@Test
 	void deveCriarEquipamento() {
-		var numeroSerie = comandosDeEquipamento.criarEquipamentoTeste("NUMSERdsdsIE123");
+		var numeroSerie = comandosDeEquipamento.criarEquipamentoTeste("NUMSERIE12345");
 
 		EquipamentoRespostaDTO resposta = equipamentoService.buscarPorNumeroSerie(numeroSerie.numeroSerie());
 
@@ -55,17 +55,17 @@ public class EquipamentoTestsUnit {
 		assertEquals("Modelo Inicial", resposta.modelo());
 		assertEquals("Marca Inicial", resposta.marca());
 		assertEquals(STATUS_EQUIPAMENTO.DISPONIVEL, resposta.status());
-		assertEquals("Notebook", resposta.tipoEquipamento());
+		assertEquals("Grampeador", resposta.tipoEquipamento());
 		assertEquals(1, resposta.especificacoes().size());
 	}
 
 	@Test
 	void naoDeveCadastrarEquipamentoComNumeroDeSerieDuplicado() {
 
-		var tipoCriado = comandosDeTipoEquipamento.criarTipo(new TipoEquipamentoRequisicaoDTO("Notebook", 10, 50));
+		var tipoCriado = comandosDeTipoEquipamento.criarTipo(new TipoEquipamentoRequisicaoDTO("Grampeador", 10, 50));
 
 		var especificacao1 = comandosDeEspecificacao
-				.criarEspecificacao(new EspecificacaoRequisicaoDTO("Armazenamento", "256 GB"));
+				.criarEspecificacao(new EspecificacaoRequisicaoDTO("Quantidade de Grampos", "500"));
 
 		var dto = new EquipamentoRequisicaoDTO("NUMSERIE123", "Modelo Teste", "Marca Teste", LocalDate.now(),
 				STATUS_EQUIPAMENTO.DISPONIVEL, tipoCriado.id(), List.of(especificacao1.id()));
