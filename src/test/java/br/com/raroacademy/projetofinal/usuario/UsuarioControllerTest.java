@@ -412,20 +412,20 @@ public class UsuarioControllerTest {
 
     @Test
     void deveListarMultiplosUsuarios() throws Exception {
-        Usuario usuario1 = new Usuario();
-        usuario1.setNome("Usuario Um");
-        usuario1.setEmail("um@email.com");
-        usuario1.setSenha(passwordEncoder.encode("SenhaForte1"));
-        usuario1.setAtivo(true);
+        Usuario u1 = new Usuario();
+        u1.setNome("Usuario Um");
+        u1.setEmail("um@email.com");
+        u1.setSenha(passwordEncoder.encode("SenhaForte1"));
+        u1.setAtivo(true);
 
-        Usuario usuario2 = new Usuario();
-        usuario2.setNome("Usuario Dois");
-        usuario2.setEmail("dois@email.com");
-        usuario2.setSenha(passwordEncoder.encode("SenhaForte2"));
-        usuario2.setAtivo(true);
+        Usuario u2 = new Usuario();
+        u2.setNome("Usuario Dois");
+        u2.setEmail("dois@email.com");
+        u2.setSenha(passwordEncoder.encode("SenhaForte2"));
+        u2.setAtivo(true);
 
-        usuarioRepositorio.save(usuario1);
-        usuarioRepositorio.save(usuario2);
+        usuarioRepositorio.save(u1);
+        usuarioRepositorio.save(u2);
 
         mockMvc.perform(get("/usuarios"))
                 .andExpect(status().isOk())
@@ -464,5 +464,10 @@ public class UsuarioControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void deveRetornarListaVaziaQuandoNaoHouverUsuarios() throws Exception {
+        mockMvc.perform(get("/usuarios")).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
     }
 }
