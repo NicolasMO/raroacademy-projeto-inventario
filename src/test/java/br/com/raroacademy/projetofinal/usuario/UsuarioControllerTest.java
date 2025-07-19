@@ -390,4 +390,23 @@ public class UsuarioControllerTest {
                         .content(json))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void deveCriarUsuarioComDadosValidos() throws Exception {
+        String json = """
+        {
+            "nome": "Novo Usuário",
+            "email": "novo@email.com",
+            "senha": "SenhaForte1"
+        }
+        """;
+
+        mockMvc.perform(post("/usuarios")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.email").value("novo@email.com"))
+                .andExpect(jsonPath("$.nome").value("Novo Usuário"));
+    }
 }
