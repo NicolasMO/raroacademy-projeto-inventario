@@ -73,4 +73,18 @@ public class AutenticacaoControllerTest {
 
         mockMvc.perform(post("/autenticacao/login").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(login))).andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void deveRetornar403QuandoUsuarioNaoConfirmado() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setNome("Joice");
+        usuario.setEmail("joice@email.com");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(false);
+        usuarioRepositorio.save(usuario);
+
+        LoginRequisicaoDTO login = new LoginRequisicaoDTO("joice@email.com", "SenhaForte1");
+
+        mockMvc.perform(post("/autenticacao/login").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(login))).andExpect(status().isForbidden());
+    }
 }
