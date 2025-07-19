@@ -440,4 +440,29 @@ public class UsuarioControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.erro").value("Token inválido"));
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar400AoAtualizarComDadosInvalidos() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("teste@email.com");
+        usuario.setNome("Teste");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuario = usuarioRepositorio.save(usuario);
+
+        String json = """
+            {
+                "nome": "",
+                "email": "emailinvalido",
+                "senha": "123"
+            }
+        """;
+
+        mockMvc.perform(put("/usuarios/" + usuario.getId())
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isBadRequest());
+    }
 }
