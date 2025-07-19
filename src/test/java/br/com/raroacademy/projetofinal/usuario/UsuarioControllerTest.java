@@ -319,4 +319,22 @@ public class UsuarioControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.erro").value("Token expirado ou já utilizado"));
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar404AoAtualizarUsuarioInexistente() throws Exception {
+        String json = """
+        {
+            "nome": "Novo Nome",
+            "email": "naoexiste@email.com",
+            "senha": "SenhaForte1"
+        }
+        """;
+
+        mockMvc.perform(put("/usuarios/999999")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isNotFound());
+    }
 }
