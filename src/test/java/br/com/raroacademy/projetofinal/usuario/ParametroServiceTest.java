@@ -107,4 +107,18 @@ class ParametroServiceTest {
 
         assertEquals(5, parametro.getTempoMedioConsumoEstoqueDias());
     }
+
+    @Test
+    void deveCriarNovoParametroSeNaoExistirParaAtualizarTempoConsumo() {
+        TipoEquipamento tipo = new TipoEquipamento();
+        tipo.setId(1L);
+
+        when(parametroRepositorio.findByTipoEquipamentoId(1L)).thenReturn(Optional.empty());
+        when(tipoEquipamentoRepository.findById(1L)).thenReturn(Optional.of(tipo));
+        when(parametroRepositorio.save(any())).thenAnswer(inv -> inv.getArgument(0));
+
+        parametroService.atualizarTempoConsumoEstoque(1L, 5);
+
+        verify(parametroRepositorio, atLeastOnce()).save(any(Parametro.class));
+    }
 }
