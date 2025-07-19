@@ -271,4 +271,28 @@ public class UsuarioControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.erro").value("Token inválido"));
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar400QuandoTokenJaUtilizado() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("usado@email.com");
+        usuario.setNome("Token Usado");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(false);
+        usuario = usuarioRepositorio.save(usuario);
+
+        TokenUsuario token = new TokenUsuario();
+        token.setUsuario(usuario);
+        token.setToken("token-usado");
+        token.setTipo(TipoToken.CONFIRMACAO_CADASTRO);
+        token.setUtilizado(true);
+        token.setDataExpiracao(LocalDateTime.now().plusHours(1));
+        tokenUsuarioRepository.save(token);
+
+        mockMvc.perform(get("/usuarios/confirmar")
+                        .param("token", "token-usado"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Token expirado ou já utilizado"));
+    }
 }
