@@ -29,4 +29,9 @@ class SenhaForteValidatorTest {
     void deveRetornarFalsoQuandoSenhaForNula() {
         assertFalse(validator.isValid(null, context));
     }
+
+    @Test
+    void deveRetornarFalsoQuandoSenhaForMuitoCurta() {
+        assertFalse(validator.isValid("Ab1", context));
+    }
 }
