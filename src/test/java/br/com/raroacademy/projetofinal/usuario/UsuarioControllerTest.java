@@ -144,4 +144,30 @@ public class UsuarioControllerTest {
                         .content(json))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    @WithMockUser
+    void deveAtualizarUsuarioComDadosValidos() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("atualizar@email.com");
+        usuario.setNome("Antigo");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuario = usuarioRepositorio.save(usuario);
+
+        String json = """
+        {
+            "nome": "Atualizado",
+            "email": "atualizar@email.com",
+            "senha": "SenhaForte1"
+        }
+        """;
+
+        mockMvc.perform(put("/usuarios/" + usuario.getId())
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nome").value("Atualizado"));
+    }
 }
