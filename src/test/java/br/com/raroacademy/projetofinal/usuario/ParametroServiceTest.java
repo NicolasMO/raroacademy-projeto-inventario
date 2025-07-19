@@ -1,9 +1,10 @@
-package br.com.raroacademy.projetofinal.usuario;
+package br.com.raroacademy.projetofinal.parametro;
 
 import br.com.raroacademy.projetofinal.dto.parametro.ParametroDTO;
 import br.com.raroacademy.projetofinal.dto.parametro.TempoEnvioRegiaoDTO;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.model.parametro.Parametro;
+import br.com.raroacademy.projetofinal.model.parametro.TempoEnvioPorRegiao;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.parametro.ParametroRepositorio;
 import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
@@ -16,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -44,5 +46,14 @@ class ParametroServiceTest {
         parametroService.criar(dto);
 
         verify(parametroRepositorio).save(any(Parametro.class));
+    }
+
+    @Test
+    void deveLancarExcecaoAoCriarParametroComTipoEquipamentoInexistente() {
+        ParametroDTO dto = new ParametroDTO(10, 20, 1.5, List.of(new TempoEnvioRegiaoDTO("Norte", 3)), 99L);
+
+        when(tipoEquipamentoRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(RuntimeException.class, () -> parametroService.criar(dto));
     }
 }
