@@ -378,4 +378,16 @@ public class UsuarioControllerTest {
                         .with(csrf()))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar400QuandoCamposRedefinirSenhaEstiveremInvalidos() throws Exception {
+        String json = "{}";
+
+        mockMvc.perform(post("/usuarios/redefinir-senha")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isBadRequest());
+    }
 }
