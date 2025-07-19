@@ -470,4 +470,15 @@ public class UsuarioControllerTest {
     void deveRetornarListaVaziaQuandoNaoHouverUsuarios() throws Exception {
         mockMvc.perform(get("/usuarios")).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
     }
+
+    @Test
+    void deveRetornar400QuandoEmailForInvalido() throws Exception {
+        UsuarioRequisicaoDTO dto = new UsuarioRequisicaoDTO("Ana", "email-invalido", "SenhaForte1");
+
+        mockMvc.perform(post("/usuarios")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(dto)))
+                .andExpect(status().isBadRequest());
+    }
 }
