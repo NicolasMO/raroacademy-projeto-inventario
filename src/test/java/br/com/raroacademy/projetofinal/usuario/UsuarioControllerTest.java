@@ -213,4 +213,20 @@ public class UsuarioControllerTest {
         mockMvc.perform(get("/usuarios/" + usuario.getId()))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    @WithMockUser
+    void deveBuscarUsuarioPorIdComSucesso() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("buscar@email.com");
+        usuario.setNome("Buscar Teste");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuario = usuarioRepositorio.save(usuario);
+
+        mockMvc.perform(get("/usuarios/" + usuario.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("buscar@email.com"))
+                .andExpect(jsonPath("$.nome").value("Buscar Teste"));
+    }
 }
