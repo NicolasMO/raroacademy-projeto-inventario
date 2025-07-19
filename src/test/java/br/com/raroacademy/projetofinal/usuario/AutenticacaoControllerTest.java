@@ -11,6 +11,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -49,9 +50,20 @@ public class AutenticacaoControllerTest {
 
         LoginRequisicaoDTO login = new LoginRequisicaoDTO("joice@email.com", "SenhaForte1");
 
-        mockMvc.perform(post("/autenticacao/login")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(login)))
-                .andExpect(status().isOk());
+        mockMvc.perform(post("/autenticacao/login").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(login))).andExpect(status().isOk());
+    }
+
+    @Test
+    void deveRetornar401QuandoSenhaEstiverIncorreta() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setNome("Joice");
+        usuario.setEmail("joice@email.com");
+        usuario.setSenha(passwordEncoder.encode("SenhaCorreta"));
+        usuario.setAtivo(true);
+        usuarioRepositorio.save(usuario);
+
+        LoginRequisicaoDTO login = new LoginRequisicaoDTO("joice@email.com", "SenhaErrada");
+
+        mockMvc.perform(post("/autenticacao/login").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(login))).andExpect(status().isUnauthorized());
     }
 }
