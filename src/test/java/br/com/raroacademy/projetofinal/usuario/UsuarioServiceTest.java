@@ -331,6 +331,29 @@ class UsuarioServiceTest {
 
         verify(usuarioRepositorio, never()).save(any());
     }
+
+    @Test
+    void deveLancarExcecaoQuandoTipoTokenInvalidoParaRedefinicao() {
+        Usuario usuario = new Usuario();
+        usuario.setSenha("senhaAntigaCriptografada");
+
+        TokenUsuario token = new TokenUsuario(
+                "token123",
+                LocalDateTime.now().plusHours(1),
+                TipoToken.CONFIRMACAO_CADASTRO,
+                usuario
+        );
+        token.setUtilizado(false);
+
+        when(tokenUsuarioRepository.findByToken("token123")).thenReturn(Optional.of(token));
+
+        assertThrows(RuntimeException.class, () -> {
+            usuarioService.redefinirSenha("token123", "NovaSenha123");
+        });
+
+        verify(usuarioRepositorio, never()).save(any());
+        verify(tokenUsuarioRepository, never()).save(any());
+    }
 }
 
 
