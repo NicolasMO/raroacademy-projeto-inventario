@@ -1,4 +1,25 @@
 package br.com.raroacademy.projetofinal.usuario;
 
-public class SenhaForteValidatorTest {
+import br.com.raroacademy.projetofinal.validation.usuario.SenhaForteValidator;
+import jakarta.validation.ConstraintValidatorContext;
+import org.junit.jupiter.api.BeforeEach;
+
+import static org.mockito.Mockito.*;
+
+class SenhaForteValidatorTest {
+
+    private SenhaForteValidator validator;
+    private ConstraintValidatorContext context;
+
+    @BeforeEach
+    void setUp() {
+        validator = new SenhaForteValidator();
+        context = mock(ConstraintValidatorContext.class);
+
+        ConstraintValidatorContext.ConstraintViolationBuilder builder =
+                mock(ConstraintValidatorContext.ConstraintViolationBuilder.class);
+
+        when(context.buildConstraintViolationWithTemplate(anyString())).thenReturn(builder);
+        when(builder.addConstraintViolation()).thenReturn(context);
+    }
 }
