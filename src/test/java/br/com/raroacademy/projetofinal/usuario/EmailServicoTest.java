@@ -1,6 +1,7 @@
 package br.com.raroacademy.projetofinal.usuario;
 
 import br.com.raroacademy.projetofinal.service.usuario.EmailServico;
+import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -40,6 +41,20 @@ class EmailServicoTest {
 
         assertThrows(RuntimeException.class, () -> {
             emailServico.enviarEmail("test@email.com", "Assunto", "<p>Corpo</p>");
+        });
+    }
+
+    @Test
+    void deveLancarRuntimeExceptionQuandoMensagemNaoPodeSerMontada() {
+        MimeMessage mimeMessage = mock(MimeMessage.class);
+        when(mailSender.createMimeMessage()).thenReturn(mimeMessage);
+
+        doAnswer(invocation -> {
+            throw new MessagingException("Simulando erro de email");
+        }).when(mailSender).send(any(MimeMessage.class));
+
+        assertThrows(RuntimeException.class, () -> {
+            emailServico.enviarEmail("erro@email.com", "Erro", "<p>fail</p>");
         });
     }
 }
