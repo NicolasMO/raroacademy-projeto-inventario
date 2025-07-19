@@ -20,6 +20,7 @@ public class TipoEquipamentoService {
 
 	public TipoEquipamentoRespostaDTO criar(TipoEquipamentoRequisicaoDTO dto) {
 		auxiliarTipoEquipamentoService.validarNomeDuplicado(dto.nome());
+		auxiliarTipoEquipamentoService.validarEstoque(dto.estoqueMinimo());
 
 		TipoEquipamento tipoEquipamento = new TipoEquipamento(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
 		auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
@@ -38,6 +39,7 @@ public class TipoEquipamentoService {
 	}
 
 	public TipoEquipamentoRespostaDTO atualizarTipoEquipamento(Long id, TipoEquipamentoRequisicaoDTO dto) {
+		auxiliarTipoEquipamentoService.validarEstoque(dto.estoqueMinimo());
 		TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
 		tipoEquipamento.atualizarDados(dto.nome(), dto.tempoConfiguracao(), dto.estoqueMinimo());
 		auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);
@@ -46,6 +48,7 @@ public class TipoEquipamentoService {
 	}
 
 	public TipoEquipamentoRespostaDTO atualizarEstoqueMinimo(Long id, AtualizarTipoEquipamentoEstoqueMinimoDTO dto) {
+		auxiliarTipoEquipamentoService.validarEstoque(dto.estoqueMinimo());
 		TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorId(id);
 		tipoEquipamento.setEstoqueMinimo(dto.estoqueMinimo());
 		auxiliarTipoEquipamentoService.salvarTipoEquipamento(tipoEquipamento);

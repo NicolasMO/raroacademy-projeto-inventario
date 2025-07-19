@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.equipamento;
+package br.com.raroacademy.projetofinal.equipamento.equipamento;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasItems;
@@ -100,116 +100,64 @@ public class EquipamentoTests {
 				.body("marca", equalTo("Samsung")).body("status", equalTo("DISPONIVEL"))
 				.body("tipoEquipamento", equalTo("Tablet")).body("especificacoes.size()", equalTo(1));
 	}
-	
+
 	@Test
 	void deveAtualizarEquipamento() {
-	    var tipoCriado = RestAssuredMockMvc.given()
-	        .contentType("application/json")
-	        .body(new TipoEquipamentoRequisicaoDTO("Notebook", 10, 50))
-	        .when().post("/tipos-equipamentos")
-	        .then().statusCode(201)
-	        .extract().as(TipoEquipamentoRespostaDTO.class);
+		var tipoCriado = RestAssuredMockMvc.given().contentType("application/json")
+				.body(new TipoEquipamentoRequisicaoDTO("Notebook", 10, 50)).when().post("/tipos-equipamentos").then()
+				.statusCode(201).extract().as(TipoEquipamentoRespostaDTO.class);
 
-	    var especificacaoCriada = RestAssuredMockMvc.given()
-	        .contentType("application/json")
-	        .body(new EspecificacaoRequisicaoDTO("Memória RAM", "8GB"))
-	        .when().post("/especificacoes")
-	        .then().statusCode(201)
-	        .extract().as(EspecificacaoRespostaDTO.class);
+		var especificacaoCriada = RestAssuredMockMvc.given().contentType("application/json")
+				.body(new EspecificacaoRequisicaoDTO("Memória RAM", "8GB")).when().post("/especificacoes").then()
+				.statusCode(201).extract().as(EspecificacaoRespostaDTO.class);
 
-	    var equipamentoCriadoDto = new EquipamentoRequisicaoDTO(
-	        "NUMSERIE456",
-	        "Modelo Inicial",
-	        "Marca Inicial",
-	        LocalDate.now(),
-	        STATUS_EQUIPAMENTO.DISPONIVEL,
-	        tipoCriado.id(),
-	        List.of(especificacaoCriada.id())
-	    );
+		var equipamentoCriadoDto = new EquipamentoRequisicaoDTO("NUMSERIE456", "Modelo Inicial", "Marca Inicial",
+				LocalDate.now(), STATUS_EQUIPAMENTO.DISPONIVEL, tipoCriado.id(), List.of(especificacaoCriada.id()));
 
-	    RestAssuredMockMvc.given()
-	        .contentType("application/json")
-	        .body(equipamentoCriadoDto)
-	        .when().post("/equipamentos")
-	        .then().statusCode(201);
+		RestAssuredMockMvc.given().contentType("application/json").body(equipamentoCriadoDto).when()
+				.post("/equipamentos").then().statusCode(201);
 
-	    var novoTipo = RestAssuredMockMvc.given()
-	        .contentType("application/json")
-	        .body(new TipoEquipamentoRequisicaoDTO("Desktop", 7, 30))
-	        .when().post("/tipos-equipamentos")
-	        .then().statusCode(201)
-	        .extract().as(TipoEquipamentoRespostaDTO.class);
+		var novoTipo = RestAssuredMockMvc.given().contentType("application/json")
+				.body(new TipoEquipamentoRequisicaoDTO("Desktop", 7, 30)).when().post("/tipos-equipamentos").then()
+				.statusCode(201).extract().as(TipoEquipamentoRespostaDTO.class);
 
-	    var novaEspecificacao = RestAssuredMockMvc.given()
-	        .contentType("application/json")
-	        .body(new EspecificacaoRequisicaoDTO("Armazenamento", "1TB"))
-	        .when().post("/especificacoes")
-	        .then().statusCode(201)
-	        .extract().as(EspecificacaoRespostaDTO.class);
+		var novaEspecificacao = RestAssuredMockMvc.given().contentType("application/json")
+				.body(new EspecificacaoRequisicaoDTO("Armazenamento", "1TB")).when().post("/especificacoes").then()
+				.statusCode(201).extract().as(EspecificacaoRespostaDTO.class);
 
-	    var equipamentoAtualizarDto = new EquipamentoAtualizarDTO(
-	        "Modelo Atualizado",
-	        "Marca Atualizada",
-	        novoTipo.id(),
-	        STATUS_EQUIPAMENTO.EM_MANUTENCAO,
-	        List.of(especificacaoCriada.id(), novaEspecificacao.id())
-	    );
+		var equipamentoAtualizarDto = new EquipamentoAtualizarDTO("Modelo Atualizado", "Marca Atualizada",
+				novoTipo.id(), STATUS_EQUIPAMENTO.EM_MANUTENCAO,
+				List.of(especificacaoCriada.id(), novaEspecificacao.id()));
 
-	    RestAssuredMockMvc.given()
-	        .contentType("application/json")
-	        .body(equipamentoAtualizarDto)
-	        .when().put("/equipamentos/{numeroSerie}", "NUMSERIE456")
-	        .then().statusCode(200)
-	        .body("numeroSerie", equalTo("NUMSERIE456"))
-	        .body("modelo", equalTo("Modelo Atualizado"))
-	        .body("marca", equalTo("Marca Atualizada"))
-	        .body("status", equalTo("EM_MANUTENCAO"))
-	        .body("tipoEquipamento", equalTo("Desktop"))
-	        .body("especificacoes.size()", equalTo(2))
-	        .body("especificacoes.descricao", hasItems("Memória RAM", "Armazenamento"))
-	        .body("especificacoes.valor", hasItems("8GB", "1TB"));
+		RestAssuredMockMvc.given().contentType("application/json").body(equipamentoAtualizarDto).when()
+				.put("/equipamentos/{numeroSerie}", "NUMSERIE456").then().statusCode(200)
+				.body("numeroSerie", equalTo("NUMSERIE456")).body("modelo", equalTo("Modelo Atualizado"))
+				.body("marca", equalTo("Marca Atualizada")).body("status", equalTo("EM_MANUTENCAO"))
+				.body("tipoEquipamento", equalTo("Desktop")).body("especificacoes.size()", equalTo(2))
+				.body("especificacoes.descricao", hasItems("Memória RAM", "Armazenamento"))
+				.body("especificacoes.valor", hasItems("8GB", "1TB"));
 	}
 
 	@Test
 	void deveDeletarEquipamento() {
-	    var tipoCriado = RestAssuredMockMvc.given()
-	        .contentType("application/json")
-	        .body(new TipoEquipamentoRequisicaoDTO("Monitor", 5, 10))
-	        .when().post("/tipos-equipamentos")
-	        .then().statusCode(201)
-	        .extract().as(TipoEquipamentoRespostaDTO.class);
+		var tipoCriado = RestAssuredMockMvc.given().contentType("application/json")
+				.body(new TipoEquipamentoRequisicaoDTO("Monitor", 5, 10)).when().post("/tipos-equipamentos").then()
+				.statusCode(201).extract().as(TipoEquipamentoRespostaDTO.class);
 
-	    var especificacaoCriada = RestAssuredMockMvc.given()
-	        .contentType("application/json")
-	        .body(new EspecificacaoRequisicaoDTO("Resolução", "1920x1080"))
-	        .when().post("/especificacoes")
-	        .then().statusCode(201)
-	        .extract().as(EspecificacaoRespostaDTO.class);
+		var especificacaoCriada = RestAssuredMockMvc.given().contentType("application/json")
+				.body(new EspecificacaoRequisicaoDTO("Resolução", "1920x1080")).when().post("/especificacoes").then()
+				.statusCode(201).extract().as(EspecificacaoRespostaDTO.class);
 
-	    var numeroSerie = "NUMSERIEDEL123";
-	    var equipamentoDto = new EquipamentoRequisicaoDTO(
-	        numeroSerie,
-	        "Modelo X",
-	        "Marca Y",
-	        LocalDate.now(),
-	        STATUS_EQUIPAMENTO.DISPONIVEL,
-	        tipoCriado.id(),
-	        List.of(especificacaoCriada.id())
-	    );
+		var numeroSerie = "NUMSERIEDEL123";
+		var equipamentoDto = new EquipamentoRequisicaoDTO(numeroSerie, "Modelo X", "Marca Y", LocalDate.now(),
+				STATUS_EQUIPAMENTO.DISPONIVEL, tipoCriado.id(), List.of(especificacaoCriada.id()));
 
-	    RestAssuredMockMvc.given()
-	        .contentType("application/json")
-	        .body(equipamentoDto)
-	        .when().post("/equipamentos")
-	        .then().statusCode(201);
+		RestAssuredMockMvc.given().contentType("application/json").body(equipamentoDto).when().post("/equipamentos")
+				.then().statusCode(201);
 
-	    RestAssuredMockMvc.given()
-	        .when().delete("/equipamentos/{numeroSerie}", numeroSerie)
-	        .then().statusCode(204);
+		RestAssuredMockMvc.given().when().delete("/equipamentos/{numeroSerie}", numeroSerie).then().statusCode(204);
 
-	    RestAssuredMockMvc.given()
-	        .when().get("/equipamentos/{numeroSerie}", numeroSerie)
-	        .then().statusCode(404);
+		RestAssuredMockMvc.given().when().get("/equipamentos/{numeroSerie}", numeroSerie).then().statusCode(404);
 	}
 
 }

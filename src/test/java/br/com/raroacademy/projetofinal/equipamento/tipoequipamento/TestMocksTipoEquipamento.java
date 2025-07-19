@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.equipamento;
+package br.com.raroacademy.projetofinal.equipamento.tipoequipamento;
 
 import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;

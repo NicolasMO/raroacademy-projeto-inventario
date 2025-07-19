@@ -1,4 +1,4 @@
-package br.com.raroacademy.projetofinal.equipamento;
+package br.com.raroacademy.projetofinal.equipamento.tipoequipamento;
 
 import static org.hamcrest.Matchers.equalTo;
 
