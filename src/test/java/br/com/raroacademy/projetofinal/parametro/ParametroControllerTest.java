@@ -99,4 +99,16 @@ public class ParametroControllerTest {
 
         mockMvc.perform(put("/parametros/" + id).with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dtoAtualizado))).andExpect(status().isOk());
     }
+
+    @Test
+    @WithMockUser
+    void deveDeletarParametro() throws Exception {
+        ParametroDTO dto = criarParametroDTO();
+        mockMvc.perform(post("/parametros").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isOk());
+
+        Long id = parametroRepositorio.findAll().get(0).getId();
+
+        mockMvc.perform(delete("/parametros/" + id).with(csrf())).andExpect(status().isOk());
+        mockMvc.perform(get("/parametros")).andExpect(jsonPath("$.length()").value(0));
+    }
 }
