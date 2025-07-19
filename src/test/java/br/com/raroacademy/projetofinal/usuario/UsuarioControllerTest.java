@@ -481,4 +481,11 @@ public class UsuarioControllerTest {
                         .content(objectMapper.writeValueAsString(dto)))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    @WithMockUser
+    void deveRetornar404AoBuscarUsuarioInexistente() throws Exception {
+        mockMvc.perform(get("/usuarios/999999"))
+                .andExpect(status().isNotFound());
+    }
 }
