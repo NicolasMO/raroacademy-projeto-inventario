@@ -87,4 +87,17 @@ INSERT INTO equipamento_pedidos_especificacoes (descricao, valor, equipamento_pe
 ('Tipo de Conector', 'P2', 20),
 ('Microfone Embutido', 'Sim', 20),
 ('Conector', 'HDMI', 21),
-('Tamanho Cabo', '1.5m', 21);
+('Tamanho Cabo', '1.5m', 21), ('Memória RAM', '16GB', 22), ('Armazenamento SSD', '512GB', 22), ('Processador', 'AMD Ryzen 5', 22), ('Sistema Operacional', 'Windows 10', 22),
+('Velocidade Impressão', '25ppm', 23), ('Conector', 'USB 3.0', 23),
+('Memória RAM', '32GB', 24), ('Armazenamento SSD', '1TB', 24), ('Processador', 'Intel i9', 24), ('Sistema Operacional', 'Windows 11', 24),
+('Tamanho Tela', '17 polegadas', 25), ('Resolução Tela', '2560x1440', 25), ('Tecnologia de Tela', 'OLED', 25), ('Frequência', '120Hz', 25),
+('Conector', 'HDMI', 26), ('Tamanho Cabo', '2m', 26),
+('Duração Bateria', '10h', 27), ('Compatibilidade', 'Android/iOS', 27), ('Bluetooth', '5.2', 27),
+('Memória RAM', '16GB', 28), ('Armazenamento SSD', '512GB', 28), ('Processador', 'Intel i7', 28),
+('Potência', '75W', 29), ('Conector', 'USB-C', 29),
+('Tipo de Conector', 'P3', 30), ('Microfone Embutido', 'Não', 30), ('Cor', 'Branco', 30),
+('Mouse', 'Wireless', 31), ('Bluetooth', '4.2', 31),
+('Velocidade Impressão', '30ppm', 32), ('Conector', 'USB 2.0', 32),
+('Memória RAM', '8GB', 33), ('Sistema Operacional', 'Linux', 33),
+('Tamanho Tela', '14 polegadas', 34), ('Tecnologia de Tela', 'TN', 34),
+('Conector', 'DisplayPort', 35), ('Tamanho Cabo', '1m', 35);

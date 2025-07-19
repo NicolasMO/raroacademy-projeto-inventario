@@ -39,7 +39,7 @@ public class AuxiliarEquipamentoAlocadoService {
 		equipamento.setStatus(dto.statusEquipamento());
 		auxiliarEquipamentoService.salvarEquipamento(equipamento);
 
-		equipamentoAlocado.atualizarRecebimento(dto.statusEquipamento(), dto.observacao());
+		equipamentoAlocado.atualizarRecebimento(dto.statusEquipamento(), dto.observacao(), dto.dataDevolucao());
 		equipamentoAlocadoRepository.save(equipamentoAlocado);
 	}
 

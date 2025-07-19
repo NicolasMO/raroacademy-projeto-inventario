@@ -27,17 +27,17 @@ public class EspecificacaoController {
 	@Autowired
 	private EspecificacaoService especificacaoService;
 
-	@GetMapping("/{id}")
-	public ResponseEntity<EspecificacaoRespostaDTO> buscarPorId(@PathVariable Long id) {
-		return ResponseEntity.ok(especificacaoService.buscarPorId(id));
-	}
-
 	@GetMapping
 	public ResponseEntity<Page<EspecificacaoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
 			@RequestParam(defaultValue = "10") int tamanho, Pageable paginacao) {
 		return ResponseEntity.ok(especificacaoService.listarTodos(paginacao));
 	}
-
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<EspecificacaoRespostaDTO> buscarPorId(@PathVariable Long id) {
+		return ResponseEntity.ok(especificacaoService.buscarPorId(id));
+	}
+	
     @PostMapping
     public ResponseEntity<EspecificacaoRespostaDTO> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
         EspecificacaoRespostaDTO criado = especificacaoService.criar(dto);
