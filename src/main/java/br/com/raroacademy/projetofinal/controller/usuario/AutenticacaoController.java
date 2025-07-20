@@ -23,9 +23,10 @@ public class AutenticacaoController {
     private final JwtService jwtService;
 
     public AutenticacaoController(
-            UsuarioRepository usuarioRepository,
-            PasswordEncoder passwordEncoder,
-            JwtService jwtService) {
+        UsuarioRepository usuarioRepository,
+        PasswordEncoder passwordEncoder,
+        JwtService jwtService
+    ) {
         this.usuarioRepository = usuarioRepository;
         this.codificadorSenha = passwordEncoder;
         this.jwtService = jwtService;

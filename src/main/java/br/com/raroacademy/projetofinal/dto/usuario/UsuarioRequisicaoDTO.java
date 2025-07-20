@@ -12,5 +12,4 @@ public record UsuarioRequisicaoDTO(
 
         @SenhaForte
         String senha
-
 ) {}

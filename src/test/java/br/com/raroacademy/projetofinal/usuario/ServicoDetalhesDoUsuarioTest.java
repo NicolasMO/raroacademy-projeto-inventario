@@ -46,8 +46,8 @@ class ServicoDetalhesDoUsuarioTest {
         when(usuarioRepository.findByEmail(emailInexistente)).thenReturn(Optional.empty());
 
         UsernameNotFoundException exception = assertThrows(
-                UsernameNotFoundException.class,
-                () -> servicoDetalhesDoUsuario.loadUserByUsername(emailInexistente)
+            UsernameNotFoundException.class,
+            () -> servicoDetalhesDoUsuario.loadUserByUsername(emailInexistente)
         );
 
         assertEquals("Usuário com e-mail '" + emailInexistente + "' não encontrado.", exception.getMessage());

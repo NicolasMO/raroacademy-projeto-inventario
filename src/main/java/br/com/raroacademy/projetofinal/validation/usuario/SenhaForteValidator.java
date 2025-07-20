@@ -14,28 +14,28 @@ public class SenhaForteValidator implements ConstraintValidator<SenhaForte, Stri
 
         if (senha.length() < 8) {
             contexto.buildConstraintViolationWithTemplate(
-                    "A senha deve ter no mínimo 8 caracteres."
+                "A senha deve ter no mínimo 8 caracteres."
             ).addConstraintViolation();
             senhaValida = false;
         }
 
         if (senha.length() > 255) {
             contexto.buildConstraintViolationWithTemplate(
-                    "A senha deve ter no máximo 255 caracteres."
+                "A senha deve ter no máximo 255 caracteres."
             ).addConstraintViolation();
             senhaValida = false;
         }
 
         if (!senha.matches(".*[A-Z].*")) {
             contexto.buildConstraintViolationWithTemplate(
-                    "A senha deve conter pelo menos uma letra maiúscula."
+                "A senha deve conter pelo menos uma letra maiúscula."
             ).addConstraintViolation();
             senhaValida = false;
         }
 
         if (!senha.matches(".*\\d.*")) {
             contexto.buildConstraintViolationWithTemplate(
-                    "A senha deve conter pelo menos um número."
+                "A senha deve conter pelo menos um número."
             ).addConstraintViolation();
             senhaValida = false;
         }

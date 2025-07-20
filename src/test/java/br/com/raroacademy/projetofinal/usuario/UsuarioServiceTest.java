@@ -82,9 +82,9 @@ class UsuarioServiceTest {
         usuarioService.solicitarRecuperacaoSenha("joice@email.com");
 
         verify(emailService).enviarEmail(
-                eq("joice@email.com"),
-                eq("Recupere sua senha"),
-                anyString()
+            eq("joice@email.com"),
+            eq("Recupere sua senha"),
+            anyString()
         );
     }
 
@@ -289,10 +289,7 @@ class UsuarioServiceTest {
     void deveLancarExcecaoQuandoTokenExpiradoAoConfirmarCadastro() {
         Usuario usuario = new Usuario();
         TokenUsuario token = new TokenUsuario(
-                "tokenExpirado",
-                LocalDateTime.now().minusHours(1),
-                TipoToken.CONFIRMACAO_CADASTRO,
-                usuario
+            "tokenExpirado", LocalDateTime.now().minusHours(1), TipoToken.CONFIRMACAO_CADASTRO, usuario
         );
         token.setUtilizado(false);
 
@@ -338,10 +335,7 @@ class UsuarioServiceTest {
         usuario.setSenha("senhaAntigaCriptografada");
 
         TokenUsuario token = new TokenUsuario(
-                "token123",
-                LocalDateTime.now().plusHours(1),
-                TipoToken.CONFIRMACAO_CADASTRO,
-                usuario
+            "token123", LocalDateTime.now().plusHours(1), TipoToken.CONFIRMACAO_CADASTRO, usuario
         );
         token.setUtilizado(false);
 
@@ -380,5 +374,3 @@ class UsuarioServiceTest {
         verify(emailService, never()).enviarEmail(any(), any(), any());
     }
 }
-
-
