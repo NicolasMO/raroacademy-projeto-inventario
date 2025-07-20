@@ -3,8 +3,8 @@ package br.com.raroacademy.projetofinal.controller.usuario;
 import br.com.raroacademy.projetofinal.dto.usuario.LoginRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.usuario.LoginRespostaDTO;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
 import br.com.raroacademy.projetofinal.security.JwtService;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -18,12 +18,12 @@ import java.util.Optional;
 @RequestMapping("/autenticacao")
 public class AutenticacaoController {
 
-    private final UsuarioRepositorio usuarioRepository;
+    private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder codificadorSenha;
     private final JwtService jwtService;
 
     public AutenticacaoController(
-            UsuarioRepositorio usuarioRepository,
+            UsuarioRepository usuarioRepository,
             PasswordEncoder passwordEncoder,
             JwtService jwtService) {
         this.usuarioRepository = usuarioRepository;

@@ -2,7 +2,7 @@ package br.com.raroacademy.projetofinal.usuario;
 
 import br.com.raroacademy.projetofinal.dto.usuario.LoginRequisicaoDTO;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,7 +25,7 @@ public class AutenticacaoControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    private UsuarioRepositorio usuarioRepositorio;
+    private UsuarioRepository usuarioRepository;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -35,7 +35,7 @@ public class AutenticacaoControllerTest {
 
     @BeforeEach
     void limparBanco() {
-        usuarioRepositorio.deleteAll();
+        usuarioRepository.deleteAll();
     }
 
     @Test
@@ -46,7 +46,7 @@ public class AutenticacaoControllerTest {
         usuario.setEmail("joice@email.com");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(true);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         LoginRequisicaoDTO login = new LoginRequisicaoDTO("joice@email.com", "SenhaForte1");
 
@@ -60,7 +60,7 @@ public class AutenticacaoControllerTest {
         usuario.setEmail("joice@email.com");
         usuario.setSenha(passwordEncoder.encode("SenhaCorreta"));
         usuario.setAtivo(true);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         LoginRequisicaoDTO login = new LoginRequisicaoDTO("joice@email.com", "SenhaErrada");
 
@@ -81,7 +81,7 @@ public class AutenticacaoControllerTest {
         usuario.setEmail("joice@email.com");
         usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
         usuario.setAtivo(false);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         LoginRequisicaoDTO login = new LoginRequisicaoDTO("joice@email.com", "SenhaForte1");
 

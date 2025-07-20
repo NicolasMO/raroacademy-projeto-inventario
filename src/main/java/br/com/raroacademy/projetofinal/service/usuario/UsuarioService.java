@@ -6,7 +6,7 @@ import br.com.raroacademy.projetofinal.exception.usuario.*;
 import br.com.raroacademy.projetofinal.model.usuario.TokenUsuario;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.usuario.TokenUsuarioRepository;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -16,28 +16,28 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
-public class UsuarioServico {
+public class UsuarioService {
 
-    private final UsuarioRepositorio usuarioRepositorio;
+    private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder codificador;
     private final TokenUsuarioRepository tokenUsuarioRepository;
-    private final EmailServico emailServico;
+    private final EmailService emailService;
 
     @Autowired
-    public UsuarioServico(
-            UsuarioRepositorio usuarioRepositorio,
+    public UsuarioService(
+            UsuarioRepository usuarioRepository,
             PasswordEncoder codificador,
             TokenUsuarioRepository tokenUsuarioRepository,
-            EmailServico emailServico
+            EmailService emailService
     ) {
-        this.usuarioRepositorio = usuarioRepositorio;
+        this.usuarioRepository = usuarioRepository;
         this.codificador = codificador;
         this.tokenUsuarioRepository = tokenUsuarioRepository;
-        this.emailServico = emailServico;
+        this.emailService = emailService;
     }
 
     public Usuario criarDTO(UsuarioRequisicaoDTO dto) {
-        if (usuarioRepositorio.findByEmail(dto.email()).isPresent()) {
+        if (usuarioRepository.findByEmail(dto.email()).isPresent()) {
             throw new EmailJaCadastradoException("Já existe um usuário com este e-mail.");
         }
 
@@ -47,7 +47,7 @@ public class UsuarioServico {
         usuario.setSenha(codificador.encode(dto.senha()));
         usuario.setAtivo(false);
 
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         TokenUsuario token = new TokenUsuario(
                 UUID.randomUUID().toString(),
@@ -70,7 +70,7 @@ public class UsuarioServico {
             </html>
         """, usuario.getNome(), link);
 
-        emailServico.enviarEmail(usuario.getEmail(), "Ative sua conta", corpo);
+        emailService.enviarEmail(usuario.getEmail(), "Ative sua conta", corpo);
 
         return usuario;
     }
@@ -88,7 +88,7 @@ public class UsuarioServico {
 
         Usuario usuario = tokenUsuario.getUsuario();
         usuario.setAtivo(true);
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         tokenUsuario.setUtilizado(true);
         tokenUsuarioRepository.save(tokenUsuario);
@@ -97,7 +97,7 @@ public class UsuarioServico {
     public void solicitarRecuperacaoSenha(String email) {
         String emailNormalizado = email.toLowerCase();
 
-        Usuario usuario = usuarioRepositorio.findByEmail(emailNormalizado).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário com este e-mail não foi encontrado."));
+        Usuario usuario = usuarioRepository.findByEmail(emailNormalizado).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário com este e-mail não foi encontrado."));
 
         TokenUsuario token = new TokenUsuario(
                 UUID.randomUUID().toString(),
@@ -119,7 +119,7 @@ public class UsuarioServico {
             </html>
         """, usuario.getNome(), token.getToken());
 
-        emailServico.enviarEmail(usuario.getEmail(), "Recupere sua senha", corpo);
+        emailService.enviarEmail(usuario.getEmail(), "Recupere sua senha", corpo);
     }
 
     public void redefinirSenha(String token, String novaSenha) {
@@ -140,33 +140,33 @@ public class UsuarioServico {
         }
 
         usuario.setSenha(codificador.encode(novaSenha));
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.save(usuario);
 
         tokenRecuperacao.setUtilizado(true);
         tokenUsuarioRepository.save(tokenRecuperacao);
     }
 
     public List<Usuario> listarTodos() {
-        return usuarioRepositorio.findAll();
+        return usuarioRepository.findAll();
     }
 
     public Usuario atualizar(Long id, UsuarioRequisicaoDTO dto) {
-        Usuario usuario = usuarioRepositorio.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
+        Usuario usuario = usuarioRepository.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
 
         usuario.setNome(dto.nome());
         usuario.setEmail(dto.email().toLowerCase());
         usuario.setSenha(codificador.encode(dto.senha()));
 
-        return usuarioRepositorio.save(usuario);
+        return usuarioRepository.save(usuario);
     }
 
     public void deletar(Long id) {
-        if (!usuarioRepositorio.existsById(id)) {
+        if (!usuarioRepository.existsById(id)) {
             throw new UsuarioNaoEncontradoException("Usuário não encontrado.");
         }
-        usuarioRepositorio.deleteById(id);
+        usuarioRepository.deleteById(id);
     }
     public Usuario buscarPorId(Long id) {
-        return usuarioRepositorio.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
+        return usuarioRepository.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
     }
 }

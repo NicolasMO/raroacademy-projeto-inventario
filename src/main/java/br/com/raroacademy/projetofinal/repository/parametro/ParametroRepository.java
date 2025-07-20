@@ -5,6 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
 
-public interface ParametroRepositorio extends JpaRepository<Parametro, Long> {
+public interface ParametroRepository extends JpaRepository<Parametro, Long> {
     Optional<Parametro> findByTipoEquipamentoId(Long tipoEquipamentoId);
 }

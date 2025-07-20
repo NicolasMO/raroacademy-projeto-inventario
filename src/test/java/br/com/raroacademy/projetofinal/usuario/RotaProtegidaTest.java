@@ -3,7 +3,7 @@ package br.com.raroacademy.projetofinal.usuario;
 import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
 import br.com.raroacademy.projetofinal.exception.usuario.TokenInvalidoException;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
 import br.com.raroacademy.projetofinal.security.JwtService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,7 +30,7 @@ class RotaProtegidaTest {
     private JwtService jwtService;
 
     @Autowired
-    private UsuarioRepositorio usuarioRepositorio;
+    private UsuarioRepository usuarioRepository;
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -43,8 +43,8 @@ class RotaProtegidaTest {
         usuario.setEmail("usuario@teste.com");
         usuario.setSenha("123456");
 
-        usuarioRepositorio.deleteAll();
-        usuarioRepositorio.save(usuario);
+        usuarioRepository.deleteAll();
+        usuarioRepository.save(usuario);
 
         tokenValido = jwtService.gerarToken(usuario.getEmail());
     }

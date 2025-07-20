@@ -6,9 +6,9 @@ import br.com.raroacademy.projetofinal.exception.usuario.*;
 import br.com.raroacademy.projetofinal.model.usuario.TokenUsuario;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.usuario.TokenUsuarioRepository;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
-import br.com.raroacademy.projetofinal.service.usuario.EmailServico;
-import br.com.raroacademy.projetofinal.service.usuario.UsuarioServico;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
+import br.com.raroacademy.projetofinal.service.usuario.EmailService;
+import br.com.raroacademy.projetofinal.service.usuario.UsuarioService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -29,26 +29,26 @@ import static org.mockito.Mockito.*;
 class UsuarioServiceTest {
 
     @Mock
-    private UsuarioRepositorio usuarioRepositorio;
+    private UsuarioRepository usuarioRepository;
 
     @Mock
     private TokenUsuarioRepository tokenUsuarioRepository;
 
     @Mock
-    private EmailServico emailServico;
+    private EmailService emailService;
 
     @Mock
     private PasswordEncoder codificador;
 
     @InjectMocks
-    private UsuarioServico usuarioService;
+    private UsuarioService usuarioService;
 
     @Test
     void deveLancarExcecaoQuandoEmailJaCadastrado() {
 
         var dto = new UsuarioRequisicaoDTO("João", "joao@email.com", "SenhaForte1");
 
-        when(usuarioRepositorio.findByEmail(dto.email())).thenReturn(Optional.of(new Usuario()));
+        when(usuarioRepository.findByEmail(dto.email())).thenReturn(Optional.of(new Usuario()));
 
         assertThrows(EmailJaCadastradoException.class, () -> {
             usuarioService.criarDTO(dto);
@@ -59,15 +59,15 @@ class UsuarioServiceTest {
     void deveCriarUsuarioComSucesso() {
         var dto = new UsuarioRequisicaoDTO("Joice", "novo@email.com", "SenhaForte1");
 
-        when(usuarioRepositorio.findByEmail(dto.email())).thenReturn(Optional.empty());
-        when(usuarioRepositorio.save(any(Usuario.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(usuarioRepository.findByEmail(dto.email())).thenReturn(Optional.empty());
+        when(usuarioRepository.save(any(Usuario.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         Usuario resultado = usuarioService.criarDTO(dto);
 
         assertEquals(dto.email(), resultado.getEmail());
         assertFalse(resultado.isAtivo());
         verify(tokenUsuarioRepository).save(any(TokenUsuario.class));
-        verify(emailServico).enviarEmail(eq(dto.email()), anyString(), contains("Confirmação de Cadastro"));
+        verify(emailService).enviarEmail(eq(dto.email()), anyString(), contains("Confirmação de Cadastro"));
     }
 
     @Test
@@ -77,11 +77,11 @@ class UsuarioServiceTest {
         usuario.setNome("Joice");
         usuario.setSenha("senhaCodificada");
 
-        when(usuarioRepositorio.findByEmail("joice@email.com")).thenReturn(Optional.of(usuario));
+        when(usuarioRepository.findByEmail("joice@email.com")).thenReturn(Optional.of(usuario));
 
         usuarioService.solicitarRecuperacaoSenha("joice@email.com");
 
-        verify(emailServico).enviarEmail(
+        verify(emailService).enviarEmail(
                 eq("joice@email.com"),
                 eq("Recupere sua senha"),
                 anyString()
@@ -102,7 +102,7 @@ class UsuarioServiceTest {
 
         assertTrue(usuario.isAtivo());
         assertTrue(token.isUtilizado());
-        verify(usuarioRepositorio).save(usuario);
+        verify(usuarioRepository).save(usuario);
         verify(tokenUsuarioRepository).save(token);
     }
 
@@ -122,7 +122,7 @@ class UsuarioServiceTest {
             usuarioService.redefinirSenha("token123", "NovaSenha123");
         });
 
-        verify(usuarioRepositorio, never()).save(any());
+        verify(usuarioRepository, never()).save(any());
         verify(tokenUsuarioRepository, never()).save(any());
     }
 
@@ -142,7 +142,7 @@ class UsuarioServiceTest {
 
         assertTrue(token.isUtilizado());
         assertEquals("novaSenhaCriptografada", usuario.getSenha());
-        verify(usuarioRepositorio).save(usuario);
+        verify(usuarioRepository).save(usuario);
         verify(tokenUsuarioRepository).save(token);
     }
 
@@ -154,14 +154,14 @@ class UsuarioServiceTest {
         Usuario usuario2 = new Usuario();
         usuario2.setNome("Maria");
 
-        when(usuarioRepositorio.findAll()).thenReturn(List.of(usuario1, usuario2));
+        when(usuarioRepository.findAll()).thenReturn(List.of(usuario1, usuario2));
 
         List<Usuario> resultado = usuarioService.listarTodos();
 
         assertEquals(2, resultado.size());
         assertEquals("João", resultado.get(0).getNome());
         assertEquals("Maria", resultado.get(1).getNome());
-        verify(usuarioRepositorio).findAll();
+        verify(usuarioRepository).findAll();
     }
 
     @Test
@@ -175,9 +175,9 @@ class UsuarioServiceTest {
 
         UsuarioRequisicaoDTO dto = new UsuarioRequisicaoDTO("Novo Nome", "novo@email.com", "NovaSenha123");
 
-        when(usuarioRepositorio.findById(id)).thenReturn(Optional.of(usuarioExistente));
+        when(usuarioRepository.findById(id)).thenReturn(Optional.of(usuarioExistente));
         when(codificador.encode(dto.senha())).thenReturn("novaSenhaCodificada");
-        when(usuarioRepositorio.save(any(Usuario.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(usuarioRepository.save(any(Usuario.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         Usuario atualizado = usuarioService.atualizar(id, dto);
 
@@ -185,32 +185,32 @@ class UsuarioServiceTest {
         assertEquals("novo@email.com", atualizado.getEmail());
         assertEquals("novaSenhaCodificada", atualizado.getSenha());
 
-        verify(usuarioRepositorio).findById(id);
-        verify(usuarioRepositorio).save(usuarioExistente);
+        verify(usuarioRepository).findById(id);
+        verify(usuarioRepository).save(usuarioExistente);
     }
 
     @Test
     void deveDeletarUsuarioComSucesso() {
         Long id = 1L;
 
-        when(usuarioRepositorio.existsById(id)).thenReturn(true);
+        when(usuarioRepository.existsById(id)).thenReturn(true);
 
         usuarioService.deletar(id);
 
-        verify(usuarioRepositorio).deleteById(id);
+        verify(usuarioRepository).deleteById(id);
     }
 
     @Test
     void deveLancarExcecaoAoDeletarUsuarioInexistente() {
         Long id = 999L;
 
-        when(usuarioRepositorio.existsById(id)).thenReturn(false);
+        when(usuarioRepository.existsById(id)).thenReturn(false);
 
         assertThrows(UsuarioNaoEncontradoException.class, () -> {
             usuarioService.deletar(id);
         });
 
-        verify(usuarioRepositorio, never()).deleteById(id);
+        verify(usuarioRepository, never()).deleteById(id);
     }
 
     @Test
@@ -219,7 +219,7 @@ class UsuarioServiceTest {
         Usuario usuario = new Usuario();
         usuario.setId(id);
 
-        when(usuarioRepositorio.findById(id)).thenReturn(Optional.of(usuario));
+        when(usuarioRepository.findById(id)).thenReturn(Optional.of(usuario));
 
         Usuario resultado = usuarioService.buscarPorId(id);
 
@@ -231,7 +231,7 @@ class UsuarioServiceTest {
     void deveLancarExcecaoQuandoUsuarioNaoEncontradoPorId() {
         Long id = 999L;
 
-        when(usuarioRepositorio.findById(id)).thenReturn(Optional.empty());
+        when(usuarioRepository.findById(id)).thenReturn(Optional.empty());
 
         assertThrows(UsuarioNaoEncontradoException.class, () -> {
             usuarioService.buscarPorId(id);
@@ -243,7 +243,7 @@ class UsuarioServiceTest {
         Long id = 999L;
         var dto = new UsuarioRequisicaoDTO("Nome", "email@email.com", "Senha123");
 
-        when(usuarioRepositorio.findById(id)).thenReturn(Optional.empty());
+        when(usuarioRepository.findById(id)).thenReturn(Optional.empty());
 
         assertThrows(UsuarioNaoEncontradoException.class, () -> {
             usuarioService.atualizar(id, dto);
@@ -302,7 +302,7 @@ class UsuarioServiceTest {
             usuarioService.confirmarCadastro("tokenExpirado");
         });
 
-        verify(usuarioRepositorio, never()).save(any());
+        verify(usuarioRepository, never()).save(any());
         verify(tokenUsuarioRepository, never()).save(any());
     }
 
@@ -318,7 +318,7 @@ class UsuarioServiceTest {
             usuarioService.confirmarCadastro("token123");
         });
 
-        verify(usuarioRepositorio, never()).save(any());
+        verify(usuarioRepository, never()).save(any());
     }
 
     @Test
@@ -329,7 +329,7 @@ class UsuarioServiceTest {
             usuarioService.confirmarCadastro("tokenInexistente");
         });
 
-        verify(usuarioRepositorio, never()).save(any());
+        verify(usuarioRepository, never()).save(any());
     }
 
     @Test
@@ -351,7 +351,7 @@ class UsuarioServiceTest {
             usuarioService.redefinirSenha("token123", "NovaSenha123");
         });
 
-        verify(usuarioRepositorio, never()).save(any());
+        verify(usuarioRepository, never()).save(any());
         verify(tokenUsuarioRepository, never()).save(any());
     }
 
@@ -365,8 +365,19 @@ class UsuarioServiceTest {
             usuarioService.redefinirSenha(tokenInvalido, "NovaSenha123");
         });
 
-        verify(usuarioRepositorio, never()).save(any());
+        verify(usuarioRepository, never()).save(any());
         verify(tokenUsuarioRepository, never()).save(any());
+    }
+
+    @Test
+    void deveLancarExcecaoAoSolicitarRecuperacaoSenhaDeEmailInexistente() {
+        when(usuarioRepository.findByEmail("inexistente@email.com")).thenReturn(Optional.empty());
+
+        assertThrows(UsuarioNaoEncontradoException.class, () -> {
+            usuarioService.solicitarRecuperacaoSenha("inexistente@email.com");
+        });
+
+        verify(emailService, never()).enviarEmail(any(), any(), any());
     }
 }
 

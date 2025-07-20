@@ -1,6 +1,6 @@
 package br.com.raroacademy.projetofinal.usuario;
 
-import br.com.raroacademy.projetofinal.service.usuario.EmailServico;
+import br.com.raroacademy.projetofinal.service.usuario.EmailService;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.junit.jupiter.api.Test;
@@ -14,20 +14,20 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class EmailServicoTest {
+class EmailServiceTest {
 
     @Mock
     private JavaMailSender mailSender;
 
     @InjectMocks
-    private EmailServico emailServico;
+    private EmailService emailService;
 
     @Test
     void deveEnviarEmailComSucesso() {
         MimeMessage mimeMessage = mock(MimeMessage.class);
         when(mailSender.createMimeMessage()).thenReturn(mimeMessage);
 
-        emailServico.enviarEmail("destinatario@email.com", "Assunto", "<h1>Corpo</h1>");
+        emailService.enviarEmail("destinatario@email.com", "Assunto", "<h1>Corpo</h1>");
 
         verify(mailSender).send(mimeMessage);
     }
@@ -40,7 +40,7 @@ class EmailServicoTest {
         doThrow(new RuntimeException("Erro simulado")).when(mailSender).send(any(MimeMessage.class));
 
         assertThrows(RuntimeException.class, () -> {
-            emailServico.enviarEmail("test@email.com", "Assunto", "<p>Corpo</p>");
+            emailService.enviarEmail("test@email.com", "Assunto", "<p>Corpo</p>");
         });
     }
 
@@ -54,7 +54,7 @@ class EmailServicoTest {
         }).when(mailSender).send(any(MimeMessage.class));
 
         assertThrows(RuntimeException.class, () -> {
-            emailServico.enviarEmail("erro@email.com", "Erro", "<p>fail</p>");
+            emailService.enviarEmail("erro@email.com", "Erro", "<p>fail</p>");
         });
     }
 }

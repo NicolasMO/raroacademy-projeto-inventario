@@ -2,7 +2,7 @@ package br.com.raroacademy.projetofinal.security;
 
 import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
 import br.com.raroacademy.projetofinal.exception.usuario.TokenInvalidoException;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,12 +19,12 @@ import java.util.List;
 public class FiltroAutenticacaoJwt implements Filter {
 
     private final JwtService jwtService;
-    private final UsuarioRepositorio usuarioRepositorio;
+    private final UsuarioRepository usuarioRepository;
     private final ObjectMapper objectMapper;
 
-    public FiltroAutenticacaoJwt(JwtService jwtService, UsuarioRepositorio usuarioRepositorio, ObjectMapper objectMapper) {
+    public FiltroAutenticacaoJwt(JwtService jwtService, UsuarioRepository usuarioRepository, ObjectMapper objectMapper) {
         this.jwtService = jwtService;
-        this.usuarioRepositorio = usuarioRepositorio;
+        this.usuarioRepository = usuarioRepository;
         this.objectMapper = objectMapper;
     }
 
@@ -42,7 +42,7 @@ public class FiltroAutenticacaoJwt implements Filter {
                 String email = jwtService.validarToken(jwt);
 
                 if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                    usuarioRepositorio.findByEmail(email).ifPresent(usuario -> {
+                    usuarioRepository.findByEmail(email).ifPresent(usuario -> {
                         UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                                 usuario.getEmail(),
                                 null,
