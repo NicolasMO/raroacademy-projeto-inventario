@@ -23,7 +23,6 @@ import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquip
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoConfirmarEquipamentoDTO;
 import br.com.raroacademy.projetofinal.equipamento.especificacoes.ComandosDeEspecificacao;
 import br.com.raroacademy.projetofinal.equipamento.tipoequipamento.ComandosDeTipoEquipamento;
-import br.com.raroacademy.projetofinal.repository.pedido.PedidoRepository;
 import br.com.raroacademy.projetofinal.service.pedido.PedidoService;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import jakarta.transaction.Transactional;
@@ -48,9 +47,6 @@ public class PedidoTests {
 	@Autowired
 	private PedidoService pedidoService;
 
-	@Autowired
-	private PedidoRepository pedidoRepository;
-
 	@BeforeEach
 	void setup() {
 		RestAssuredMockMvc.mockMvc(mockMvc);
@@ -64,18 +60,14 @@ public class PedidoTests {
 		comandosDeEspecificacao.criarEspecificacao(new EspecificacaoRequisicaoDTO("Corte afiado", "300"));
 		comandosDeEspecificacao.criarEspecificacao(new EspecificacaoRequisicaoDTO("Quantidade de Grampos", "500"));
 
-
 		var pedidoDto = comandosDePedido.criarPedidoComUmEquipamentoComPrevisao(LocalDate.of(2050, 1, 10));
 		var resposta = pedidoService.solicitarPedido(pedidoDto);
 		var equipamento = resposta.equipamentos().get(0);
 
-		var confirmacao = new PedidoConfirmarEquipamentoDTO(
-			equipamento.equipamentoId(),
-			"SERIE123456",
-			LocalDate.of(2050, 1, 20)
-		);
+		var confirmacao = new PedidoConfirmarEquipamentoDTO(equipamento.equipamentoId(), "SERIE123456",
+				LocalDate.of(2050, 1, 20));
 
-		pedidoService.confirmarEquipamento(confirmacao); 
+		pedidoService.confirmarEquipamento(confirmacao);
 	}
 
 	@Test
@@ -149,10 +141,9 @@ public class PedidoTests {
 
 	@Test
 	void deveListarEntreguesNoPeriodo() throws Exception {
-		mockMvc.perform(
-				get("/pedidos/entregues").param("inicio", "2050-01-01").param("fim", "2050-01-31")
-				.param("pagina", "0").param("tamanho", "10").accept(APPLICATION_JSON))
-				.andExpect(status().isOk()).andExpect(jsonPath("$.totalEquipamentosEntregues").value(1))
+		mockMvc.perform(get("/pedidos/entregues").param("inicio", "2050-01-01").param("fim", "2050-01-31")
+				.param("pagina", "0").param("tamanho", "10").accept(APPLICATION_JSON)).andExpect(status().isOk())
+				.andExpect(jsonPath("$.totalEquipamentosEntregues").value(1))
 				.andExpect(jsonPath("$.pedidos").isArray());
 	}
 

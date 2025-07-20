@@ -141,33 +141,32 @@ public class PedidoTestsUnit {
 	}
 
 	void deveListarPedidosEntreguesNoPeriodo() {
-	    LocalDate dataEntrega = LocalDate.of(2050, 1, 10);
-	    LocalDate inicio = LocalDate.of(2050, 1, 1);
-	    LocalDate fim = LocalDate.of(2050, 1, 31);
+		LocalDate dataEntrega = LocalDate.of(2050, 1, 10);
+		LocalDate inicio = LocalDate.of(2050, 1, 1);
+		LocalDate fim = LocalDate.of(2050, 1, 31);
 
-	    var pedidoDto = comandosDePedido.criarPedidoComUmEquipamentoComPrevisao(dataEntrega);
-	    var respostaPedido = pedidoService.solicitarPedido(pedidoDto);
-	    var equipamento = respostaPedido.equipamentos().get(0);
+		var pedidoDto = comandosDePedido.criarPedidoComUmEquipamentoComPrevisao(dataEntrega);
+		var respostaPedido = pedidoService.solicitarPedido(pedidoDto);
+		var equipamento = respostaPedido.equipamentos().get(0);
 
-	    var dtoConfirmacao = comandosDePedido.confirmarEntregaEquipamento(
-	        equipamento.equipamentoId(), "SERIE123456", dataEntrega
-	    );
+		var dtoConfirmacao = comandosDePedido.confirmarEntregaEquipamento(equipamento.equipamentoId(), "SERIE123456",
+				dataEntrega);
 
-	    pedidoService.confirmarEquipamento(dtoConfirmacao);
+		pedidoService.confirmarEquipamento(dtoConfirmacao);
 
-	    Pageable pageable = PageRequest.of(0, 10);
-	    var resultado = pedidoService.listarEquipamentosEntregues(inicio, fim, pageable);
+		Pageable pageable = PageRequest.of(0, 10);
+		var resultado = pedidoService.listarEquipamentosEntregues(inicio, fim, pageable);
 
-	    assertNotNull(resultado);
-	    assertEquals(1, resultado.totalEquipamentosEntregues());
-	    assertFalse(resultado.pedidos().isEmpty());
+		assertNotNull(resultado);
+		assertEquals(1, resultado.totalEquipamentosEntregues());
+		assertFalse(resultado.pedidos().isEmpty());
 
-	    var pedidoResposta = resultado.pedidos().get(0);
-	    var equipamentoResposta = pedidoResposta.equipamentos().get(0);
+		var pedidoResposta = resultado.pedidos().get(0);
+		var equipamentoResposta = pedidoResposta.equipamentos().get(0);
 
-	    assertEquals(equipamento.equipamentoId(), equipamentoResposta.equipamentoId());
-	    assertTrue(equipamentoResposta.entregue());
+		assertEquals(equipamento.equipamentoId(), equipamentoResposta.equipamentoId());
+		assertTrue(equipamentoResposta.entregue());
 
-	    assertEquals(0, resultado.paginaAtual());
+		assertEquals(0, resultado.paginaAtual());
 	}
 }

@@ -31,10 +31,9 @@ public class ComandosDeEquipamento {
 
 	@Autowired
 	private ComandosDeEspecificacao comandosDeEspecificacao;
-	
+
 	@Autowired
 	private EspecificacaoRepository especificacaoRepository;
-	
 
 	public EquipamentoRespostaDTO criarEquipamento(EquipamentoRequisicaoDTO dto) {
 		return equipamentoService.criar(dto);
@@ -64,34 +63,24 @@ public class ComandosDeEquipamento {
 
 		return equipamentoService.criar(dto);
 	}
-	
+
 	public EquipamentoRespostaDTO criarEquipamentoTeste(String numeroSerie, Long tipoEquipamentoId) {
-	    EspecificacaoRespostaDTO especificacao;
+		EspecificacaoRespostaDTO especificacao;
 
-	    try {
-	        Especificacao entidade = especificacaoRepository
-	            .findByDescricaoIgnoreCaseAndValorIgnoreCase("Quantidade de grampos", "500")
-	            .orElseThrow();
-	        
-	        especificacao = MapeadorDeEspecificacoes.paraEspecificacaoRespostaDTO(entidade);
-	    } catch (RuntimeException e) {
-	        especificacao = comandosDeEspecificacao.criarEspecificacao(
-	            new EspecificacaoRequisicaoDTO("Quantidade de grampos", "500")
-	        );
-	    }
+		try {
+			Especificacao entidade = especificacaoRepository
+					.findByDescricaoIgnoreCaseAndValorIgnoreCase("Quantidade de grampos", "500").orElseThrow();
 
-	    var dto = new EquipamentoRequisicaoDTO(
-	        numeroSerie,
-	        "Modelo Inicial",
-	        "Marca Inicial",
-	        LocalDate.now(),
-	        STATUS_EQUIPAMENTO.DISPONIVEL,
-	        tipoEquipamentoId,
-	        List.of(especificacao.id())
-	    );
+			especificacao = MapeadorDeEspecificacoes.paraEspecificacaoRespostaDTO(entidade);
+		} catch (RuntimeException e) {
+			especificacao = comandosDeEspecificacao
+					.criarEspecificacao(new EspecificacaoRequisicaoDTO("Quantidade de grampos", "500"));
+		}
 
-	    return equipamentoService.criar(dto);
+		var dto = new EquipamentoRequisicaoDTO(numeroSerie, "Modelo Inicial", "Marca Inicial", LocalDate.now(),
+				STATUS_EQUIPAMENTO.DISPONIVEL, tipoEquipamentoId, List.of(especificacao.id()));
+
+		return equipamentoService.criar(dto);
 	}
-
 
 }

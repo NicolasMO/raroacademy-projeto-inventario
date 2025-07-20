@@ -61,11 +61,8 @@ public class EstoqueTestsUnit {
 
 	@Test
 	void deveListarEstoqueDetalhadoComEquipamentos() {
-		EstoqueDetalhadoPaginaDTO resultado = estoqueService.obterEstoqueDetalhado(
-				"Grampeador",
-				List.of(STATUS_EQUIPAMENTO.DISPONIVEL),
-				PageRequest.of(0, 10)
-		);
+		EstoqueDetalhadoPaginaDTO resultado = estoqueService.obterEstoqueDetalhado("Grampeador",
+				List.of(STATUS_EQUIPAMENTO.DISPONIVEL), PageRequest.of(0, 10));
 
 		assertNotNull(resultado);
 		assertFalse(resultado.content().isEmpty());
