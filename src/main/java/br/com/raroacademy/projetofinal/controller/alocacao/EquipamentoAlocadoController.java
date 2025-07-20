@@ -24,7 +24,7 @@ import br.com.raroacademy.projetofinal.service.alocacao.EquipamentoAlocadoServic
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/alocacoes/equipamentos")
+@RequestMapping("/alocacao/equipamentos")
 public class EquipamentoAlocadoController {
 
 	@Autowired
