@@ -1,0 +1,1 @@
+ALTER TABLE equipamento_alocado DROP CONSTRAINT chk_data_entrega;

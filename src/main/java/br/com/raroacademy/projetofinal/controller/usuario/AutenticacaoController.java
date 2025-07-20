@@ -4,7 +4,8 @@ import br.com.raroacademy.projetofinal.config.usuario.ConfiguracaoSeguranca;
 import br.com.raroacademy.projetofinal.dto.usuario.LoginRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.usuario.LoginRespostaDTO;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
+import br.com.raroacademy.projetofinal.security.JwtService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -24,12 +25,17 @@ import java.util.Optional;
 @SecurityRequirement(name = ConfiguracaoSeguranca.SECURITY)
 public class AutenticacaoController {
 
-    private final UsuarioRepositorio usuarioRepository;
+    private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder codificadorSenha;
+    private final JwtService jwtService;
 
-    public AutenticacaoController(UsuarioRepositorio usuarioRepository, PasswordEncoder passwordEncoder) {
+    public AutenticacaoController(
+            UsuarioRepository usuarioRepository,
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService) {
         this.usuarioRepository = usuarioRepository;
         this.codificadorSenha = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/login")
@@ -37,7 +43,7 @@ public class AutenticacaoController {
     @ApiResponse(responseCode = "201", description = "Usuário logado com sucesso")
     @ApiResponse(responseCode = "400", description = "Usuário já logado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<LoginRespostaDTO> login(@RequestBody LoginRequisicaoDTO dadosLogin, HttpServletRequest request) throws ServletException {
+    public ResponseEntity<LoginRespostaDTO> login(@RequestBody LoginRequisicaoDTO dadosLogin) {
         Optional<Usuario> usuarioOptional = usuarioRepository.findByEmail(dadosLogin.email());
 
         if (usuarioOptional.isEmpty() || !codificadorSenha.matches(dadosLogin.senha(), usuarioOptional.get().getSenha())) {
@@ -50,17 +56,10 @@ public class AutenticacaoController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new LoginRespostaDTO("Conta ainda não confirmada."));
         }
 
-        if (request.getUserPrincipal() != null) {
-            return ResponseEntity.status(HttpStatus.CONFLICT)
-                    .body(new LoginRespostaDTO("Usuário já está autenticado."));
-        }
+        String tokenJwt = jwtService.gerarToken(usuario.getEmail());
 
-        request.getSession(true);
-        request.login(dadosLogin.email(), dadosLogin.senha());
-
-        return ResponseEntity.ok(new LoginRespostaDTO("Login realizado com sucesso"));
+        return ResponseEntity.ok(new LoginRespostaDTO(tokenJwt));
     }
-
 
     @PostMapping("/logout")
     @Operation(summary = "Realiza o logout", description = "Método para realizar o logout")

@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.dto.colaborador;
 
+import jakarta.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;
@@ -11,11 +12,14 @@ import java.sql.Date;
 public record ColaboradorAtualizacaoParcialDTO(
 
         @Pattern(regexp = "^[A-Za-zÀ-ÿ\\s]+$", message = "O nome deve conter apenas letras e espaços.")
+        @Size(max = 150, message = "O nome deve ter no máximo 150 caracteres.")
         @Schema(description = "Nome do colaborador a ser alterado")
         String nome,
+        @Email(message = "Formato de e-mail inválido.")
         @Email
         @Schema(description = "E-mail do colaborador a ser alterado")
         String email,
+        @CPF(message = "CPF inválido. Insira o CPF valido e sem pontuação.")
         @CPF(message = "CPF inválido. Insira o CPF valido e sem pontuação,")
         @Schema(description = "CPF do colaborador a ser alterado")
         String cpf,

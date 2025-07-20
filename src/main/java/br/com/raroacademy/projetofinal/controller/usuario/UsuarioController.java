@@ -3,7 +3,7 @@ package br.com.raroacademy.projetofinal.controller.usuario;
 import br.com.raroacademy.projetofinal.config.usuario.ConfiguracaoSeguranca;
 import br.com.raroacademy.projetofinal.dto.usuario.*;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
-import br.com.raroacademy.projetofinal.service.usuario.UsuarioServico;
+import br.com.raroacademy.projetofinal.service.usuario.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -22,11 +22,11 @@ import java.util.stream.Collectors;
 @SecurityRequirement(name = ConfiguracaoSeguranca.SECURITY)
 public class UsuarioController {
 
-    private final UsuarioServico usuarioServico;
+    private final UsuarioService usuarioService;
 
     @Autowired
-    public UsuarioController(UsuarioServico usuarioServico) {
-        this.usuarioServico = usuarioServico;
+    public UsuarioController(UsuarioService usuarioService) {
+        this.usuarioService = usuarioService;
     }
 
     @PostMapping
@@ -35,7 +35,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "400", description = "Usuário já cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<UsuarioRespostaDTO> criar(@Valid @RequestBody UsuarioRequisicaoDTO dto) {
-        Usuario novoUsuario = usuarioServico.criarDTO(dto);
+        Usuario novoUsuario = usuarioService.criarDTO(dto);
         UsuarioRespostaDTO resposta = new UsuarioRespostaDTO(novoUsuario);
         return ResponseEntity.created(URI.create("/usuarios/" + novoUsuario.getId())).body(resposta);
     }
@@ -46,7 +46,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "400", description = "Link já utilizado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> confirmarCadastro(@RequestParam String token) {
-        usuarioServico.confirmarCadastro(token);
+        usuarioService.confirmarCadastro(token);
         return ResponseEntity.ok("Cadastro confirmado com sucesso.");
     }
 
@@ -56,7 +56,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "400", description = "E-mail não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> esqueciSenha(@Valid @RequestBody EsqueciSenhaRequisicaoDTO dto) {
-        usuarioServico.solicitarRecuperacaoSenha(dto.email());
+        usuarioService.solicitarRecuperacaoSenha(dto.email());
         return ResponseEntity.ok("E-mail de recuperação enviado com sucesso.");
     }
 
@@ -66,7 +66,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "400", description = "Solicitação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> redefinirSenha(@Valid @RequestBody RedefinirSenhaDTO dto) {
-        usuarioServico.redefinirSenha(dto.token(), dto.novaSenha());
+        usuarioService.redefinirSenha(dto.token(), dto.novaSenha());
         return ResponseEntity.ok("Senha redefinida com sucesso.");
     }
 
@@ -76,7 +76,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "400", description = "Tabela não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<List<UsuarioRespostaDTO>> listarTodos() {
-        List<UsuarioRespostaDTO> usuarios = usuarioServico.listarTodos().stream().map(UsuarioRespostaDTO::new).collect(Collectors.toList());
+        List<UsuarioRespostaDTO> usuarios = usuarioService.listarTodos().stream().map(UsuarioRespostaDTO::new).collect(Collectors.toList());
 
         return ResponseEntity.ok(usuarios);
     }
@@ -87,7 +87,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "400", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<UsuarioRespostaDTO> buscarPorId(@PathVariable Long id) {
-        Usuario usuario = usuarioServico.buscarPorId(id);
+        Usuario usuario = usuarioService.buscarPorId(id);
         return ResponseEntity.ok(new UsuarioRespostaDTO(usuario));
     }
 
@@ -97,7 +97,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "400", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<UsuarioRespostaDTO> atualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequisicaoDTO dto) {
-        Usuario atualizado = usuarioServico.atualizar(id, dto);
+        Usuario atualizado = usuarioService.atualizar(id, dto);
         return ResponseEntity.ok(new UsuarioRespostaDTO(atualizado));
     }
 
@@ -107,7 +107,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "400", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> deletar(@PathVariable Long id) {
-        usuarioServico.deletar(id);
+        usuarioService.deletar(id);
         return ResponseEntity.ok("Usuário excluído com sucesso.");
     }
 

@@ -12,10 +12,17 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/alocacao")
@@ -33,11 +40,10 @@ public class AlocacaoController {
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<AlocacaoRespostaDTO>> listarPaginado(
             @RequestParam(defaultValue = "0") int pagina,
-            @RequestParam(defaultValue = "10") int tamanho
+            @RequestParam(defaultValue = "10") int tamanho,
+            Pageable paginacao
     ) {
-        Pageable paginacao = PageRequest.of(pagina, tamanho);
-        Page<AlocacaoRespostaDTO> paginaResultado = alocacaoService.listarTodas(paginacao);
-        return ResponseEntity.ok(paginaResultado);
+        return ResponseEntity.ok(alocacaoService.listarTodas(paginacao));
     }
 
     @GetMapping("/{id}")
@@ -54,9 +60,8 @@ public class AlocacaoController {
     @ApiResponse(responseCode = "201", description = "Movimentação criada com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamento já associado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> cadastrarPorColaboradorId(@Valid @RequestBody AlocacaoRequisicaoDTO dto) {
-        alocacaoService.cadastraPorColaboradorID(dto);
-        return ResponseEntity.ok("Movimentação cadastrada com sucesso");
+    public ResponseEntity<AlocacaoRespostaDTO> cadastrar(@Valid @RequestBody AlocacaoRequisicaoDTO dto) {
+        return ResponseEntity.ok(alocacaoService.cadastrar(dto));
     }
 
     @PutMapping("/{id}/data-envio")
@@ -64,9 +69,9 @@ public class AlocacaoController {
     @ApiResponse(responseCode = "200", description = "Movimentação alterada com sucesso")
     @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> atualizarDataEnvio(@PathVariable Long id, @Valid @RequestBody AlocacaoAtualizarDatasDTO dto) {
-        alocacaoService.atualizaDataEnvio(id, dto);
-        return ResponseEntity.ok("Data de envio alterada com sucesso");
+    public ResponseEntity<AlocacaoRespostaDTO> atualizarDataEnvio(@PathVariable Long id, @Valid @RequestBody AlocacaoAtualizarDatasDTO dto) {
+
+        return ResponseEntity.ok(alocacaoService.atualizaDataEnvio(id, dto));
     }
 
     @PutMapping("/{id}/data-entrega")
@@ -74,9 +79,8 @@ public class AlocacaoController {
     @ApiResponse(responseCode = "200", description = "Movimentação alterada com sucesso")
     @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> atualizarDataEntrega(@PathVariable Long id, @Valid @RequestBody AlocacaoAtualizarDatasDTO dto) {
-        alocacaoService.atualizaDataEntrega(id, dto);
-        return ResponseEntity.ok("Data de entrega alterada com sucesso");
+    public ResponseEntity<AlocacaoRespostaDTO> atualizarDataEntrega(@PathVariable Long id, @Valid @RequestBody AlocacaoAtualizarDatasDTO dto) {
+        return ResponseEntity.ok(alocacaoService.atualizaDataEntrega(id, dto));
     }
 
     @PutMapping("/{id}/data-devolucao")
@@ -84,9 +88,8 @@ public class AlocacaoController {
     @ApiResponse(responseCode = "200", description = "Movimentação alterada com sucesso")
     @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> atualizarDataDevolucao(@PathVariable Long id, @Valid @RequestBody AlocacaoAtualizarDatasDTO dto) {
-        alocacaoService.atualizaDataDevolucao(id, dto);
-        return ResponseEntity.ok("Data de devolução alterada com sucesso");
+    public ResponseEntity<AlocacaoRespostaDTO> atualizarDataDevolucao(@PathVariable Long id, @Valid @RequestBody AlocacaoAtualizarDatasDTO dto) {
+        return ResponseEntity.ok(alocacaoService.atualizaDataDevolucao(id, dto));
     }
 
     @DeleteMapping("/{id}")
@@ -96,6 +99,6 @@ public class AlocacaoController {
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> deletar(@PathVariable Long id) {
         alocacaoService.deletar(id);
-        return ResponseEntity.ok("Movimentação excluída com sucesso");
+        return ResponseEntity.ok("Alocação excluída com sucesso");
     }
 }

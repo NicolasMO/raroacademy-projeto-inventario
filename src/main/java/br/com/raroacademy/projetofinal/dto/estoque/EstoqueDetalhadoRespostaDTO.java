@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRespostaDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "DTO da resposta dos detalhes do estoque de um tipo de equipamento")

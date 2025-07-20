@@ -14,9 +14,6 @@ public record PedidoRequisicaoDTO(
 		@Schema(description = "Data em que a solicitação foi feita")
 	    LocalDate dataSolicitacao,
 
-		@Schema(description = "Data de previsão da entrega do pedido")
-	    LocalDate dataPrevisaoEntrega,
-
 	    @NotNull(message = "A lista de equipamentos é obrigatória")
 	    @Size(min = 1, message = "A entrega deve conter ao menos um equipamento")
 		@Schema(description = "Lista de equipamentos solicitados")

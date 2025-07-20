@@ -1,140 +1,77 @@
 package br.com.raroacademy.projetofinal.service.alocacao;
 
-import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
-import br.com.raroacademy.projetofinal.dto.equipamento.EquipamentoAtualizarDTO;
-import br.com.raroacademy.projetofinal.dto.alocacao.*;
-import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
-import br.com.raroacademy.projetofinal.exception.equipamento.EquipamentoNaoEncontradoException;
-import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
-import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
-import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
-import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
-import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
-import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
-import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
-import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoAtualizarDatasDTO;
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoRespostaDTO;
+import br.com.raroacademy.projetofinal.mapper.alocacao.MapeadorDeAlocacoes;
+import br.com.raroacademy.projetofinal.model.alocacao.Alocacao;
+import br.com.raroacademy.projetofinal.model.alocacao.EquipamentoAlocado;
+import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
+import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
+import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
+import br.com.raroacademy.projetofinal.service.alocacao.auxiliar.AuxiliarAlocacaoService;
 
 @Service
 public class AlocacaoService {
 
-    @Autowired
-    private AlocacaoRepository alocacaoRepository;
+    private final AuxiliarAlocacaoService auxiliarAlocacaoService;
 
-    @Autowired
-    private EquipamentoRepository equipamentoRepository;
+    private final EquipamentoAlocadoRepository equipamentoAlocadoRepository;
 
-    @Autowired
-    private ColaboradorRepository colaboradorRepository;
-
-    @Autowired
-    private EquipamentoService equipamentoService;
-
-    public void cadastraPorColaboradorID(AlocacaoRequisicaoDTO dto) {
-
-        if(!colaboradorRepository.existsById(dto.colaboradorId())) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado");
-        }
-
-        Equipamento equipamento = equipamentoRepository.findById(dto.numeroSerie())
-                .orElseThrow(() -> new EquipamentoNaoEncontradoException("Equipamento não encontrado"));
-
-        Colaborador colaborador = colaboradorRepository.findById(dto.colaboradorId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Colaborador não encontrado"));
-
-        EquipamentoAtualizarDTO atualizarDTO = new EquipamentoAtualizarDTO(
-                equipamento.getModelo(),
-                equipamento.getMarca(),
-                equipamento.getTipoEquipamento().getId(),
-                equipamento.getEspecificacoes().stream().map(Especificacao::getId).toList()
-        );
-
-        equipamentoService.atualizar(equipamento.getNumeroSerie(), atualizarDTO, STATUS_EQUIPAMENTO.ALOCADO);
-
-        Alocacao alocacao = new Alocacao(
-                equipamento,
-                colaborador,
-                null,
-                null,
-                dto.dataEntregaPrevista(),
-                null,
-                dto.dataDevolucaoPrevista()
-        );
-
-        alocacaoRepository.save(alocacao);
+    public AlocacaoService(
+            AuxiliarAlocacaoService auxiliarAlocacaoService,
+            EquipamentoAlocadoRepository equipamentoAlocadoRepository) {
+        this.auxiliarAlocacaoService = auxiliarAlocacaoService;
+        this.equipamentoAlocadoRepository = equipamentoAlocadoRepository;
     }
 
-    public void atualizaDataEnvio(Long id, @Valid AlocacaoAtualizarDatasDTO dto) {
-        Alocacao alocacao = alocacaoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada"));
 
-        alocacao.setDataEnvio(dto.data());
-
-        alocacaoRepository.save(alocacao);
+    public AlocacaoRespostaDTO cadastrar(AlocacaoRequisicaoDTO dto) {
+        Equipamento equipamento = auxiliarAlocacaoService.buscarEquipamentoValido(dto.numeroSerie());
+        Colaborador colaborador = auxiliarAlocacaoService.buscarColaborador(dto);
+        
+        Alocacao alocacao = MapeadorDeAlocacoes.paraEntidadeAlocacao(dto, equipamento, colaborador);
+        auxiliarAlocacaoService.processarAlocacaoComAtualizacoes(alocacao, equipamento);
+        
+        EquipamentoAlocado equipamentoAlocado = MapeadorDeAlocacoes.paraEntidadeEquipamentoAlocado(dto, equipamento, colaborador);
+        equipamentoAlocadoRepository.save(equipamentoAlocado);
+        
+        return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
-    public void atualizaDataEntrega(Long id, AlocacaoAtualizarDatasDTO dto) {
-        Alocacao alocacao = alocacaoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada"));
-
-        alocacao.setDataEntrega(dto.data());
-
-        alocacaoRepository.save(alocacao);
+    public AlocacaoRespostaDTO atualizaDataEnvio(Long id, AlocacaoAtualizarDatasDTO dto) {
+    	Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataEnvio);
+        auxiliarAlocacaoService.salvarAlocacao(alocacao);      
+        return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
-    public void atualizaDataDevolucao(Long id, AlocacaoAtualizarDatasDTO dto) {
-        Alocacao alocacao = alocacaoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada"));
+    public AlocacaoRespostaDTO atualizaDataEntrega(Long id, AlocacaoAtualizarDatasDTO dto) {
+    	Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataEntrega);
+    	auxiliarAlocacaoService.salvarAlocacao(alocacao);   	
+    	return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
+    }
 
-        alocacao.setDataDevolucao(dto.data());
-
-        alocacaoRepository.save(alocacao);
+    public AlocacaoRespostaDTO atualizaDataDevolucao(Long id, AlocacaoAtualizarDatasDTO dto) {
+    	Alocacao alocacao = auxiliarAlocacaoService.validarEAtualizarData(id, dto.data(), Alocacao::setDataDevolucao);
+        auxiliarAlocacaoService.salvarAlocacao(alocacao);      
+        return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(alocacao);
     }
 
     public Page<AlocacaoRespostaDTO> listarTodas(Pageable paginacao) {
-        return alocacaoRepository.findAll(paginacao)
-                .map(mov -> new AlocacaoRespostaDTO(
-                        mov.getId(),
-                        mov.getEquipamento().getNumeroSerie(),
-                        mov.getColaborador().getId(),
-                        mov.getDataEnvio(),
-                        mov.getDataEntrega(),
-                        mov.getDataEntregaPrevista(),
-                        mov.getDataDevolucao(),
-                        mov.getDataDevolucaoPrevista()
-                ));
+        return auxiliarAlocacaoService.listarTodos(paginacao);
     }
 
     public AlocacaoRespostaDTO buscarPorId(Long id) {
-        Alocacao alocacao = buscaAlocacaoPorId(id);
-
-        return new AlocacaoRespostaDTO(
-                alocacao.getId(),
-                alocacao.getEquipamento().getNumeroSerie(),
-                alocacao.getColaborador().getId(),
-                alocacao.getDataEnvio(),
-                alocacao.getDataEntrega(),
-                alocacao.getDataEntregaPrevista(),
-                alocacao.getDataDevolucao(),
-                alocacao.getDataDevolucaoPrevista()
-        );
-    }
-
-    public Alocacao buscaAlocacaoPorId(Long id) {
-        return alocacaoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada"));
+        return MapeadorDeAlocacoes.paraAlocacaoRespostaDTO(auxiliarAlocacaoService.buscaAlocacaoPorId(id));
     }
 
     public void deletar(Long id) {
-        if(!alocacaoRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Alocação não encontrada");
-        }
-        alocacaoRepository.deleteById(id);
+        auxiliarAlocacaoService.deletarAlocacao(id);
     }
+
 }
