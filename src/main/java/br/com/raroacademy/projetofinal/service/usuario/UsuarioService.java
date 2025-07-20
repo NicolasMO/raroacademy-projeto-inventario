@@ -25,10 +25,10 @@ public class UsuarioService {
 
     @Autowired
     public UsuarioService(
-            UsuarioRepository usuarioRepository,
-            PasswordEncoder codificador,
-            TokenUsuarioRepository tokenUsuarioRepository,
-            EmailService emailService
+        UsuarioRepository usuarioRepository,
+        PasswordEncoder codificador,
+        TokenUsuarioRepository tokenUsuarioRepository,
+        EmailService emailService
     ) {
         this.usuarioRepository = usuarioRepository;
         this.codificador = codificador;
@@ -50,10 +50,10 @@ public class UsuarioService {
         usuarioRepository.save(usuario);
 
         TokenUsuario token = new TokenUsuario(
-                UUID.randomUUID().toString(),
-                LocalDateTime.now().plusHours(2),
-                TipoToken.CONFIRMACAO_CADASTRO,
-                usuario
+            UUID.randomUUID().toString(),
+            LocalDateTime.now().plusHours(2),
+            TipoToken.CONFIRMACAO_CADASTRO,
+            usuario
         );
         tokenUsuarioRepository.save(token);
 
@@ -100,10 +100,10 @@ public class UsuarioService {
         Usuario usuario = usuarioRepository.findByEmail(emailNormalizado).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário com este e-mail não foi encontrado."));
 
         TokenUsuario token = new TokenUsuario(
-                UUID.randomUUID().toString(),
-                LocalDateTime.now().plusHours(2),
-                TipoToken.RECUPERACAO_SENHA,
-                usuario
+            UUID.randomUUID().toString(),
+            LocalDateTime.now().plusHours(2),
+            TipoToken.RECUPERACAO_SENHA,
+            usuario
         );
         tokenUsuarioRepository.save(token);
 

@@ -31,8 +31,6 @@ public class ParametroService {
     @Autowired
     private EquipamentoRepository equipamentoRepository;
 
-
-
     @Transactional
     public void criar(ParametroDTO dto) {
         Parametro parametro = new Parametro();
@@ -40,10 +38,9 @@ public class ParametroService {
         parametro.setTempoMedioConsumoEstoqueDias(dto.tempoMedioConsumoEstoqueDias());
         parametro.setTaxaMediaDefeituososPercentual(dto.taxaMediaDefeituososPercentual());
 
-        TipoEquipamento tipoEquipamento = tipoEquipamentoRepository.findById(dto.tipoEquipamentoId())
-                .orElseThrow(() -> new TipoEquipamentoNaoEncontradoException(
-                        "Tipo de equipamento com ID " + dto.tipoEquipamentoId() + " não foi encontrado."
-                ));
+        TipoEquipamento tipoEquipamento = tipoEquipamentoRepository.findById(dto.tipoEquipamentoId()).orElseThrow(() -> new TipoEquipamentoNaoEncontradoException(
+            "Tipo de equipamento com ID " + dto.tipoEquipamentoId() + " não foi encontrado."
+        ));
 
         parametro.setTipoEquipamento(tipoEquipamento);
 
@@ -83,7 +80,6 @@ public class ParametroService {
         }
 
         parametro.getTemposEnvio().addAll(novosTempos);
-
         parametroRepository.save(parametro);
     }
 
@@ -112,7 +108,6 @@ public class ParametroService {
         parametroRepository.save(parametro);
     }
 
-
     private Parametro buscarOuCriarParametro(Long tipoEquipamentoId) {
         return parametroRepository.findByTipoEquipamentoId(tipoEquipamentoId).orElseGet(() -> criarNovoParametro(tipoEquipamentoId));
     }
@@ -132,21 +127,21 @@ public class ParametroService {
 
     private void atualizarOuAdicionarTempoEnvio(Parametro parametro, String nomeRegiao, int novoTempoEmDias) {
         parametro.getTemposEnvio().stream()
-                .filter(tempo -> tempo.getRegiao().equalsIgnoreCase(nomeRegiao))
-                .findFirst()
-                .ifPresentOrElse(
-                        tempoExistente -> {
-                            int media = (tempoExistente.getTempoEnvioDias() + novoTempoEmDias) / 2;
-                            tempoExistente.setTempoEnvioDias(media);
-                        },
-                        () -> {
-                            TempoEnvioPorRegiao novoTempo = new TempoEnvioPorRegiao();
-                            novoTempo.setRegiao(nomeRegiao);
-                            novoTempo.setTempoEnvioDias(novoTempoEmDias);
-                            novoTempo.setParametro(parametro);
-                            parametro.getTemposEnvio().add(novoTempo);
-                        }
-                );
+            .filter(tempo -> tempo.getRegiao().equalsIgnoreCase(nomeRegiao))
+            .findFirst()
+            .ifPresentOrElse(
+                tempoExistente -> {
+                    int media = (tempoExistente.getTempoEnvioDias() + novoTempoEmDias) / 2;
+                    tempoExistente.setTempoEnvioDias(media);
+                },
+                () -> {
+                    TempoEnvioPorRegiao novoTempo = new TempoEnvioPorRegiao();
+                    novoTempo.setRegiao(nomeRegiao);
+                    novoTempo.setTempoEnvioDias(novoTempoEmDias);
+                    novoTempo.setParametro(parametro);
+                    parametro.getTemposEnvio().add(novoTempo);
+                }
+            );
     }
 
     public void atualizarTaxaMediaDefeituosos(Long tipoEquipamentoId) {
@@ -155,10 +150,7 @@ public class ParametroService {
 
         BigDecimal porcentagem = BigDecimal.ZERO;
         if (total > 0) {
-            porcentagem = BigDecimal.valueOf(danificados)
-                    .divide(BigDecimal.valueOf(total), 4, RoundingMode.HALF_UP) 
-                    .multiply(BigDecimal.valueOf(100))
-                    .setScale(2, RoundingMode.HALF_UP);
+            porcentagem = BigDecimal.valueOf(danificados).divide(BigDecimal.valueOf(total), 4, RoundingMode.HALF_UP).multiply(BigDecimal.valueOf(100)).setScale(2, RoundingMode.HALF_UP);
         }
 
         Parametro parametro = buscarOuCriarParametro(tipoEquipamentoId);

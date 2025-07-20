@@ -16,5 +16,4 @@ public record UsuarioRequisicaoDTO(
         @SenhaForte
         @Schema(description = "Senha a ser cadastrada para o usuário entrar no sistema")
         String senha
-
 ) {}

@@ -30,12 +30,10 @@ public class FiltroAutenticacaoJwt implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
-            throws IOException, ServletException {
-
-        HttpServletRequest requisicao = (HttpServletRequest) request;
-        HttpServletResponse resposta = (HttpServletResponse) response;
-        String cabecalhoAutorizacao = requisicao.getHeader("Authorization");
-
+        throws IOException, ServletException {
+            HttpServletRequest requisicao = (HttpServletRequest) request;
+            HttpServletResponse resposta = (HttpServletResponse) response;
+            String cabecalhoAutorizacao = requisicao.getHeader("Authorization");
         try {
             if (cabecalhoAutorizacao != null && cabecalhoAutorizacao.startsWith("Bearer ")) {
                 String jwt = cabecalhoAutorizacao.substring(7);
@@ -44,9 +42,9 @@ public class FiltroAutenticacaoJwt implements Filter {
                 if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                     usuarioRepository.findByEmail(email).ifPresent(usuario -> {
                         UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                                usuario.getEmail(),
-                                null,
-                                Collections.emptyList()
+                            usuario.getEmail(),
+                            null,
+                            Collections.emptyList()
                         );
                         SecurityContextHolder.getContext().setAuthentication(authToken);
                         System.out.println("Usuário autenticado via JWT: " + email);
@@ -58,10 +56,10 @@ public class FiltroAutenticacaoJwt implements Filter {
 
         } catch (TokenInvalidoException ex) {
             ApiErroResposta erro = new ApiErroResposta(
-                    HttpServletResponse.SC_UNAUTHORIZED,
-                    "Token inválido",
-                    ex.getMessage(),
-                    List.of(ex.getMessage())
+                HttpServletResponse.SC_UNAUTHORIZED,
+                "Token inválido",
+                ex.getMessage(),
+                List.of(ex.getMessage())
             );
 
             resposta.setStatus(HttpServletResponse.SC_UNAUTHORIZED);

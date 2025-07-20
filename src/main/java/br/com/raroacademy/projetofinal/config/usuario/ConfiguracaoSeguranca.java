@@ -19,11 +19,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class ConfiguracaoSeguranca {
 
     private static final String[] ROTAS_PUBLICAS = {
-            "/autenticacao/login",
-            "/usuarios",
-            "/usuarios/confirmar",
-            "/usuarios/esqueci-senha",
-            "/usuarios/redefinir-senha"
+        "/autenticacao/login",
+        "/usuarios",
+        "/usuarios/confirmar",
+        "/usuarios/esqueci-senha",
+        "/usuarios/redefinir-senha"
     };
 
     public static final String SECURITY = "bearerAuth";
@@ -48,9 +48,9 @@ public class ConfiguracaoSeguranca {
     }
 
     private void tratarNaoAutenticado(
-            jakarta.servlet.http.HttpServletRequest req,
-            HttpServletResponse res,
-            org.springframework.security.core.AuthenticationException ex) throws java.io.IOException {
+        jakarta.servlet.http.HttpServletRequest req,
+        HttpServletResponse res,
+        org.springframework.security.core.AuthenticationException ex) throws java.io.IOException {
 
         res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         res.setContentType("application/json");

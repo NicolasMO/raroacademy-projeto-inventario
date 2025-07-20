@@ -21,22 +21,12 @@ public class JwtService {
         Date agora = new Date();
         Date expiracao = new Date(agora.getTime() + DURACAO_TOKEN_MILLIS);
 
-        return Jwts.builder()
-                .setSubject(email)
-                .setIssuedAt(agora)
-                .setExpiration(expiracao)
-                .signWith(obterChave(), SignatureAlgorithm.HS256)
-                .compact();
+        return Jwts.builder().setSubject(email).setIssuedAt(agora).setExpiration(expiracao).signWith(obterChave(), SignatureAlgorithm.HS256).compact();
     }
 
     public String validarToken(String token) {
         try {
-            return Jwts.parserBuilder()
-                    .setSigningKey(obterChave())
-                    .build()
-                    .parseClaimsJws(token)
-                    .getBody()
-                    .getSubject();
+            return Jwts.parserBuilder().setSigningKey(obterChave()).build().parseClaimsJws(token).getBody().getSubject();
         } catch (JwtException e) {
             throw new TokenInvalidoException("Token JWT inválido ou malformado.");
         }

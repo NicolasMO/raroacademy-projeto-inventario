@@ -59,11 +59,11 @@ public class UsuarioControllerTest {
         LoginRequisicaoDTO dados = new LoginRequisicaoDTO("joao@email.com", "SenhaForte1");
 
         mockMvc.perform(post("/autenticacao/login")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(dados)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.tokenJwt").exists());
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(dados)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.tokenJwt").exists());
     }
 
     @Test
@@ -77,10 +77,10 @@ public class UsuarioControllerTest {
         LoginRequisicaoDTO dados = new LoginRequisicaoDTO("joao@email.com", "senhaErrada");
 
         mockMvc.perform(post("/autenticacao/login")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(dados)))
-                .andExpect(status().isUnauthorized());
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(dados)))
+            .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -94,22 +94,18 @@ public class UsuarioControllerTest {
         LoginRequisicaoDTO dados = new LoginRequisicaoDTO("joao@email.com", "SenhaForte1");
 
         mockMvc.perform(post("/autenticacao/login")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(dados)))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.tokenJwt").value("Conta ainda não confirmada."));
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(dados)))
+            .andExpect(status().isForbidden())
+            .andExpect(jsonPath("$.tokenJwt").value("Conta ainda não confirmada."));
     }
 
     @Test
     void deveRetornar400QuandoSenhaForFraca() throws Exception {
         UsuarioRequisicaoDTO dto = new UsuarioRequisicaoDTO("Ana", "ana@email.com", "123");
 
-        mockMvc.perform(post("/usuarios")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(dto)))
-                .andExpect(status().isBadRequest());
+        mockMvc.perform(post("/usuarios").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(dto))).andExpect(status().isBadRequest());
     }
 
     @Test
@@ -125,24 +121,16 @@ public class UsuarioControllerTest {
             {"email": "maria@email.com"}
         """;
 
-        mockMvc.perform(post("/usuarios/esqueci-senha")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isOk());
+        mockMvc.perform(post("/usuarios/esqueci-senha").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(json)).andExpect(status().isOk());
     }
 
     @Test
     void deveRetornar404QuandoEmailNaoExistirNaRecuperacao() throws Exception {
         String json = """
-        {"email": "naoexiste@email.com"}
-    """;
+            {"email": "naoexiste@email.com"}
+        """;
 
-        mockMvc.perform(post("/usuarios/esqueci-senha")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/usuarios/esqueci-senha").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(json)).andExpect(status().isNotFound());
     }
 
     @Test
@@ -164,11 +152,11 @@ public class UsuarioControllerTest {
         """;
 
         mockMvc.perform(put("/usuarios/" + usuario.getId())
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.nome").value("Atualizado"));
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.nome").value("Atualizado"));
     }
 
     @Test
@@ -180,20 +168,14 @@ public class UsuarioControllerTest {
         usuario.setAtivo(true);
         usuarioRepository.save(usuario);
 
-        mockMvc.perform(get("/usuarios"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].email").value("listar@email.com"));
+        mockMvc.perform(get("/usuarios")).andExpect(status().isOk()).andExpect(jsonPath("$[0].email").value("listar@email.com"));
     }
 
     @Test
     void deveRetornar400QuandoCamposObrigatoriosFaltarem() throws Exception {
         String json = "{}";
 
-        mockMvc.perform(post("/usuarios")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isBadRequest());
+        mockMvc.perform(post("/usuarios").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(json)).andExpect(status().isBadRequest());
     }
 
     @Test
@@ -206,12 +188,8 @@ public class UsuarioControllerTest {
         usuario.setAtivo(true);
         usuarioRepository.save(usuario);
 
-        mockMvc.perform(delete("/usuarios/" + usuario.getId())
-                        .with(csrf()))
-                .andExpect(status().isOk());
-
-        mockMvc.perform(get("/usuarios/" + usuario.getId()))
-                .andExpect(status().isNotFound());
+        mockMvc.perform(delete("/usuarios/" + usuario.getId()).with(csrf())).andExpect(status().isOk());
+        mockMvc.perform(get("/usuarios/" + usuario.getId())).andExpect(status().isNotFound());
     }
 
     @Test
@@ -225,9 +203,9 @@ public class UsuarioControllerTest {
         usuario = usuarioRepository.save(usuario);
 
         mockMvc.perform(get("/usuarios/" + usuario.getId()))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.email").value("buscar@email.com"))
-                .andExpect(jsonPath("$.nome").value("Buscar Teste"));
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.email").value("buscar@email.com"))
+            .andExpect(jsonPath("$.nome").value("Buscar Teste"));
     }
 
     @Test
@@ -256,20 +234,20 @@ public class UsuarioControllerTest {
         """;
 
         mockMvc.perform(post("/usuarios/redefinir-senha")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isOk())
-                .andExpect(content().string("Senha redefinida com sucesso."));
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isOk())
+            .andExpect(content().string("Senha redefinida com sucesso."));
     }
 
     @Test
     @WithMockUser
     void deveRetornar400QuandoTokenDeConfirmacaoForInvalido() throws Exception {
         mockMvc.perform(get("/usuarios/confirmar")
-                        .param("token", "token-invalido"))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detalhes").value("Token inválido"));
+            .param("token", "token-invalido"))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.detalhes").value("Token inválido"));
     }
 
     @Test
@@ -291,9 +269,9 @@ public class UsuarioControllerTest {
         tokenUsuarioRepository.save(token);
 
         mockMvc.perform(get("/usuarios/confirmar")
-                        .param("token", "token-usado"))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detalhes").value("Token expirado ou já utilizado"));
+            .param("token", "token-usado"))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.detalhes").value("Token expirado ou já utilizado"));
     }
 
     @Test
@@ -315,9 +293,9 @@ public class UsuarioControllerTest {
         tokenUsuarioRepository.save(token);
 
         mockMvc.perform(get("/usuarios/confirmar")
-                        .param("token", "token-expirado"))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detalhes").value("Token expirado ou já utilizado"));
+            .param("token", "token-expirado"))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.detalhes").value("Token expirado ou já utilizado"));
     }
 
     @Test
@@ -332,10 +310,10 @@ public class UsuarioControllerTest {
         """;
 
         mockMvc.perform(put("/usuarios/999999")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isNotFound());
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -364,11 +342,11 @@ public class UsuarioControllerTest {
         """;
 
         mockMvc.perform(post("/usuarios/redefinir-senha")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detalhes").value("Token expirado ou já utilizado"));
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.detalhes").value("Token expirado ou já utilizado"));
     }
 
     @Test
@@ -383,10 +361,10 @@ public class UsuarioControllerTest {
         String json = "{}";
 
         mockMvc.perform(post("/usuarios/redefinir-senha")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isBadRequest());
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isBadRequest());
     }
 
     @Test
@@ -400,12 +378,12 @@ public class UsuarioControllerTest {
         """;
 
         mockMvc.perform(post("/usuarios")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.email").value("novo@email.com"))
-                .andExpect(jsonPath("$.nome").value("Novo Usuário"));
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.email").value("novo@email.com"))
+            .andExpect(jsonPath("$.nome").value("Novo Usuário"));
     }
 
     @Test
@@ -425,9 +403,7 @@ public class UsuarioControllerTest {
         usuarioRepository.save(usuario1);
         usuarioRepository.save(usuario2);
 
-        mockMvc.perform(get("/usuarios"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(2));
+        mockMvc.perform(get("/usuarios")).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(2));
     }
 
     @Test
@@ -458,10 +434,10 @@ public class UsuarioControllerTest {
         """;
 
         mockMvc.perform(put("/usuarios/" + usuario.getId())
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isBadRequest());
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isBadRequest());
     }
 
     @Test
@@ -474,17 +450,16 @@ public class UsuarioControllerTest {
         UsuarioRequisicaoDTO dto = new UsuarioRequisicaoDTO("Ana", "email-invalido", "SenhaForte1");
 
         mockMvc.perform(post("/usuarios")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(dto)))
-                .andExpect(status().isBadRequest());
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(dto)))
+            .andExpect(status().isBadRequest());
     }
 
     @Test
     @WithMockUser
     void deveRetornar404AoBuscarUsuarioInexistente() throws Exception {
-        mockMvc.perform(get("/usuarios/999999"))
-                .andExpect(status().isNotFound());
+        mockMvc.perform(get("/usuarios/999999")).andExpect(status().isNotFound());
     }
 
     @Test
@@ -496,9 +471,7 @@ public class UsuarioControllerTest {
         usuario.setAtivo(true);
         usuario = usuarioRepository.save(usuario);
 
-        mockMvc.perform(delete("/usuarios/" + usuario.getId())
-                        .with(csrf()))
-                .andExpect(status().isUnauthorized());
+        mockMvc.perform(delete("/usuarios/" + usuario.getId()).with(csrf())).andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -519,10 +492,10 @@ public class UsuarioControllerTest {
         """;
 
         mockMvc.perform(put("/usuarios/" + usuario.getId())
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isUnauthorized());
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -544,9 +517,9 @@ public class UsuarioControllerTest {
         tokenUsuarioRepository.save(token);
 
         mockMvc.perform(get("/usuarios/confirmar")
-                        .param("token", "token-confirmar"))
-                .andExpect(status().isOk())
-                .andExpect(content().string("Cadastro confirmado com sucesso."));
+            .param("token", "token-confirmar"))
+            .andExpect(status().isOk())
+            .andExpect(content().string("Cadastro confirmado com sucesso."));
     }
 
     @Test
@@ -561,12 +534,12 @@ public class UsuarioControllerTest {
         UsuarioRequisicaoDTO dto = new UsuarioRequisicaoDTO("Outro João", "joao@email.com", "SenhaForte1");
 
         mockMvc.perform(post("/usuarios")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(dto)))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.erro").value("Email já cadastrado"))
-                .andExpect(jsonPath("$.detalhes").value("Informe um e-mail diferente"));
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(dto)))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.erro").value("Email já cadastrado"))
+            .andExpect(jsonPath("$.detalhes").value("Informe um e-mail diferente"));
     }
 
     @Test
@@ -595,11 +568,11 @@ public class UsuarioControllerTest {
         """;
 
         mockMvc.perform(post("/usuarios/redefinir-senha")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.erro").value("Senha inválida"))
-                .andExpect(jsonPath("$.detalhes").value("Escolha uma senha diferente da anterior."));
+            .with(csrf())
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(json))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.erro").value("Senha inválida"))
+            .andExpect(jsonPath("$.detalhes").value("Escolha uma senha diferente da anterior."));
     }
 }

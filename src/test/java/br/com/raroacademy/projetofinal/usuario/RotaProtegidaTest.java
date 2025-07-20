@@ -64,8 +64,8 @@ class RotaProtegidaTest {
         String tokenInvalido = "token.falso.invalido";
 
         TokenInvalidoException exception = assertThrows(
-                TokenInvalidoException.class,
-                () -> jwtService.validarToken(tokenInvalido)
+            TokenInvalidoException.class,
+            () -> jwtService.validarToken(tokenInvalido)
         );
 
         assertEquals("Token JWT inválido ou malformado.", exception.getMessage());
@@ -76,14 +76,14 @@ class RotaProtegidaTest {
         String tokenInvalido = "Bearer token.falso.invalido";
 
         mockMvc.perform(get("/autenticacao/logout")
-                        .header("Authorization", tokenInvalido))
-                .andExpect(status().isUnauthorized())
-                .andExpect(result -> {
-                    String json = result.getResponse().getContentAsString();
-                    ApiErroResposta erro = objectMapper.readValue(json, ApiErroResposta.class);
-                    assertEquals(401, erro.getStatus());
-                    assertEquals("Token inválido", erro.getErro());
-                    assertEquals("Token JWT inválido ou malformado.", erro.getDetalhes().get(0));
-                });
+            .header("Authorization", tokenInvalido))
+            .andExpect(status().isUnauthorized())
+            .andExpect(result -> {
+                String json = result.getResponse().getContentAsString();
+                ApiErroResposta erro = objectMapper.readValue(json, ApiErroResposta.class);
+                assertEquals(401, erro.getStatus());
+                assertEquals("Token inválido", erro.getErro());
+                assertEquals("Token JWT inválido ou malformado.", erro.getDetalhes().get(0));
+            });
     }
 }
