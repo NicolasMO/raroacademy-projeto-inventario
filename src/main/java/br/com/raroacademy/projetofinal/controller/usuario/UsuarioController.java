@@ -71,5 +71,4 @@ public class UsuarioController {
         usuarioService.deletar(id);
         return ResponseEntity.ok("Usuário excluído com sucesso.");
     }
-
 }

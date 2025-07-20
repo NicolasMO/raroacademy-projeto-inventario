@@ -19,13 +19,8 @@ public class ServicoDetalhesDoUsuario implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        Usuario usuario = usuarios.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Usuário com e-mail '" + email + "' não encontrado."));
+        Usuario usuario = usuarios.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Usuário com e-mail '" + email + "' não encontrado."));
 
-        return User.builder()
-                .username(usuario.getEmail())
-                .password(usuario.getSenha())
-                .roles("USUARIO")
-                .build();
+        return User.builder().username(usuario.getEmail()).password(usuario.getSenha()).roles("USUARIO").build();
     }
 }

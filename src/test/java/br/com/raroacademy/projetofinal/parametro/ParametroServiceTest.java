@@ -184,7 +184,7 @@ class ParametroServiceTest {
         when(tipoEquipamentoRepository.findById(123L)).thenReturn(Optional.empty());
 
         RuntimeException ex = assertThrows(RuntimeException.class, () ->
-                parametroService.atualizarTempoConsumoEstoque(123L, 10)
+            parametroService.atualizarTempoConsumoEstoque(123L, 10)
         );
 
         assertTrue(ex.getMessage().contains("Tipo de equipamento não encontrado"));
