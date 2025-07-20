@@ -18,12 +18,18 @@ import br.com.raroacademy.projetofinal.service.alocacao.auxiliar.AuxiliarAlocaca
 
 @Service
 public class AlocacaoService {
-	
-	@Autowired
-	private AuxiliarAlocacaoService auxiliarAlocacaoService;
 
-    @Autowired
-    private EquipamentoAlocadoRepository equipamentoAlocadoRepository;
+    private final AuxiliarAlocacaoService auxiliarAlocacaoService;
+
+    private final EquipamentoAlocadoRepository equipamentoAlocadoRepository;
+
+    public AlocacaoService(
+            AuxiliarAlocacaoService auxiliarAlocacaoService,
+            EquipamentoAlocadoRepository equipamentoAlocadoRepository) {
+        this.auxiliarAlocacaoService = auxiliarAlocacaoService;
+        this.equipamentoAlocadoRepository = equipamentoAlocadoRepository;
+    }
+
 
     public AlocacaoRespostaDTO cadastrar(AlocacaoRequisicaoDTO dto) {
         Equipamento equipamento = auxiliarAlocacaoService.buscarEquipamentoValido(dto.numeroSerie());

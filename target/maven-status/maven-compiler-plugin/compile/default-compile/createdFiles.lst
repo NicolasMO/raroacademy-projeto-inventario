@@ -12,7 +12,6 @@ br\com\raroacademy\projetofinal\dto\colaborador\ColaboradorRespostaDTO.class
 br\com\raroacademy\projetofinal\exception\usuario\TokenExpiradoOuUtilizadoException.class
 br\com\raroacademy\projetofinal\service\alocacao\auxiliar\AuxiliarAlocacaoService.class
 br\com\raroacademy\projetofinal\dto\alocacao\AlocacaoRequisicaoDTO.class
-br\com\raroacademy\projetofinal\exception\colaborador\EmailDuplicadoException.class
 br\com\raroacademy\projetofinal\dto\usuario\RedefinirSenhaDTO.class
 br\com\raroacademy\projetofinal\client\ViaCepClient.class
 br\com\raroacademy\projetofinal\exception\pedido\EquipamentoJaEntregueException.class
@@ -54,6 +53,7 @@ br\com\raroacademy\projetofinal\controller\estoque\EstoqueController.class
 br\com\raroacademy\projetofinal\service\alocacao\EquipamentoAlocadoService.class
 br\com\raroacademy\projetofinal\mapper\alocacao\MapeadorDeAlocacoes.class
 br\com\raroacademy\projetofinal\dto\estoque\EstoqueDetalhadoRespostaDTO.class
+br\com\raroacademy\projetofinal\exception\colaborador\ColaboradorHandler.class
 br\com\raroacademy\projetofinal\dto\colaborador\EnderecoRequisicaoDTO.class
 br\com\raroacademy\projetofinal\exception\equipamento\equipamento\NumeroSerieDuplicadoException.class
 br\com\raroacademy\projetofinal\service\alocacao\AlocacaoService.class
@@ -83,7 +83,6 @@ br\com\raroacademy\projetofinal\exception\equipamento\tipoEquipamento\TipoEquipa
 br\com\raroacademy\projetofinal\controller\alocacao\AlocacaoController.class
 br\com\raroacademy\projetofinal\mapper\equipamento\MapeadorDeEquipamentos.class
 br\com\raroacademy\projetofinal\dto\pedido\EquipamentoPedidoDTO.class
-br\com\raroacademy\projetofinal\exception\colaborador\CpfDuplicadoException.class
 br\com\raroacademy\projetofinal\dto\alocacao\AlocacaoConfirmacaoColaboradorDTO.class
 br\com\raroacademy\projetofinal\dto\usuario\LoginRequisicaoDTO.class
 br\com\raroacademy\projetofinal\security\FiltroAutenticacaoJwt.class
