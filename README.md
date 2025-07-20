@@ -207,6 +207,8 @@ Essa notificação informa:
 - `PATCH /colaborador/{id}/ativar` – Reativar colaborador anteriormente desativado
 - `GET /colaborador/inativos` – Listar colaboradores inativos (paginado)
 - `GET /colaborador/novas-contratacoes` – Listar contratações futuras por data (paginado)
+- `PUT /alocacoes/equipamentos/{id}/confirmacao/colaborador` – Confirma entrega do equipamento para colaborador
+- `PUT /alocacoes/equipamentos/{id}/devolucao/colaborador` – Confirma devolução do equipamento
 
 ---
 
