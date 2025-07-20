@@ -59,7 +59,8 @@ public class EquipamentoAlocadoService {
 	}
 
 	@Transactional
-	public EquipamentoAlocadoRespostaDTO confirmarAlocacaoPorColaborador(Long alocacaoId, AlocacaoConfirmacaoColaboradorDTO dto) {
+	public EquipamentoAlocadoRespostaDTO confirmarAlocacaoPorColaborador(Long alocacaoId,
+			AlocacaoConfirmacaoColaboradorDTO dto) {
 		EquipamentoAlocado equipamentoAlocado = equipamentoAlocadoRepository.findById(alocacaoId)
 				.orElseThrow(() -> new EquipamentoAlocadoNaoEncontradoException("Alocação não encontrada"));
 

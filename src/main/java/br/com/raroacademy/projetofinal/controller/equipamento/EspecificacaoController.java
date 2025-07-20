@@ -32,27 +32,28 @@ public class EspecificacaoController {
 			@RequestParam(defaultValue = "10") int tamanho, Pageable paginacao) {
 		return ResponseEntity.ok(especificacaoService.listarTodos(paginacao));
 	}
-	
+
 	@GetMapping("/{id}")
 	public ResponseEntity<EspecificacaoRespostaDTO> buscarPorId(@PathVariable Long id) {
 		return ResponseEntity.ok(especificacaoService.buscarPorId(id));
 	}
-	
-    @PostMapping
-    public ResponseEntity<EspecificacaoRespostaDTO> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
-        EspecificacaoRespostaDTO criado = especificacaoService.criar(dto);
-    	return ResponseEntity.status(HttpStatus.CREATED).body(criado);
-    }
-    
-    @PutMapping("/{id}")
-    public ResponseEntity<EspecificacaoRespostaDTO> atualizar(@PathVariable Long id, @Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
-        return ResponseEntity.ok(especificacaoService.atualizar(id, dto));
-    }
-    
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> deletar(@PathVariable Long id) {
-        especificacaoService.deletar(id);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Especificação excluída com sucesso!");
-    }
-    
+
+	@PostMapping
+	public ResponseEntity<EspecificacaoRespostaDTO> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
+		EspecificacaoRespostaDTO criado = especificacaoService.criar(dto);
+		return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+	}
+
+	@PutMapping("/{id}")
+	public ResponseEntity<EspecificacaoRespostaDTO> atualizar(@PathVariable Long id,
+			@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
+		return ResponseEntity.ok(especificacaoService.atualizar(id, dto));
+	}
+
+	@DeleteMapping("/{id}")
+	public ResponseEntity<String> deletar(@PathVariable Long id) {
+		especificacaoService.deletar(id);
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Especificação excluída com sucesso!");
+	}
+
 }
