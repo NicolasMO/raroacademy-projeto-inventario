@@ -6,3 +6,8 @@ br\com\raroacademy\projetofinal\service\estoque\EstoqueServiceTest.class
 br\com\raroacademy\projetofinal\ProjetofinalApplicationTests.class
 br\com\raroacademy\projetofinal\service\alocacao\AlocacaoTests.class
 br\com\raroacademy\projetofinal\service\alocacao\auxiliar\AuxiliarEquipamentoAlocadoServiceTest.class
+br/com/raroacademy/projetofinal/usuario/RotaProtegidaTest.class
+br/com/raroacademy/projetofinal/usuario/UsuarioServiceTest.class
+br/com/raroacademy/projetofinal/usuario/EmailServicoTest.class
+br/com/raroacademy/projetofinal/ProjetofinalApplicationTests.class
+br/com/raroacademy/projetofinal/usuario/AutenticacaoControllerTest.class

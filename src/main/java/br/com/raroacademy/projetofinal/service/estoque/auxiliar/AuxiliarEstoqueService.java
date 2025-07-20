@@ -18,8 +18,8 @@ import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 import br.com.raroacademy.projetofinal.model.usuario.Usuario;
 import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.repository.estoque.EstoqueRepository;
-import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepositorio;
-import br.com.raroacademy.projetofinal.service.usuario.EmailServico;
+import br.com.raroacademy.projetofinal.repository.usuario.UsuarioRepository;
+import br.com.raroacademy.projetofinal.service.usuario.EmailService;
 
 @Component
 public class AuxiliarEstoqueService {
@@ -31,10 +31,10 @@ public class AuxiliarEstoqueService {
 	private TipoEquipamentoRepository tipoEquipamentoRepository;
 
 	@Autowired
-	private UsuarioRepositorio usuarioRepositorio;
+	private UsuarioRepository usuarioRepository;
 
 	@Autowired
-	private EmailServico emailServico;
+	private EmailService emailService;
 
 	public Page<EstoqueGeralRespostaDTO> listarEstoquePorTipoEStatus(String tipoEquipamento,
 			List<STATUS_EQUIPAMENTO> status, Pageable paginacao) {
@@ -105,11 +105,11 @@ public class AuxiliarEstoqueService {
 					+ "</strong> está abaixo do mínimo necessário.</p>" + "<p><strong>Quantidade atual:</strong> "
 					+ quantidadeAtual + "</p>" + "<p><strong>Estoque mínimo:</strong> " + estoqueMinimo + "</p>";
 
-			List<Usuario> usuarios = usuarioRepositorio.findAll();
+			List<Usuario> usuarios = usuarioRepository.findAll();
 
 			for (Usuario usuario : usuarios) {
 				try {
-					emailServico.enviarEmail(usuario.getEmail(), assunto, corpo);
+					emailService.enviarEmail(usuario.getEmail(), assunto, corpo);
 				} catch (Exception e) {
 					System.err.println("Erro ao enviar e-mail para: " + usuario.getEmail() + " - " + e.getMessage());
 				}
