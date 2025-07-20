@@ -3,55 +3,131 @@ package br.com.raroacademy.projetofinal.pedido;
 import java.time.LocalDate;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import br.com.raroacademy.projetofinal.dto.pedido.EquipamentoPedidoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.EquipamentoPedidoEspecificacaoDTO;
+import br.com.raroacademy.projetofinal.dto.pedido.PedidoConfirmarEquipamentoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.equipamento.especificacoes.ComandosDeEspecificacao;
-import br.com.raroacademy.projetofinal.equipamento.tipoequipamento.ComandosDeTipoEquipamento;
-import br.com.raroacademy.projetofinal.equipamento.tipoequipamento.TestMocksTipoEquipamento;
-import br.com.raroacademy.projetofinal.service.pedido.PedidoService;
 
 @Component
 public class ComandosDePedido {
-	
-	@Autowired
-	private PedidoService pedidoService;
 
-	@Autowired
-	private ComandosDeEspecificacao comandosDeEspecificacao;
+	public PedidoRequisicaoDTO criarPedidoComUmEquipamento() {
+		var dataSolicitacao = LocalDate.now();
 
-	@Autowired
-	private ComandosDeTipoEquipamento comandosDeTipoEquipamento;
+		var especificacaoDto = new EquipamentoPedidoEspecificacaoDTO("Quantidade de Grampos", "500");
+		var equipamentoDto = new EquipamentoPedidoDTO(null, "Marca Teste", "Modelo Teste", "Tesoura", false,
+				List.of(especificacaoDto));
+		return new PedidoRequisicaoDTO(dataSolicitacao, List.of(equipamentoDto));
+	}
 
-	public String criarPedido() {
-		var tipoDto = comandosDeTipoEquipamento.criarTipo(TestMocksTipoEquipamento.novaRequisicaoTipo("Grampeador", 1, 10));
-		var especDto = comandosDeEspecificacao.criarEspecificacao();
+	public PedidoRequisicaoDTO criarPedidoComDoisEquipamentos() {
+		var dataSolicitacao = LocalDate.now();
 
-		var especEquipamentoDto = new EquipamentoPedidoEspecificacaoDTO(
-				especDto.descricao(), especDto.valor());
+		var especificacaoDto1 = new EquipamentoPedidoEspecificacaoDTO("Quantidade de Grampos", "500");
+		var equipamentoDto1 = new EquipamentoPedidoDTO(null, "Tesoura Grande", "HP", "Tesoura", false,
+				List.of(especificacaoDto1));
 
-		var equipamentoPedidoDto = new EquipamentoPedidoDTO(
-				null,
-				"Modelo Padrão",
-				"Marca Genérica",
-				tipoDto.nome(),
-				false,
-				List.of(especEquipamentoDto)
-		);
+		var especificacaoDto2 = new EquipamentoPedidoEspecificacaoDTO("Quantidade de Grampos", "500");
+		var equipamentoDto2 = new EquipamentoPedidoDTO(null, "Tesoura de unha", "Dell", "Tesoura", false,
+				List.of(especificacaoDto2));
 
-		var pedidoDto = new PedidoRequisicaoDTO(LocalDate.now(), List.of(equipamentoPedidoDto));
+		return new PedidoRequisicaoDTO(dataSolicitacao, List.of(equipamentoDto1, equipamentoDto2));
+	}
 
-		pedidoService.solicitarPedido(pedidoDto);
-		return "Entrega solicitada com sucesso!";
+	public PedidoConfirmarEquipamentoDTO confirmarEntregaEquipamento(Long idEquipamento, String numeroSerie, LocalDate dataDevolucao) {
+		return new PedidoConfirmarEquipamentoDTO(idEquipamento, numeroSerie, dataDevolucao);
+	}
+
+	public PedidoRequisicaoDTO criarPedidoComUmEquipamentoComPrevisao(LocalDate dataSolicitacao) {
+	  
+	    var especificacaoDto = new EquipamentoPedidoEspecificacaoDTO("Quantidade de Grampos", "500");
+	    var equipamentoDto = new EquipamentoPedidoDTO(null, "Marca Teste", "Modelo Teste", "Tesoura", false,
+	            List.of(especificacaoDto));
+	    return new PedidoRequisicaoDTO(dataSolicitacao, List.of(equipamentoDto));
 	}
 
 	
-	public String criarPedidoPersonalizado(PedidoRequisicaoDTO dto) {
-		pedidoService.solicitarPedido(dto);
-		return "Entrega solicitada com sucesso!";
+
+	public String criarDePedidoJson() {
+		String json = """
+				{
+				  "dataSolicitacao": "2025-07-18",
+				  "equipamentos": [
+				    {
+				      "modelo": "Modelo Falso",
+				      "marca": "Marca Falsa",
+				      "tipoEquipamento": "Tipo Inexistente",
+				      "entregue": false,
+				      "especificacoes": [
+				        {
+				          "descricao": "Especificação Inexistente",
+				          "valor": "999"
+				        }
+				      ]
+				    }
+				  ]
+				}
+				""";
+		return json;
 	}
 
+	public String criarPedidoCom2EquipamentosJson() {
+		String json = """
+				{
+				  "dataSolicitacao": "2025-07-18",
+				  "equipamentos": [
+				    {
+				      "modelo": "Tesoura de unha",
+				      "marca": "Dell",
+				      "tipoEquipamento": "Tesoura",
+				      "entregue": false,
+				      "especificacoes": [
+				        {
+				          "descricao": "Corte afiado",
+				          "valor": "300"
+				        }
+				      ]
+				    },
+				    {
+				      "modelo": "Tesoura Grande",
+				      "marca": "HP",
+				      "tipoEquipamento": "Tesoura",
+				      "entregue": false,
+				      "especificacoes": [
+				        {
+				          "descricao": "Corte afiado",
+				          "valor": "300"
+				        }
+				      ]
+				    }
+				  ]
+				}
+				""";
+		return json;
+	}
+
+	public String criarPedidoInvalido() {
+		String json = """
+				{
+				  "dataSolicitacao": "2025-07-18",
+				  "equipamentos": [
+				    {
+				      "modelo": "Modelo Falso",
+				      "marca": "Marca Falsa",
+				      "tipoEquipamento": "Tipo Inexistente",
+				      "entregue": false,
+				      "especificacoes": [
+				        {
+				          "descricao": "Especificação Inexistente",
+				          "valor": "999"
+				        }
+				      ]
+				    }
+				  ]
+				}
+				""";
+		return json;
+	}
 }

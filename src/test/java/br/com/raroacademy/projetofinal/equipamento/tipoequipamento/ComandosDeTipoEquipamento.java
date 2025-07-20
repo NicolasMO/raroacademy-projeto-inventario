@@ -21,7 +21,8 @@ public class ComandosDeTipoEquipamento {
 	public TipoEquipamentoRespostaDTO criarTipo(TipoEquipamentoRequisicaoDTO dto) {
 		TipoEquipamentoRequisicaoDTO tipo = TestMocksTipoEquipamento.novaRequisicaoTipo(dto.nome(),
 				dto.tempoConfiguracao(), dto.estoqueMinimo());
-		return tipoEquipamentoService.criar(tipo);
+		
+	        return tipoEquipamentoService.criar(tipo);
 	}
 
 	public TipoEquipamentoRespostaDTO alterarTipo(Long id, TipoEquipamentoRequisicaoDTO dto) {
