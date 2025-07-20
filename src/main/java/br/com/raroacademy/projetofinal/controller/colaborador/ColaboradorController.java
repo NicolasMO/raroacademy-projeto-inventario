@@ -5,7 +5,6 @@ import br.com.raroacademy.projetofinal.config.usuario.ConfiguracaoSeguranca;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorAtualizacaoParcialDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRespostaDTO;
-import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -21,7 +20,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Map;
 
 @RestController
