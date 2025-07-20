@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 @Schema(description = "DTO para confirmar devolução do colaborador")
 public record AlocacaoConfirmacaoColaboradorDTO(
-        @NotNull
+        @NotNull (message = "Data de devolulçao prevista não pode ser nulo")
         @Schema(description = "Data prevista para a devolução")
         LocalDate dataDevolucaoPrevista,
 

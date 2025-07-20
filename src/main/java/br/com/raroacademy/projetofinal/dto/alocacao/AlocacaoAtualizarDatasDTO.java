@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 @Schema(description = "DTO de atualização das datas de envio, entrega e devolução")
 public record AlocacaoAtualizarDatasDTO(
-        @NotNull
+        @NotNull (message = "Campo de data não pode ser nulo")
         @Schema(description = "Data a ser alterada, diferenciada pela url da requisição")
         LocalDate data
 ) {}
