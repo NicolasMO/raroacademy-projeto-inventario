@@ -1,3 +1,11 @@
+br\com\raroacademy\projetofinal\service\colaborador\ColaboradorServiceTests.class
+br\com\raroacademy\projetofinal\TestMocks.class
+br\com\raroacademy\projetofinal\TestMocks$1.class
+br\com\raroacademy\projetofinal\service\alocacao\AlocacaoEquipamentoTests.class
+br\com\raroacademy\projetofinal\service\estoque\EstoqueServiceTest.class
+br\com\raroacademy\projetofinal\ProjetofinalApplicationTests.class
+br\com\raroacademy\projetofinal\service\alocacao\AlocacaoTests.class
+br\com\raroacademy\projetofinal\service\alocacao\auxiliar\AuxiliarEquipamentoAlocadoServiceTest.class
 br/com/raroacademy/projetofinal/usuario/RotaProtegidaTest.class
 br/com/raroacademy/projetofinal/usuario/UsuarioServiceTest.class
 br/com/raroacademy/projetofinal/usuario/EmailServicoTest.class

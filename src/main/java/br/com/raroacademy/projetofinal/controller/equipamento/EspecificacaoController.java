@@ -3,6 +3,7 @@ package br.com.raroacademy.projetofinal.controller.equipamento;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,32 +27,32 @@ public class EspecificacaoController {
 	@Autowired
 	private EspecificacaoService especificacaoService;
 
-	@GetMapping("/{id}")
-	public ResponseEntity<EspecificacaoRespostaDTO> buscarPorId(@PathVariable Long id) {
-		return ResponseEntity.ok(especificacaoService.buscarPorId(id));
-	}
-
 	@GetMapping
 	public ResponseEntity<Page<EspecificacaoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
 			@RequestParam(defaultValue = "10") int tamanho, Pageable paginacao) {
 		return ResponseEntity.ok(especificacaoService.listarTodos(paginacao));
 	}
-
-	@PostMapping
-	public ResponseEntity<EspecificacaoRespostaDTO> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
-		return ResponseEntity.ok(especificacaoService.criar(dto));
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<EspecificacaoRespostaDTO> buscarPorId(@PathVariable Long id) {
+		return ResponseEntity.ok(especificacaoService.buscarPorId(id));
 	}
-
-	@PutMapping("/{id}")
-	public ResponseEntity<EspecificacaoRespostaDTO> atualizar(@PathVariable Long id,
-			@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
-		return ResponseEntity.ok(especificacaoService.atualizar(id, dto));
-	}
-
-	@DeleteMapping("/{id}")
-	public ResponseEntity<String> deletar(@PathVariable Long id) {
-		especificacaoService.deletar(id);
-		return ResponseEntity.ok("Especificação excluída com sucesso!");
-	}
-
+	
+    @PostMapping
+    public ResponseEntity<EspecificacaoRespostaDTO> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
+        EspecificacaoRespostaDTO criado = especificacaoService.criar(dto);
+    	return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+    }
+    
+    @PutMapping("/{id}")
+    public ResponseEntity<EspecificacaoRespostaDTO> atualizar(@PathVariable Long id, @Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
+        return ResponseEntity.ok(especificacaoService.atualizar(id, dto));
+    }
+    
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletar(@PathVariable Long id) {
+        especificacaoService.deletar(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Especificação excluída com sucesso!");
+    }
+    
 }

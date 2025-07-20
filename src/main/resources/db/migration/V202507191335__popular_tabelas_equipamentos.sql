@@ -1,0 +1,33 @@
+INSERT INTO equipamentos (numero_serie, modelo, marca, data_aquisicao, tempo_uso, status, tipo_equipamento_id) VALUES
+('NUMSERIE001', 'Latitude 7420', 'Dell', '2024-01-09', 0, 'DISPONIVEL', 1),
+('NUMSERIE002', 'SmartPrint 2000', 'HP', '2024-01-09', 0, 'DISPONIVEL', 2),
+('NUMSERIE003', 'Latitude 7420', 'Dell', '2024-01-09', 0, 'DISPONIVEL', 1),
+('NUMSERIE004', 'Aspire A5', 'Acer', '2024-01-17', 0, 'DISPONIVEL', 1),
+('NUMSERIE005', 'Cabo Ultra HD', 'Philips', '2024-01-29', 0, 'DISPONIVEL', 5),
+('NUMSERIE006', 'Galaxy S22', 'Samsung', '2024-02-16', 0, 'DISPONIVEL', 6),
+('NUMSERIE007', 'Macbook Pro', 'Apple', '2024-02-12', 0, 'DISPONIVEL', 1),
+('NUMSERIE008', 'Carregador USB-C', 'Apple', '2024-02-12', 0, 'DISPONIVEL', 3),
+('NUMSERIE009', 'Headset Gamer', 'Redragon', '2024-02-28', 0, 'DISPONIVEL', 8),
+('NUMSERIE010', 'Mouse Wireless', 'Logitech', '2024-02-28', 0, 'DISPONIVEL', 9),
+('NUMSERIE011', 'Aspire A5', 'Acer', '2024-02-28', 0, 'DISPONIVEL', 1),
+('NUMSERIE012', 'UltraVision 24', 'LG', '2024-02-28', 0, 'DISPONIVEL', 4),
+('NUMSERIE013', 'Headset Gamer', 'Redragon', '2024-03-16', 0, 'DISPONIVEL', 8),
+('NUMSERIE014', 'Cabo Ultra HD', 'Philips', '2024-03-16', 0, 'DISPONIVEL', 5),
+('NUMSERIE015', 'Cabo Ultra HD', 'Philips', '2024-04-07', 0, 'DISPONIVEL', 5),
+('NUMSERIE016', 'Galaxy S22', 'Samsung', '2024-04-07', 0, 'DISPONIVEL', 6),
+('NUMSERIE017', 'Macbook Pro', 'Apple', '2024-04-07', 0, 'DISPONIVEL', 1),
+('NUMSERIE018', 'Carregador USB-C', 'Apple', '2024-04-07', 0, 'DISPONIVEL', 3),
+('NUMSERIE019', 'Headset Gamer', 'Redragon', '2024-04-16', 0, 'DISPONIVEL', 8),
+('NUMSERIE020', 'Cabo Ultra HD', 'Philips', '2024-04-16', 0, 'DISPONIVEL', 5);
+
+INSERT INTO equipamentos_especificacoes (numero_serie, especificacao_id) VALUES
+('NUMSERIE001', 5), ('NUMSERIE001', 2), ('NUMSERIE001', 21), ('NUMSERIE002', 4), ('NUMSERIE002', 11),
+('NUMSERIE003', 1), ('NUMSERIE003', 7), ('NUMSERIE003', 6), ('NUMSERIE003', 21), ('NUMSERIE004', 5),
+('NUMSERIE004', 2), ('NUMSERIE004', 21), ('NUMSERIE005', 8), ('NUMSERIE005', 9), ('NUMSERIE005', 14),
+('NUMSERIE005', 13), ('NUMSERIE006', 12), ('NUMSERIE006', 20), ('NUMSERIE007', 10), ('NUMSERIE007', 22),
+('NUMSERIE007', 23), ('NUMSERIE008', 5), ('NUMSERIE008', 7), ('NUMSERIE008', 6), ('NUMSERIE009', 15),
+('NUMSERIE009', 11), ('NUMSERIE010', 17), ('NUMSERIE010', 18), ('NUMSERIE010', 16), ('NUMSERIE011', 3),
+('NUMSERIE011', 23), ('NUMSERIE012', 4), ('NUMSERIE012', 11), ('NUMSERIE013', 1), ('NUMSERIE013', 21),
+('NUMSERIE014', 8), ('NUMSERIE014', 14), ('NUMSERIE015', 12), ('NUMSERIE015', 20), ('NUMSERIE016', 23),
+('NUMSERIE016', 22), ('NUMSERIE017', 14), ('NUMSERIE017', 13), ('NUMSERIE018', 1), ('NUMSERIE018', 7),
+('NUMSERIE018', 21), ('NUMSERIE019', 11), ('NUMSERIE019', 15), ('NUMSERIE020', 12), ('NUMSERIE020', 20);

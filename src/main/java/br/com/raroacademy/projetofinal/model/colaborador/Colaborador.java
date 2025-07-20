@@ -37,10 +37,10 @@ public class Colaborador {
     private String telefone;
 
     @Column(name = "data_admissao",nullable = false)
-    private Date data_admissao;
+    private Date dataAdmissao;
 
     @Column(name = "data_demissao")
-    private Date data_demissao;
+    private Date dataDemissao;
 
     @Column(name = "status_ativo", nullable = false)
     private Boolean statusAtivo;

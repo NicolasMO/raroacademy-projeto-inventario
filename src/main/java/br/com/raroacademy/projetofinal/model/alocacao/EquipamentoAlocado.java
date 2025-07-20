@@ -62,22 +62,24 @@ public class EquipamentoAlocado {
 
 	private String observacao;
 
-	public EquipamentoAlocado(Equipamento equipamento, Colaborador colaborador, LocalDate dataEntregaPrevista,
-			LocalDate dataDevolucaoPrevista, boolean devolvido, STATUS_EQUIPAMENTO statusEquipamento,
+	public EquipamentoAlocado(Equipamento equipamento, Colaborador colaborador, LocalDate dataEntrega, 
+			LocalDate dataEntregaPrevista, LocalDate dataDevolucaoPrevista, LocalDate dataDevolucao, boolean devolvido, STATUS_EQUIPAMENTO statusEquipamento,
 			String observacao) {
 		this.equipamento = equipamento;
 		this.colaborador = colaborador;
+		this.dataEntrega = dataEntrega;
 		this.dataEntregaPrevista = dataEntregaPrevista;
 		this.dataDevolucaoPrevista = dataDevolucaoPrevista;
+		this.dataDevolucao = dataDevolucao;
 		this.devolvido = devolvido;
 		this.statusEquipamento = statusEquipamento;
 		this.observacao = observacao;
 	}
 
-	public void atualizarRecebimento(STATUS_EQUIPAMENTO status, String observacao) {
+	public void atualizarRecebimento(STATUS_EQUIPAMENTO status, String observacao, LocalDate dataDevolucao) {
 		this.statusEquipamento = status;
 		this.observacao = observacao;
-		this.dataDevolucao = LocalDate.now();
+		this.dataDevolucao = dataDevolucao;
 		this.devolvido = true;
 	}
 
