@@ -53,33 +53,34 @@ public class EspecificacaoController {
 		return ResponseEntity.ok(especificacaoService.buscarPorId(id));
 	}
 
-    @PostMapping
-	@Operation(summary = "Cadastra uma especificação", description = "Método para cadastrar uma especificação no sistema")
-	@ApiResponse(responseCode = "201", description = "Especificação cadastrada com sucesso")
-	@ApiResponse(responseCode = "400", description = "Especificação já cadastrada")
-	@ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<EspecificacaoRespostaDTO> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
-        EspecificacaoRespostaDTO criado = especificacaoService.criar(dto);
-    	return ResponseEntity.status(HttpStatus.CREATED).body(criado);
-    }
+	@PostMapping
+    @Operation(summary = "Cadastra uma especificação", description = "Método para cadastrar uma especificação no sistema")
+    @ApiResponse(responseCode = "201", description = "Especificação cadastrada com sucesso")
+    @ApiResponse(responseCode = "400", description = "Especificação já cadastrada")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
+	public ResponseEntity<EspecificacaoRespostaDTO> cadastrar(@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
+		EspecificacaoRespostaDTO criado = especificacaoService.criar(dto);
+		return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+	}
 
-    @PutMapping("/{id}")
-	@Operation(summary = "Altera uma especificação", description = "Método para alterar uma especificação no sistema")
-	@ApiResponse(responseCode = "201", description = "Especificação alterada com sucesso")
-	@ApiResponse(responseCode = "400", description = "Especificação não encontrada")
-	@ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<EspecificacaoRespostaDTO> atualizar(@PathVariable Long id, @Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
-        return ResponseEntity.ok(especificacaoService.atualizar(id, dto));
-    }
+	@PutMapping("/{id}")
+    @Operation(summary = "Altera uma especificação", description = "Método para alterar uma especificação no sistema")
+    @ApiResponse(responseCode = "201", description = "Especificação alterada com sucesso")
+    @ApiResponse(responseCode = "400", description = "Especificação não encontrada")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
+	public ResponseEntity<EspecificacaoRespostaDTO> atualizar(@PathVariable Long id,
+			@Valid @RequestBody EspecificacaoRequisicaoDTO dto) {
+		return ResponseEntity.ok(especificacaoService.atualizar(id, dto));
+	}
 
-    @DeleteMapping("/{id}")
-	@Operation(summary = "Deleta uma especificação", description = "Método para deletar uma especificação no sistema")
-	@ApiResponse(responseCode = "201", description = "Especificação deletada com sucesso")
-	@ApiResponse(responseCode = "400", description = "Especificação não encontrada")
-	@ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> deletar(@PathVariable Long id) {
-        especificacaoService.deletar(id);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Especificação excluída com sucesso!");
-    }
+	@DeleteMapping("/{id}")
+    @Operation(summary = "Deleta uma especificação", description = "Método para deletar uma especificação no sistema")
+    @ApiResponse(responseCode = "201", description = "Especificação deletada com sucesso")
+    @ApiResponse(responseCode = "400", description = "Especificação não encontrada")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
+	public ResponseEntity<String> deletar(@PathVariable Long id) {
+		especificacaoService.deletar(id);
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Especificação excluída com sucesso!");
+	}
 
 }

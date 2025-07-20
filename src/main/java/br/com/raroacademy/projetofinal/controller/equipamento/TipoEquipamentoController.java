@@ -55,44 +55,46 @@ public class TipoEquipamentoController {
 		return ResponseEntity.ok(tipoEquipamentoService.listarTodos(paginacao));
 	}
 
-    @PostMapping
+	@PostMapping
     @Operation(summary = "Busca tipos de equipamento", description = "Método para retornar um tipo de equipamento do sistema")
     @ApiResponse(responseCode = "201", description = "Tipo cadastrado com sucesso")
     @ApiResponse(responseCode = "400", description = "Tipo já cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<TipoEquipamentoRespostaDTO> cadastrar(@Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
-    	TipoEquipamentoRespostaDTO criado = tipoEquipamentoService.criar(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(criado);
-    }
-    
-    @PutMapping("/{id}")
+	public ResponseEntity<TipoEquipamentoRespostaDTO> cadastrar(@Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
+		TipoEquipamentoRespostaDTO criado = tipoEquipamentoService.criar(dto);
+		return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+	}
+
+	@PutMapping("/{id}")
     @Operation(summary = "Altera um tipo de equipamento", description = "Método para alterar um tipo de equipamento no sistema")
     @ApiResponse(responseCode = "201", description = "Tipo alterado com sucesso")
     @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<TipoEquipamentoRespostaDTO> atualizar(@PathVariable Long id, @Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
-        TipoEquipamentoRespostaDTO atualizado = tipoEquipamentoService.atualizarTipoEquipamento(id, dto);
-    	return ResponseEntity.status(HttpStatus.CREATED).body(atualizado);
-    }
-    
-    @PatchMapping("/{id}/estoque-minimo")
+	public ResponseEntity<TipoEquipamentoRespostaDTO> atualizar(@PathVariable Long id,
+			@Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
+		TipoEquipamentoRespostaDTO atualizado = tipoEquipamentoService.atualizarTipoEquipamento(id, dto);
+		return ResponseEntity.status(HttpStatus.CREATED).body(atualizado);
+	}
+
+	@PatchMapping("/{id}/estoque-minimo")
     @Operation(summary = "Altera o estoque mínimo de um tipo de equipamento", description = "Método para alterar o estoque mínimo de um tipo de equipamento no sistema")
     @ApiResponse(responseCode = "201", description = "Estoque mínimo alterado com sucesso")
     @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<TipoEquipamentoRespostaDTO> atualizarEstoqueMinimo(@PathVariable Long id, @Valid @RequestBody AtualizarTipoEquipamentoEstoqueMinimoDTO dto) {
-    	TipoEquipamentoRespostaDTO atualizado = tipoEquipamentoService.atualizarEstoqueMinimo(id, dto);
-    	return ResponseEntity.status(HttpStatus.ACCEPTED).body(atualizado);
-    }
+	public ResponseEntity<TipoEquipamentoRespostaDTO> atualizarEstoqueMinimo(@PathVariable Long id,
+			@Valid @RequestBody AtualizarTipoEquipamentoEstoqueMinimoDTO dto) {
+		TipoEquipamentoRespostaDTO atualizado = tipoEquipamentoService.atualizarEstoqueMinimo(id, dto);
+		return ResponseEntity.status(HttpStatus.ACCEPTED).body(atualizado);
+	}
 
-    @DeleteMapping("/{id}")
+	@DeleteMapping("/{id}")
     @Operation(summary = "Deleta um tipo de equipamento", description = "Método para deletar um tipo de equipamento no sistema")
     @ApiResponse(responseCode = "201", description = "Tipo deletado com sucesso")
     @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> deletar(@PathVariable Long id) {
-        tipoEquipamentoService.deletar(id);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Tipo de equipamento deletado com sucesso");
-    }
-    
+	public ResponseEntity<String> deletar(@PathVariable Long id) {
+		tipoEquipamentoService.deletar(id);
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Tipo de equipamento deletado com sucesso");
+	}
+
 }

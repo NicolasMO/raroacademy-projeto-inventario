@@ -22,14 +22,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoConfirmacaoColaboradorDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRecebimentoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRelatorioDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoDevolucaoDTO;
 import br.com.raroacademy.projetofinal.service.alocacao.EquipamentoAlocadoService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/alocacoes/equipamentos")
+@RequestMapping("/alocacao/equipamentos")
 @Tag(name = "EquipamentoAlocadoController", description = "Controlador para pedidos de novos equipamentos para a Raro")
 @SecurityRequirement(name = ConfiguracaoSeguranca.SECURITY)
 public class EquipamentoAlocadoController {
@@ -90,10 +92,8 @@ public class EquipamentoAlocadoController {
 	@ApiResponse(responseCode = "201", description = "Alocação confirmada com sucesso")
 	@ApiResponse(responseCode = "400", description = "Nenhuma alocação para este colaborador")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
-	public ResponseEntity<EquipamentoAlocadoRespostaDTO> confirmarAlocacaoColaborador(
-			@PathVariable Long id,
-			@RequestBody @Valid AlocacaoConfirmacaoColaboradorDTO dto
-	) {
+	public ResponseEntity<EquipamentoAlocadoRespostaDTO> confirmarAlocacaoColaborador(@PathVariable Long id,
+			@RequestBody @Valid AlocacaoConfirmacaoColaboradorDTO dto) {
 		EquipamentoAlocadoRespostaDTO resposta = equipamentoAlocadoService.confirmarAlocacaoPorColaborador(id, dto);
 		return ResponseEntity.ok(resposta);
 	}
@@ -103,10 +103,8 @@ public class EquipamentoAlocadoController {
 	@ApiResponse(responseCode = "201", description = "Devolução cadastrada com sucesso")
 	@ApiResponse(responseCode = "400", description = "Devolução não cadastrada")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
-	public ResponseEntity<EquipamentoAlocadoRespostaDTO> registrarDevolucao(
-			@PathVariable Long id,
-			@RequestBody @Valid EquipamentoDevolucaoDTO dto
-	) {
+	public ResponseEntity<EquipamentoAlocadoRespostaDTO> registrarDevolucao(@PathVariable Long id,
+			@RequestBody @Valid EquipamentoDevolucaoDTO dto) {
 		EquipamentoAlocadoRespostaDTO resposta = equipamentoAlocadoService.registrarDevolucao(id, dto);
 		return ResponseEntity.ok(resposta);
 	}

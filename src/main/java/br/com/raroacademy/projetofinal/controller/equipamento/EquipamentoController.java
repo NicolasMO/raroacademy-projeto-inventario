@@ -35,59 +35,55 @@ import lombok.RequiredArgsConstructor;
 public class EquipamentoController {
 
 	@Autowired
-    private final EquipamentoService equipamentoService;
+	private final EquipamentoService equipamentoService;
 
-    
-    @GetMapping
+	@GetMapping
     @Operation(summary = "Lista os equipamentos de forma paginada", description = "Método para retornar os equipamentos com paginação")
     @ApiResponse(responseCode = "201", description = "Equipamentos retornados com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamentos não encontrados")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<Page<EquipamentoRespostaDTO>> listarTodos(
-    		@RequestParam(defaultValue = "0") int pagina,
-    	    @RequestParam(defaultValue = "10") int tamanho,
-    	    Pageable paginacao
-    		) 
-    {
-        return ResponseEntity.ok(equipamentoService.listarTodos(paginacao));
-    }
-    
-    @PostMapping
+	public ResponseEntity<Page<EquipamentoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
+			@RequestParam(defaultValue = "10") int tamanho, Pageable paginacao) {
+		return ResponseEntity.ok(equipamentoService.listarTodos(paginacao));
+	}
+
+	@PostMapping
     @Operation(summary = "Cadastra os equipamentos", description = "Método para cadastrar os equipamentos")
     @ApiResponse(responseCode = "201", description = "Equipamento cadastrado com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamento já cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<EquipamentoRespostaDTO> cadastrar(@Valid @RequestBody EquipamentoRequisicaoDTO dto) {
-    	EquipamentoRespostaDTO criado = equipamentoService.criar(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(criado);
-    }
+	public ResponseEntity<EquipamentoRespostaDTO> cadastrar(@Valid @RequestBody EquipamentoRequisicaoDTO dto) {
+		EquipamentoRespostaDTO criado = equipamentoService.criar(dto);
+		return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+	}
 
-    @GetMapping("/{numeroSerie}")
+	@GetMapping("/{numeroSerie}")
     @Operation(summary = "Busca um equipamento", description = "Método para retornar um equipamento do sistema")
     @ApiResponse(responseCode = "201", description = "Equipamento retornado com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamento não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<EquipamentoRespostaDTO> buscarPorNumeroSerie(@PathVariable String numeroSerie) {
-        return ResponseEntity.ok(equipamentoService.buscarPorNumeroSerie(numeroSerie));
-    }
-    
-    @PutMapping("/{numeroSerie}")
+	public ResponseEntity<EquipamentoRespostaDTO> buscarPorNumeroSerie(@PathVariable String numeroSerie) {
+		return ResponseEntity.ok(equipamentoService.buscarPorNumeroSerie(numeroSerie));
+	}
+
+	@PutMapping("/{numeroSerie}")
     @Operation(summary = "Altera um equipamento", description = "Método para alterar um equipamento do sistema")
     @ApiResponse(responseCode = "201", description = "Equipamento alterado com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamento não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<EquipamentoRespostaDTO> atualizar(@PathVariable String numeroSerie, @Valid @RequestBody EquipamentoAtualizarDTO dto) {
-        return ResponseEntity.ok(equipamentoService.atualizarEquipamento(numeroSerie, dto));
-    }
-    
-    @DeleteMapping("/{numeroSerie}")
+	public ResponseEntity<EquipamentoRespostaDTO> atualizar(@PathVariable String numeroSerie,
+			@Valid @RequestBody EquipamentoAtualizarDTO dto) {
+		return ResponseEntity.ok(equipamentoService.atualizarEquipamento(numeroSerie, dto));
+	}
+
+	@DeleteMapping("/{numeroSerie}")
     @Operation(summary = "Deleta um equipamento", description = "Método para deletar um equipamento do sistema")
     @ApiResponse(responseCode = "201", description = "Equipamento deletado com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamento não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
-    public ResponseEntity<String> deletar(@PathVariable String numeroSerie) {
-        equipamentoService.deletarEquipamento(numeroSerie);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Equipamento excluído com sucesso!");
-    }
+	public ResponseEntity<String> deletar(@PathVariable String numeroSerie) {
+		equipamentoService.deletarEquipamento(numeroSerie);
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Equipamento excluído com sucesso!");
+	}
 
 }
