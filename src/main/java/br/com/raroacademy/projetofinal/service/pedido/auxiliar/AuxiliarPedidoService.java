@@ -37,7 +37,7 @@ public class AuxiliarPedidoService {
 		pedidoRepository.save(pedido);
 	}
 
-	public void confirmarDevolucaoEquipamento(Equipamento equipamento) {
+	public void confirmarEntregaEquipamento(Equipamento equipamento) {
 		equipamentoRepository.save(equipamento);
 	}
 

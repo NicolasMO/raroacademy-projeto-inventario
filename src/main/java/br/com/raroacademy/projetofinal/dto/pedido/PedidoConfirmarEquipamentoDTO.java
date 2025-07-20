@@ -13,6 +13,5 @@ public record PedidoConfirmarEquipamentoDTO(
 	    @NotBlank(message = "O número de série não pode estar em branco")
 	    String numeroSerie,
 	    
-	    @NotNull
-	    LocalDate dataDevolucao
+	    LocalDate dataEntrega
 ) {}

@@ -96,10 +96,10 @@ public class PedidoService {
 		EquipamentoPedido equipamentoPedido = auxiliarPedidoService.buscarEquipamentoEntregaPorId(dto.idEquipamento());
 		auxiliarPedidoService.validacaoEquipamentoConfirmado(dto, equipamentoPedido);
 
-		Equipamento equipamento = mapeadorDePedidos.paraEntidadeEquipamento(equipamentoPedido, dto.numeroSerie());
-		auxiliarPedidoService.confirmarDevolucaoEquipamento(equipamento);
+		Equipamento equipamento = mapeadorDePedidos.paraEntidadeEquipamento(equipamentoPedido, dto.numeroSerie(), dto.dataEntrega());
+		auxiliarPedidoService.confirmarEntregaEquipamento(equipamento);
 
-		auxiliarPedidoService.verificacaoEquipamentosEntreguesDoPedido(equipamentoPedido, dto.dataDevolucao());
+		auxiliarPedidoService.verificacaoEquipamentosEntreguesDoPedido(equipamentoPedido, dto.dataEntrega());
 		return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(equipamento);
 	}
 
