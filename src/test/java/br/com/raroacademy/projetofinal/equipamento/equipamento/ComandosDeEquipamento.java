@@ -19,54 +19,41 @@ import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
 @Component
 public class ComandosDeEquipamento {
 
-    @Autowired
-    private EquipamentoService equipamentoService;
-    
-    @Autowired
-    private ComandosDeTipoEquipamento comandosDeTipoEquipamento;
+	@Autowired
+	private EquipamentoService equipamentoService;
 
-    @Autowired
-    private ComandosDeEspecificacao comandosDeEspecificacao;
+	@Autowired
+	private ComandosDeTipoEquipamento comandosDeTipoEquipamento;
 
-    public EquipamentoRespostaDTO criarEquipamento(EquipamentoRequisicaoDTO dto) {
-        return equipamentoService.criar(dto);
-    }
-    
-    public EquipamentoRespostaDTO criarEquipamentoCompleto() {
-        var tipo = comandosDeTipoEquipamento.criarTipo(
-            new TipoEquipamentoRequisicaoDTO("Notebook", 10, 5)
-        );
+	@Autowired
+	private ComandosDeEspecificacao comandosDeEspecificacao;
 
-        var especificacao = comandosDeEspecificacao.criarEspecificacao(
-            new EspecificacaoRequisicaoDTO("RAM", "16GB")
-        );
+	public EquipamentoRespostaDTO criarEquipamento(EquipamentoRequisicaoDTO dto) {
+		return equipamentoService.criar(dto);
+	}
 
-        var requisicao = TestMocksEquipamento.novaRequisicaoEquipamento(
-            tipo.id(),
-            Set.of(especificacao.id())
-        );
+	public EquipamentoRespostaDTO criarEquipamentoCompleto() {
+		var tipo = comandosDeTipoEquipamento.criarTipo(new TipoEquipamentoRequisicaoDTO("Notebook", 10, 5));
 
-        return equipamentoService.criar(requisicao);
-    }
+		var especificacao = comandosDeEspecificacao.criarEspecificacao(new EspecificacaoRequisicaoDTO("RAM", "16GB"));
 
-    public void deletarPorNumeroSerie(String numeroSerie) {
-        equipamentoService.deletarEquipamento(numeroSerie);
-    }
-    
-    public EquipamentoRespostaDTO criarEquipamentoTeste(String numeroSerie) {
-        var tipoCriado = comandosDeTipoEquipamento.criarTipo(new TipoEquipamentoRequisicaoDTO("Grampeador", 10, 50));
-        var especificacao = comandosDeEspecificacao.criarEspecificacao(new EspecificacaoRequisicaoDTO("Quantidade de grampos", "500"));
+		var requisicao = TestMocksEquipamento.novaRequisicaoEquipamento(tipo.id(), Set.of(especificacao.id()));
 
-        var dto = new EquipamentoRequisicaoDTO(
-            numeroSerie,
-            "Modelo Inicial",
-            "Marca Inicial",
-            LocalDate.now(),
-            STATUS_EQUIPAMENTO.DISPONIVEL,
-            tipoCriado.id(),
-            List.of(especificacao.id())
-        );
+		return equipamentoService.criar(requisicao);
+	}
 
-        return equipamentoService.criar(dto);
-    }
+	public void deletarPorNumeroSerie(String numeroSerie) {
+		equipamentoService.deletarEquipamento(numeroSerie);
+	}
+
+	public EquipamentoRespostaDTO criarEquipamentoTeste(String numeroSerie) {
+		var tipoCriado = comandosDeTipoEquipamento.criarTipo(new TipoEquipamentoRequisicaoDTO("Grampeador", 10, 50));
+		var especificacao = comandosDeEspecificacao
+				.criarEspecificacao(new EspecificacaoRequisicaoDTO("Quantidade de grampos", "500"));
+
+		var dto = new EquipamentoRequisicaoDTO(numeroSerie, "Modelo Inicial", "Marca Inicial", LocalDate.now(),
+				STATUS_EQUIPAMENTO.DISPONIVEL, tipoCriado.id(), List.of(especificacao.id()));
+
+		return equipamentoService.criar(dto);
+	}
 }

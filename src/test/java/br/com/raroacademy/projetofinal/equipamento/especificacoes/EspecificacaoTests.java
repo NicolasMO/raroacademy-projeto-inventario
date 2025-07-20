@@ -20,142 +20,81 @@ import jakarta.transaction.Transactional;
 @AutoConfigureMockMvc(addFilters = false)
 @Transactional
 public class EspecificacaoTests {
-	
+
 	@Autowired
-    private MockMvc mockMvc;
+	private MockMvc mockMvc;
 
 	@Autowired
 	private EspecificacaoRepository especificacaoRepository;
 
 	@AfterEach
 	void limparBanco() {
-	    especificacaoRepository.deleteAll();
+		especificacaoRepository.deleteAll();
 	}
-	
-    @BeforeEach
-    void setup() {
-        RestAssuredMockMvc.mockMvc(mockMvc);
-    }
-    
-    @Test
-    void deveCriarEspecificacao() {
-        var dto = new EspecificacaoRequisicaoDTO("Armazenamento", "500GB");
 
-        RestAssuredMockMvc
-            .given()
-                .contentType("application/json")
-                .body(dto)
-            .when()
-                .post("/especificacoes")
-            .then()
-                .statusCode(201)
-                .body("descricao", equalTo("Armazenamento"))
-                .body("valor", equalTo("500GB"));
-    }
-    
-    @Test
-    void naoDeveCadastrarEspecificacaoComChaveDescricaoEValorExistentes() {
-    	var dto = new EspecificacaoRequisicaoDTO("Armazenamento", "500GB");
-    	
-        RestAssuredMockMvc
-            .given()
-                .contentType("application/json")
-                .body(dto)
-            .when()
-                .post("/especificacoes")
-            .then()
-                .statusCode(201);
+	@BeforeEach
+	void setup() {
+		RestAssuredMockMvc.mockMvc(mockMvc);
+	}
 
-        RestAssuredMockMvc
-            .given()
-                .contentType("application/json")
-                .body(dto)
-            .when()
-                .post("/especificacoes")
-            .then()
-                .statusCode(400)
-                .body("erro", equalTo("Especificação duplicada"))
-                .body("detalhes[0]", equalTo("Especificação já cadastrada."));
-    }
-    
-    @Test
-    void deveBuscarEspecificacaoPorId() {
-        var dtoCriacao = new EspecificacaoRequisicaoDTO("Memória RAM", "8 GB");
+	@Test
+	void deveCriarEspecificacao() {
+		var dto = new EspecificacaoRequisicaoDTO("Armazenamento", "500GB");
 
-        var especificacaoCriada = RestAssuredMockMvc.given()
-            .contentType("application/json")
-            .body(dtoCriacao)
-            .when()
-            .post("/especificacoes")
-            .then()
-            .statusCode(201)
-            .extract()
-            .as(EspecificacaoRespostaDTO.class);
+		RestAssuredMockMvc.given().contentType("application/json").body(dto).when().post("/especificacoes").then()
+				.statusCode(201).body("descricao", equalTo("Armazenamento")).body("valor", equalTo("500GB"));
+	}
 
-        RestAssuredMockMvc.given()
-            .contentType("application/json")
-            .when()
-            .get("/especificacoes/{id}", especificacaoCriada.id().toString())
-            .then()
-            .statusCode(200)
-            .body("descricao", equalTo("Memória RAM"))
-            .body("valor", equalTo("8 GB"));
-    }
+	@Test
+	void naoDeveCadastrarEspecificacaoComChaveDescricaoEValorExistentes() {
+		var dto = new EspecificacaoRequisicaoDTO("Armazenamento", "500GB");
 
-    @Test
-    void deveAlterarEspecificacao() {
-        var dtoCriacao = new EspecificacaoRequisicaoDTO("Armazenamento", "12GB");
+		RestAssuredMockMvc.given().contentType("application/json").body(dto).when().post("/especificacoes").then()
+				.statusCode(201);
 
-        var criada = RestAssuredMockMvc.given()
-            .contentType("application/json")
-            .body(dtoCriacao)
-            .when()
-            .post("/especificacoes")
-            .then()
-            .statusCode(201)
-            .extract()
-            .as(EspecificacaoRespostaDTO.class);
+		RestAssuredMockMvc.given().contentType("application/json").body(dto).when().post("/especificacoes").then()
+				.statusCode(400).body("erro", equalTo("Especificação duplicada"))
+				.body("detalhes[0]", equalTo("Especificação já cadastrada."));
+	}
 
-        var dtoAtualizado = new EspecificacaoRequisicaoDTO("Memória RAM", "12 GB");
+	@Test
+	void deveBuscarEspecificacaoPorId() {
+		var dtoCriacao = new EspecificacaoRequisicaoDTO("Memória RAM", "8 GB");
 
-        RestAssuredMockMvc.given()
-            .contentType("application/json")
-            .body(dtoAtualizado)
-            .when()
-            .put("/especificacoes/{id}", criada.id().toString())
-            .then()
-            .statusCode(200)
-            .body("descricao", equalTo("Memória RAM"))
-            .body("valor", equalTo("12 GB"));
-    }
+		var especificacaoCriada = RestAssuredMockMvc.given().contentType("application/json").body(dtoCriacao).when()
+				.post("/especificacoes").then().statusCode(201).extract().as(EspecificacaoRespostaDTO.class);
 
-    @Test
-    void deveDeletarEspecificacao() {
-        var dtoCriacao = new EspecificacaoRequisicaoDTO("Processador", "Intel i5");
+		RestAssuredMockMvc.given().contentType("application/json").when()
+				.get("/especificacoes/{id}", especificacaoCriada.id().toString()).then().statusCode(200)
+				.body("descricao", equalTo("Memória RAM")).body("valor", equalTo("8 GB"));
+	}
 
-        var criada = RestAssuredMockMvc.given()
-            .contentType("application/json")
-            .body(dtoCriacao)
-            .when()
-            .post("/especificacoes")
-            .then()
-            .statusCode(201)
-            .extract()
-            .as(EspecificacaoRespostaDTO.class);
+	@Test
+	void deveAlterarEspecificacao() {
+		var dtoCriacao = new EspecificacaoRequisicaoDTO("Armazenamento", "12GB");
 
-        RestAssuredMockMvc.given()
-            .contentType("application/json")
-            .when()
-            .delete("/especificacoes/{id}", criada.id().toString())
-            .then()
-            .statusCode(204);
+		var criada = RestAssuredMockMvc.given().contentType("application/json").body(dtoCriacao).when()
+				.post("/especificacoes").then().statusCode(201).extract().as(EspecificacaoRespostaDTO.class);
 
-        RestAssuredMockMvc.given()
-            .contentType("application/json")
-            .when()
-            .get("/especificacoes/{id}", criada.id().toString())
-            .then()
-            .statusCode(404);
-    }
+		var dtoAtualizado = new EspecificacaoRequisicaoDTO("Memória RAM", "12 GB");
+
+		RestAssuredMockMvc.given().contentType("application/json").body(dtoAtualizado).when()
+				.put("/especificacoes/{id}", criada.id().toString()).then().statusCode(200)
+				.body("descricao", equalTo("Memória RAM")).body("valor", equalTo("12 GB"));
+	}
+
+	@Test
+	void deveDeletarEspecificacao() {
+		var dtoCriacao = new EspecificacaoRequisicaoDTO("Processador", "Intel i5");
+
+		var criada = RestAssuredMockMvc.given().contentType("application/json").body(dtoCriacao).when()
+				.post("/especificacoes").then().statusCode(201).extract().as(EspecificacaoRespostaDTO.class);
+
+		RestAssuredMockMvc.given().contentType("application/json").when()
+				.delete("/especificacoes/{id}", criada.id().toString()).then().statusCode(204);
+
+		RestAssuredMockMvc.given().contentType("application/json").when()
+				.get("/especificacoes/{id}", criada.id().toString()).then().statusCode(404);
+	}
 
 }

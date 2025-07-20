@@ -27,9 +27,9 @@ public class ComandosDeEspecificacao {
 	}
 
 	public EspecificacaoRespostaDTO buscarEspecificacaoPorId(Long id) {
-	    return especificacaoService.buscarPorId(id);
+		return especificacaoService.buscarPorId(id);
 	}
-	
+
 	public void deletarEspecificacao(Long id) {
 		especificacaoService.deletar(id);
 	}

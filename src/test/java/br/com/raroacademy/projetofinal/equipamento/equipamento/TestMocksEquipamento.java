@@ -15,27 +15,12 @@ import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 @Component
 public class TestMocksEquipamento {
 	public static Equipamento novoEquipamento(TipoEquipamento tipo, Set<Especificacao> especificacoes) {
-        return new Equipamento(
-            "NS123",
-            "Modelo X",
-            "Marca Y",
-            LocalDate.now(),
-            0,
-            STATUS_EQUIPAMENTO.DISPONIVEL,
-            tipo,
-            especificacoes
-        );
-    }
+		return new Equipamento("NS123", "Modelo X", "Marca Y", LocalDate.now(), 0, STATUS_EQUIPAMENTO.DISPONIVEL, tipo,
+				especificacoes);
+	}
 
 	public static EquipamentoRequisicaoDTO novaRequisicaoEquipamento(Long tipoId, Set<Long> especificacoesIds) {
-	    return new EquipamentoRequisicaoDTO(
-	        "NS123",
-	        "Modelo X",
-	        "Marca Y",
-	        LocalDate.now(),
-	        STATUS_EQUIPAMENTO.DISPONIVEL,
-	        tipoId,
-	        new ArrayList<>(especificacoesIds) 
-	    );
+		return new EquipamentoRequisicaoDTO("NS123", "Modelo X", "Marca Y", LocalDate.now(),
+				STATUS_EQUIPAMENTO.DISPONIVEL, tipoId, new ArrayList<>(especificacoesIds));
 	}
 }
