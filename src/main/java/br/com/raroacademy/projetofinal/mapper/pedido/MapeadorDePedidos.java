@@ -41,7 +41,7 @@ public class MapeadorDePedidos {
     		);
 	}
 	
-	public Equipamento paraEntidadeEquipamento(EquipamentoPedido equipamentoPedido, String numeroSerie) {
+	public Equipamento paraEntidadeEquipamento(EquipamentoPedido equipamentoPedido, String numeroSerie, LocalDate dataEntrega) {
         Set<Especificacao> especificacoes = equipamentoPedido.getEspecificacoes().stream()
         		.map(especificacao -> auxiliarEspecificacaoService.buscarEspecificacaoPorDescricaoEValor(
         					especificacao.getDescricao(), especificacao.getValor()
@@ -51,7 +51,7 @@ public class MapeadorDePedidos {
         		numeroSerie,
         		equipamentoPedido.getMarca(),
         		equipamentoPedido.getModelo(),
-        		LocalDate.now(),
+        		dataEntrega,
         		0,
         		STATUS_EQUIPAMENTO.DISPONIVEL,
         		equipamentoPedido.getTipoEquipamento(),

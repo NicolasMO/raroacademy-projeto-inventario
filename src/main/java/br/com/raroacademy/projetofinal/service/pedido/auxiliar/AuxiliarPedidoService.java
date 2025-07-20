@@ -37,7 +37,7 @@ public class AuxiliarPedidoService {
 		pedidoRepository.save(pedido);
 	}
 
-	public void confirmarDevolucaoEquipamento(Equipamento equipamento) {
+	public void confirmarEntregaEquipamento(Equipamento equipamento) {
 		equipamentoRepository.save(equipamento);
 	}
 
@@ -64,7 +64,7 @@ public class AuxiliarPedidoService {
 		return new PedidoTotalEquipamentosPorPeriodoDTO(totalPrevistos, totalEntregues, totalPendentes);
 	}
 
-	public void verificacaoEquipamentosEntreguesDoPedido(EquipamentoPedido equipamentoPedido) {
+	public void verificacaoEquipamentosEntreguesDoPedido(EquipamentoPedido equipamentoPedido, LocalDate dataEntrega) {
 		Pedido pedido = equipamentoPedido.getPedido();
 
 		boolean todosEntregues = pedido.getEquipamentos().stream().allMatch(EquipamentoPedido::isEntregue);
@@ -72,7 +72,7 @@ public class AuxiliarPedidoService {
 		if (todosEntregues) {
 			pedido.setStatus(STATUS_PEDIDO.ENTREGUE);
 			if (pedido.getDataEntrega() == null) {
-				pedido.setDataEntrega(LocalDate.now());
+				pedido.setDataEntrega(dataEntrega);
 			}
 			pedidoRepository.save(pedido);
 		}
@@ -97,17 +97,17 @@ public class AuxiliarPedidoService {
 		}
 	}
 
-	public void validacaoEquipamentoConfirmado(PedidoConfirmarEquipamentoDTO dto, EquipamentoPedido equipamentoPedido) {
-		if (equipamentoPedido.isEntregue()) {
-			throw new EquipamentoJaEntregueException("Esse equipamento já foi dado baixa.");
+		public void validacaoEquipamentoConfirmado(PedidoConfirmarEquipamentoDTO dto, EquipamentoPedido equipamentoPedido) {
+			if (equipamentoPedido.isEntregue()) {
+				throw new EquipamentoJaEntregueException("Esse equipamento já foi dado baixa.");
+			}
+	
+			if (equipamentoRepository.existsById(dto.numeroSerie())) {
+				throw new NumeroSerieDuplicadoException("Já existe um equipamento com o número de série informado.");
+			}
+	
+			equipamentoPedido.setEntregue(true);
 		}
-
-		if (equipamentoRepository.existsById(dto.numeroSerie())) {
-			throw new NumeroSerieDuplicadoException("Já existe um equipamento com o número de série informado.");
-		}
-
-		equipamentoPedido.setEntregue(true);
-	}
 
 	public Pedido buscarPedidoPorId(Long id) {
 		return pedidoRepository.findById(id)

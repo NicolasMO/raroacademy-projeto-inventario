@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.service.estoque;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -14,6 +15,7 @@ import br.com.raroacademy.projetofinal.dto.estoque.EstoqueGeralRespostaDTO;
 import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.mapper.estoque.MapeadorDeEstoque;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
+import br.com.raroacademy.projetofinal.repository.estoque.EstoqueRepository;
 import br.com.raroacademy.projetofinal.service.estoque.auxiliar.AuxiliarEstoqueService;
 
 @Service
@@ -21,6 +23,9 @@ public class EstoqueService {
 
 	@Autowired
 	private AuxiliarEstoqueService auxiliarEstoqueService;
+	
+	@Autowired
+	private EstoqueRepository estoqueRepository;
 
 	public Page<EstoqueGeralRespostaDTO> obterEstoqueGeral(String tipoEquipamento, List<STATUS_EQUIPAMENTO> status,
 			Pageable paginacao) {
@@ -51,8 +56,14 @@ public class EstoqueService {
 
 		Map<Long, List<Equipamento>> agrupadoPorTipo = auxiliarEstoqueService
 				.agruparPorTipo(estoquePagina.getContent());
+		
+		Map<Long, Long> totalPorTipo = new HashMap<>();
+		for (Long tipoId : agrupadoPorTipo.keySet()) {
+		    totalPorTipo.put(tipoId, estoqueRepository.countByTipoEquipamentoId(tipoId));
+		}
+		
 		List<EstoqueDetalhadoRespostaDTO> estoqueEquipamentos = MapeadorDeEstoque
-				.mapearPaginaEstoqueDetalhado(agrupadoPorTipo, status);
+				.mapearPaginaEstoqueDetalhado(agrupadoPorTipo, status, totalPorTipo);
 
 		return MapeadorDeEstoque.mapearParaPaginaDTO(estoqueEquipamentos, estoquePagina.getNumber(),
 				estoquePagina.getTotalPages(), estoquePagina.getTotalElements(), estoquePagina.getSize(),

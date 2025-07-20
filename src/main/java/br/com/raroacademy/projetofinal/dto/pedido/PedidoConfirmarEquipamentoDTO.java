@@ -1,6 +1,8 @@
 package br.com.raroacademy.projetofinal.dto.pedido;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.time.LocalDate;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -13,5 +15,8 @@ public record PedidoConfirmarEquipamentoDTO(
 	    @NotNull(message = "O número de série é obrigatório")
 	    @NotBlank(message = "O número de série não pode estar em branco")
 		@Schema(description = "Número de série do equipamento no pedido")
-	    String numeroSerie
+	    String numeroSerie,
+
+		@Schema(description = "Data de entrega do pedido")
+	    LocalDate dataEntrega
 ) {}

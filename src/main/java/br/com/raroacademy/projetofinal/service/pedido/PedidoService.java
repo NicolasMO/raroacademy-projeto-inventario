@@ -33,7 +33,7 @@ public class PedidoService {
 	@Autowired
 	private MapeadorDePedidos mapeadorDePedidos;
 
-	public void solicitarPedido(PedidoRequisicaoDTO dto) {
+	public PedidoRespostaDTO solicitarPedido(PedidoRequisicaoDTO dto) {
 		Pedido pedido = new Pedido(dto.dataSolicitacao(), dto.dataSolicitacao().plusDays(7), STATUS_PEDIDO.SOLICITADO);
 
 		Set<EquipamentoPedido> equipamentos = dto.equipamentos().stream()
@@ -43,6 +43,8 @@ public class PedidoService {
 		pedido.setEquipamentos(equipamentos);
 
 		auxiliarPedidoService.salvarPedido(pedido);
+		
+		return mapeadorDePedidos.paraPedidoRespostaDTO(pedido);
 	}
 
 	public PedidoRespostaDTO buscarPorId(Long id) {
@@ -94,10 +96,10 @@ public class PedidoService {
 		EquipamentoPedido equipamentoPedido = auxiliarPedidoService.buscarEquipamentoEntregaPorId(dto.idEquipamento());
 		auxiliarPedidoService.validacaoEquipamentoConfirmado(dto, equipamentoPedido);
 
-		Equipamento equipamento = mapeadorDePedidos.paraEntidadeEquipamento(equipamentoPedido, dto.numeroSerie());
-		auxiliarPedidoService.confirmarDevolucaoEquipamento(equipamento);
+		Equipamento equipamento = mapeadorDePedidos.paraEntidadeEquipamento(equipamentoPedido, dto.numeroSerie(), dto.dataEntrega());
+		auxiliarPedidoService.confirmarEntregaEquipamento(equipamento);
 
-		auxiliarPedidoService.verificacaoEquipamentosEntreguesDoPedido(equipamentoPedido);
+		auxiliarPedidoService.verificacaoEquipamentosEntreguesDoPedido(equipamentoPedido, dto.dataEntrega());
 		return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(equipamento);
 	}
 
