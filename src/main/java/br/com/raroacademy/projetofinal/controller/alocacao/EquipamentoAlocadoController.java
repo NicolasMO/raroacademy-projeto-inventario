@@ -2,6 +2,8 @@ package br.com.raroacademy.projetofinal.controller.alocacao;
 
 import java.time.LocalDate;
 
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoConfirmacaoColaboradorDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoDevolucaoDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -58,6 +60,24 @@ public class EquipamentoAlocadoController {
 	public ResponseEntity<String> confirmarRecebimento(@RequestBody @Valid EquipamentoAlocadoRecebimentoDTO dto) {
 		equipamentoAlocadoService.confirmarRecebimentoEquipamento(dto);
 		return ResponseEntity.ok("Equipamento recebido com sucesso.");
+	}
+
+	@PutMapping("/{id}/confirmacao/colaborador")
+	public ResponseEntity<EquipamentoAlocadoRespostaDTO> confirmarAlocacaoColaborador(
+			@PathVariable Long id,
+			@RequestBody @Valid AlocacaoConfirmacaoColaboradorDTO dto
+	) {
+		EquipamentoAlocadoRespostaDTO resposta = equipamentoAlocadoService.confirmarAlocacaoPorColaborador(id, dto);
+		return ResponseEntity.ok(resposta);
+	}
+
+	@PutMapping("/{id}/devolucao/colaborador")
+	public ResponseEntity<EquipamentoAlocadoRespostaDTO> registrarDevolucao(
+			@PathVariable Long id,
+			@RequestBody @Valid EquipamentoDevolucaoDTO dto
+	) {
+		EquipamentoAlocadoRespostaDTO resposta = equipamentoAlocadoService.registrarDevolucao(id, dto);
+		return ResponseEntity.ok(resposta);
 	}
 
 }

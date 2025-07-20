@@ -3,6 +3,7 @@ package br.com.raroacademy.projetofinal.controller.equipamento;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,27 +40,28 @@ public class TipoEquipamentoController {
 		return ResponseEntity.ok(tipoEquipamentoService.listarTodos(paginacao));
 	}
 
-	@PostMapping
-	public ResponseEntity<TipoEquipamentoRespostaDTO> cadastrar(@Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
-		return ResponseEntity.ok(tipoEquipamentoService.criar(dto));
-	}
+    @PostMapping
+    public ResponseEntity<TipoEquipamentoRespostaDTO> cadastrar(@Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
+    	TipoEquipamentoRespostaDTO criado = tipoEquipamentoService.criar(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+    }
+    
+    @PutMapping("/{id}")
+    public ResponseEntity<TipoEquipamentoRespostaDTO> atualizar(@PathVariable Long id, @Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
+        TipoEquipamentoRespostaDTO atualizado = tipoEquipamentoService.atualizarTipoEquipamento(id, dto);
+    	return ResponseEntity.status(HttpStatus.CREATED).body(atualizado);
+    }
+    
+    @PatchMapping("/{id}/estoque-minimo")
+    public ResponseEntity<TipoEquipamentoRespostaDTO> atualizarEstoqueMinimo(@PathVariable Long id, @Valid @RequestBody AtualizarTipoEquipamentoEstoqueMinimoDTO dto) {
+    	TipoEquipamentoRespostaDTO atualizado = tipoEquipamentoService.atualizarEstoqueMinimo(id, dto);
+    	return ResponseEntity.status(HttpStatus.ACCEPTED).body(atualizado);
+    }
 
-	@PutMapping("/{id}")
-	public ResponseEntity<TipoEquipamentoRespostaDTO> atualizar(@PathVariable Long id,
-			@Valid @RequestBody TipoEquipamentoRequisicaoDTO dto) {
-		return ResponseEntity.ok(tipoEquipamentoService.atualizarTipoEquipamento(id, dto));
-	}
-
-	@PatchMapping("/{id}/estoque-minimo")
-	public ResponseEntity<TipoEquipamentoRespostaDTO> atualizarEstoqueMinimo(@PathVariable Long id,
-			@Valid @RequestBody AtualizarTipoEquipamentoEstoqueMinimoDTO dto) {
-		return ResponseEntity.ok(tipoEquipamentoService.atualizarEstoqueMinimo(id, dto));
-	}
-
-	@DeleteMapping("/{id}")
-	public ResponseEntity<String> deletar(@PathVariable Long id) {
-		tipoEquipamentoService.deletar(id);
-		return ResponseEntity.ok("Tipo de Equipamento excluído com sucesso!");
-	}
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletar(@PathVariable Long id) {
+        tipoEquipamentoService.deletar(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Tipo de equipamento deletado com sucesso");
+    }
+    
 }

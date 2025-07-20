@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import br.com.raroacademy.projetofinal.exception.colaborador.CpfDuplicadoException;
+import br.com.raroacademy.projetofinal.exception.colaborador.EmailDuplicadoException;
 
 import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
 import org.springframework.http.HttpStatus;
@@ -290,5 +292,15 @@ public class GlobalExceptionHandler {
                 List.of("Verifique se o JSON está bem formado. Ex: valores não podem estar vazios.")
         );
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(resposta);
+    }
+
+    @ExceptionHandler(CpfDuplicadoException.class)
+    public ResponseEntity<String> handleCpf(CpfDuplicadoException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(EmailDuplicadoException.class)
+    public ResponseEntity<String> handleEmail(EmailDuplicadoException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
 }
