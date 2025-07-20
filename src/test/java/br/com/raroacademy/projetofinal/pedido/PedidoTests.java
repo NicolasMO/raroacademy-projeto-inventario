@@ -106,7 +106,7 @@ public class PedidoTests {
 				    {
 				        "idEquipamento": %d,
 				        "numeroSerie": "SERIE1234567",
-				        "dataDevolucao": "2025-01-27"
+				        "dataEntrega": "2025-01-27"
 				    }
 				""".formatted(equipamento.equipamentoId());
 
