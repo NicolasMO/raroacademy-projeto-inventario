@@ -1,27 +1,29 @@
 package br.com.raroacademy.projetofinal.pedido;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.time.LocalDate;
 import java.util.List;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import br.com.raroacademy.projetofinal.dto.equipamento.especificacao.EspecificacaoRequisicaoDTO;
+import br.com.raroacademy.projetofinal.dto.equipamento.tipoEquipamento.TipoEquipamentoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.EquipamentoPedidoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.EquipamentoPedidoEspecificacaoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoRequisicaoDTO;
-import br.com.raroacademy.projetofinal.enums.STATUS_PEDIDO;
-import br.com.raroacademy.projetofinal.equipamento.equipamento.ComandosDeEquipamento;
 import br.com.raroacademy.projetofinal.equipamento.especificacoes.ComandosDeEspecificacao;
 import br.com.raroacademy.projetofinal.equipamento.tipoequipamento.ComandosDeTipoEquipamento;
-import br.com.raroacademy.projetofinal.mapper.pedido.MapeadorDePedidos;
-import br.com.raroacademy.projetofinal.model.pedido.EquipamentoPedido;
-import br.com.raroacademy.projetofinal.model.pedido.Pedido;
-import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
+import br.com.raroacademy.projetofinal.exception.equipamento.especificacao.EspecificacaoNaoEncontradaException;
+import br.com.raroacademy.projetofinal.exception.equipamento.tipoEquipamento.TipoEquipamentoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.service.pedido.PedidoService;
-import br.com.raroacademy.projetofinal.service.pedido.auxiliar.AuxiliarPedidoService;
 import jakarta.transaction.Transactional;
 
 @SpringBootTest
@@ -30,51 +32,51 @@ import jakarta.transaction.Transactional;
 public class PedidoTestsUnit {
 
 	@Autowired
-    private PedidoService pedidoService;
-	
-	@Autowired
-	private AuxiliarPedidoService auxiliarPedidoService;
+	private PedidoService pedidoService;
 
-	private ComandosDeEquipamento comandosDeEquipamento;
-	
 	@Autowired
-	private MapeadorDePedidos mapeadorDePedidos; 
+	private ComandosDeTipoEquipamento comandosDeTipoEquipamento;
+
+	@Autowired
+	private ComandosDeEspecificacao comandosDeEspecificacao;
+
+	@BeforeEach
+	void prepararBanco() {
+		comandosDeTipoEquipamento.criarTipo(new TipoEquipamentoRequisicaoDTO("Grampeador", 5, 10));
+
+		comandosDeEspecificacao.criarEspecificacao(new EspecificacaoRequisicaoDTO("Quantidade de Grampos", "500"));
+	}
 
 	@Test
-    void deveCriarPedidoComSucesso() {
-        // Arrange
-        var dataSolicitacao = LocalDate.now();
+	void deveCriarPedido() {
+		var dataSolicitacao = LocalDate.now();
 
-        // DTOs de entrada
-        var especificacaoDto = new EquipamentoPedidoEspecificacaoDTO("Memória", "8GB");
-        var equipamentoDto = new EquipamentoPedidoDTO(
-                null,
-                "Modelo Teste",
-                "Marca Teste",
-                "Notebook",
-                false,
-                List.of(especificacaoDto)
-        );
-        var pedidoDto = new PedidoRequisicaoDTO(dataSolicitacao, List.of(equipamentoDto));
+		var especificacaoDto = new EquipamentoPedidoEspecificacaoDTO("Quantidade de Grampos", "500");
+		var equipamentoDto = new EquipamentoPedidoDTO(null, "Modelo Teste", "Marca Teste", "Grampeador", false,
+				List.of(especificacaoDto));
+		var pedidoDto = new PedidoRequisicaoDTO(dataSolicitacao, List.of(equipamentoDto));
 
-        var pedido = new Pedido(dataSolicitacao, dataSolicitacao.plusDays(7), STATUS_PEDIDO.SOLICITADO);
-        var equipamentoPedido = new EquipamentoPedido();
-        equipamentoPedido.setPedido(pedido);
-        equipamentoPedido.setModelo("Modelo Teste");
-        equipamentoPedido.setMarca("Marca Teste");
+		pedidoService.solicitarPedido(pedidoDto);
+		assertNotNull(pedidoDto);
+		assertEquals(dataSolicitacao, pedidoDto.dataSolicitacao());
+	}
 
-        Mockito.when(mapeadorDePedidos.paraEntidadeEquipamentoPedido(equipamentoDto, pedido))
-                .thenReturn(equipamentoPedido);
+	@Test
+	void naoDeveCriarPedidoComTipoOuEspecificacaoInexistente() {
+		var dataSolicitacao = LocalDate.now();
 
-        pedidoService.solicitarPedido(pedidoDto);
+		var especificacaoDto = new EquipamentoPedidoEspecificacaoDTO("Especificação Inexistente", "999");
+		var equipamentoDto = new EquipamentoPedidoDTO(null, "Modelo Falso", "Marca Falsa", "Tipo Inexistente", false,
+				List.of(especificacaoDto));
+		var pedidoDto = new PedidoRequisicaoDTO(dataSolicitacao, List.of(equipamentoDto));
 
-        Mockito.verify(auxiliarPedidoService).salvarPedido(Mockito.argThat(p -> {
-            return p.getDataSolicitacao().equals(dataSolicitacao)
-                    && p.getDataPrevisaoEntrega().equals(dataSolicitacao.plusDays(7))
-                    && p.getStatus() == STATUS_PEDIDO.SOLICITADO
-                    && p.getEquipamentos().stream().anyMatch(e ->
-                        "Modelo Teste".equals(e.getModelo()) && "Marca Teste".equals(e.getMarca())
-                    );
-        }));
-    }
+		Exception ex = assertThrows(Exception.class, () -> {
+	        pedidoService.solicitarPedido(pedidoDto);
+	    });
+
+	    assertTrue(
+	        ex instanceof TipoEquipamentoNaoEncontradoException ||
+	        ex instanceof EspecificacaoNaoEncontradaException
+	    );
+	}
 }

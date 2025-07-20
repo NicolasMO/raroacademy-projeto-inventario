@@ -1,6 +1,12 @@
 package br.com.raroacademy.projetofinal.pedido;
 
+import static org.hamcrest.CoreMatchers.anyOf;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
+import static org.springframework.http.MediaType.APPLICATION_JSON;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -21,6 +27,7 @@ import br.com.raroacademy.projetofinal.dto.pedido.EquipamentoPedidoEspecificacao
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoRequisicaoDTO;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import jakarta.transaction.Transactional;
+
 
 @SpringBootTest
 @Transactional
@@ -60,5 +67,34 @@ public class PedidoTests {
 		RestAssuredMockMvc.given().contentType("application/json").body(pedidoDto).when().post("/pedidos").then()
 				.statusCode(200).body(equalTo("Entrega solicitada com sucesso!"));
 	}
+	
+	@Test
+	void deveRetornarErroAoCriarPedidoComTipoOuEspecificacaoInexistente() throws Exception  {
+	    String json = """
+	    {
+	      "dataSolicitacao": "2025-07-18",
+	      "equipamentos": [
+	        {
+	          "modelo": "Modelo Falso",
+	          "marca": "Marca Falsa",
+	          "tipoEquipamento": "Tipo Inexistente",
+	          "entregue": false,
+	          "especificacoes": [
+	            {
+	              "descricao": "Especificação Inexistente",
+	              "valor": "999"
+	            }
+	          ]
+	        }
+	      ]
+	    }
+	    """;
 
+	    mockMvc.perform(post("/pedidos")
+	            .contentType(APPLICATION_JSON)
+	            .content(json))
+	            .andExpect(status().isNotFound())
+	            .andReturn();
+
+	}
 }
