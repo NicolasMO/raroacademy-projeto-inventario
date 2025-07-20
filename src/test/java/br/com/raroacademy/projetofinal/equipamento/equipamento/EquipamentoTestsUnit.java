@@ -122,15 +122,15 @@ public class EquipamentoTestsUnit {
 
 	@Test
 	void deveDeletarEquipamento() {
-	    var numeroSerie = comandosDeEquipamento.criarEquipamentoTeste("NUMSERIE123");
+		var numeroSerie = comandosDeEquipamento.criarEquipamentoTeste("NUMSERIE123");
 
-	    comandosDeEquipamento.deletarPorNumeroSerie(numeroSerie.numeroSerie());
+		comandosDeEquipamento.deletarPorNumeroSerie(numeroSerie.numeroSerie());
 
-	    RuntimeException ex = assertThrows(EquipamentoNaoEncontradoException.class, () -> {
-	        equipamentoService.buscarPorNumeroSerie(numeroSerie.numeroSerie());
-	    });
+		RuntimeException ex = assertThrows(EquipamentoNaoEncontradoException.class, () -> {
+			equipamentoService.buscarPorNumeroSerie(numeroSerie.numeroSerie());
+		});
 
-	    assertEquals("Equipamento com número de série 'NUMSERIE123' não encontrado.", ex.getMessage());
+		assertEquals("Equipamento com número de série 'NUMSERIE123' não encontrado.", ex.getMessage());
 	}
 
 }

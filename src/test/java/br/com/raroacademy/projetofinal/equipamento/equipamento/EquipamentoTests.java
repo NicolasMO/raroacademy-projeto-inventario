@@ -145,8 +145,8 @@ public class EquipamentoTests {
 				.statusCode(201).extract().as(TipoEquipamentoRespostaDTO.class);
 
 		var especificacaoCriada = RestAssuredMockMvc.given().contentType("application/json")
-				.body(new EspecificacaoRequisicaoDTO("Quantidade de Grampos", "500")).when().post("/especificacoes").then()
-				.statusCode(201).extract().as(EspecificacaoRespostaDTO.class);
+				.body(new EspecificacaoRequisicaoDTO("Quantidade de Grampos", "500")).when().post("/especificacoes")
+				.then().statusCode(201).extract().as(EspecificacaoRespostaDTO.class);
 
 		var numeroSerie = "NUMSERIEDEL123";
 		var equipamentoDto = new EquipamentoRequisicaoDTO(numeroSerie, "Modelo X", "Marca Y", LocalDate.now(),

@@ -2,7 +2,6 @@ package br.com.raroacademy.projetofinal.service.equipamento;
 
 import java.util.Set;
 
-import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -15,10 +14,11 @@ import br.com.raroacademy.projetofinal.mapper.equipamento.MapeadorDeEquipamentos
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
-import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
-import br.com.raroacademy.projetofinal.service.estoque.auxiliar.AuxiliarEstoqueService;
-import br.com.raroacademy.projetofinal.service.estoque.EstoqueService;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
+import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
+import br.com.raroacademy.projetofinal.service.estoque.EstoqueService;
+import br.com.raroacademy.projetofinal.service.estoque.auxiliar.AuxiliarEstoqueService;
+import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
 
 @Service
 public class EquipamentoService {
@@ -70,7 +70,6 @@ public class EquipamentoService {
 		TipoEquipamento tipoEquipamento = auxiliarEquipamentoService.buscarTipoPorId(dto.tipoEquipamentoId());
 		Set<Especificacao> especificacoes = auxiliarEquipamentoService
 				.buscarEspecificacoesValidas(dto.especificacoesIds());
-
 		equipamento.atualizarComDTO(dto, tipoEquipamento, especificacoes);
         parametroService.atualizarTaxaMediaDefeituosos(tipoEquipamento.getId());
 
