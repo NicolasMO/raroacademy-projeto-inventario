@@ -35,8 +35,8 @@ public class AlocacaoController {
 
     @GetMapping
     @Operation(summary = "Lista as movimentações paginadas", description = "Método para listar as movimentações de forma paginada")
-    @ApiResponse(responseCode = "201", description = "Movimentação retornada com sucesso")
-    @ApiResponse(responseCode = "400", description = "Movimentação não cadastrada")
+    @ApiResponse(responseCode = "201", description = "Movimentações retornadas com sucesso")
+    @ApiResponse(responseCode = "400", description = "Nenhuma movimentação cadastrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<AlocacaoRespostaDTO>> listarPaginado(
             @RequestParam(defaultValue = "0") int pagina,
@@ -58,7 +58,7 @@ public class AlocacaoController {
     @PostMapping
     @Operation(summary = "Cadastra a alocação", description = "Método para alocar um equipamento para um colaborador")
     @ApiResponse(responseCode = "201", description = "Movimentação criada com sucesso")
-    @ApiResponse(responseCode = "400", description = "Equipamento já associado")
+    @ApiResponse(responseCode = "400", description = "Equipamento já alocado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<AlocacaoRespostaDTO> cadastrar(@Valid @RequestBody AlocacaoRequisicaoDTO dto) {
         return ResponseEntity.ok(alocacaoService.cadastrar(dto));
