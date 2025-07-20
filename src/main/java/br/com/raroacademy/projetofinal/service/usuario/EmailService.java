@@ -7,11 +7,11 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
 @Service
-public class EmailServico {
+public class EmailService {
 
     private final JavaMailSender mailSender;
 
-    public EmailServico(JavaMailSender mailSender) {
+    public EmailService(JavaMailSender mailSender) {
         this.mailSender = mailSender;
     }
 

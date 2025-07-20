@@ -7,15 +7,16 @@ import java.util.stream.Collectors;
 
 import br.com.raroacademy.projetofinal.exception.colaborador.CpfDuplicadoException;
 import br.com.raroacademy.projetofinal.exception.colaborador.EmailDuplicadoException;
+
+import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
 import br.com.raroacademy.projetofinal.exception.alocacao.equipamento.EquipamentoAlocadoNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.enums.StatusEquipamentoInvalidoException;
 import br.com.raroacademy.projetofinal.exception.equipamento.equipamento.EquipamentoNaoEncontradoException;
@@ -40,9 +41,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErroResposta> tratarUsuarioNaoEncontrado(UsuarioNaoEncontradoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(
                 HttpStatus.NOT_FOUND.value(),
-                "Usuário não encontrado",
+                "Requisição inválida",
                 ex.getMessage(),
-                null
+                Collections.singletonList("Usuário não encontrado")
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
@@ -92,9 +93,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErroResposta> tratarTokenInvalido(TokenInvalidoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(
                 HttpStatus.BAD_REQUEST.value(),
-                "Token inválido",
+                "Requisição inválida",
                 ex.getMessage(),
-                null
+                Collections.singletonList("Token inválido")
         );
         return ResponseEntity.badRequest().body(resposta);
     }
@@ -103,9 +104,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErroResposta> tratarTokenExpirado(TokenExpiradoOuUtilizadoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(
                 HttpStatus.BAD_REQUEST.value(),
-                "Token expirado ou já utilizado",
+                "Requisição inválida",
                 ex.getMessage(),
-                null
+                Collections.singletonList("Token expirado ou já utilizado")
         );
         return ResponseEntity.badRequest().body(resposta);
     }
@@ -302,6 +303,4 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleEmail(EmailDuplicadoException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
     }
-
-
 }

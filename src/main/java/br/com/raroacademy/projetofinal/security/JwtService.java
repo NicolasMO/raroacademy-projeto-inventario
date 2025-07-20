@@ -1,5 +1,6 @@
 package br.com.raroacademy.projetofinal.security;
 
+import br.com.raroacademy.projetofinal.exception.usuario.TokenInvalidoException;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Component;
@@ -37,7 +38,7 @@ public class JwtService {
                     .getBody()
                     .getSubject();
         } catch (JwtException e) {
-            return null;
+            throw new TokenInvalidoException("Token JWT inválido ou malformado.");
         }
     }
 }
