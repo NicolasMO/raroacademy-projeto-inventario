@@ -26,104 +26,79 @@ import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarTipo
 
 @Component
 public class MapeadorDePedidos {
-	
+
 	@Autowired
 	private AuxiliarTipoEquipamentoService auxiliarTipoEquipamentoService;
-	
+
 	@Autowired
 	private AuxiliarEspecificacaoService auxiliarEspecificacaoService;
-	
+
 	public static PedidoRespostaPaginaDTO montarPagina(long totalSolicitados, long totalEntregues, long totalPendentes,
-			    List<PedidoRespostaDTO> entregasDTO, int numeroPagina, int totalPaginas, long totalElementos) 
-	{    
-		return new PedidoRespostaPaginaDTO( totalSolicitados, totalEntregues, totalPendentes,
-		        entregasDTO, numeroPagina, totalPaginas, totalElementos
-    		);
+			List<PedidoRespostaDTO> entregasDTO, int numeroPagina, int totalPaginas, long totalElementos) {
+		return new PedidoRespostaPaginaDTO(totalSolicitados, totalEntregues, totalPendentes, entregasDTO, numeroPagina,
+				totalPaginas, totalElementos);
 	}
-	
-	public Equipamento paraEntidadeEquipamento(EquipamentoPedido equipamentoPedido, String numeroSerie, LocalDate dataEntrega) {
-        Set<Especificacao> especificacoes = equipamentoPedido.getEspecificacoes().stream()
-        		.map(especificacao -> auxiliarEspecificacaoService.buscarEspecificacaoPorDescricaoEValor(
-        					especificacao.getDescricao(), especificacao.getValor()
-    					)).collect(Collectors.toSet());
 
-        return new Equipamento(
-        		numeroSerie,
-        		equipamentoPedido.getMarca(),
-        		equipamentoPedido.getModelo(),
-        		dataEntrega,
-        		0,
-        		STATUS_EQUIPAMENTO.DISPONIVEL,
-        		equipamentoPedido.getTipoEquipamento(),
-        		especificacoes
-    		);
-    }
-	
+	public Equipamento paraEntidadeEquipamento(EquipamentoPedido equipamentoPedido, String numeroSerie,
+			LocalDate dataEntrega) {
+		Set<Especificacao> especificacoes = equipamentoPedido.getEspecificacoes().stream()
+				.map(especificacao -> auxiliarEspecificacaoService
+						.buscarEspecificacaoPorDescricaoEValor(especificacao.getDescricao(), especificacao.getValor()))
+				.collect(Collectors.toSet());
+
+		return new Equipamento(numeroSerie, equipamentoPedido.getMarca(), equipamentoPedido.getModelo(), dataEntrega, 0,
+				STATUS_EQUIPAMENTO.DISPONIVEL, equipamentoPedido.getTipoEquipamento(), especificacoes);
+	}
+
 	public Pedido criaOPedidoComEquipamentos(PedidoRequisicaoDTO dto) {
-        Pedido pedido = new Pedido(dto.dataSolicitacao(), dto.dataSolicitacao().plusDays(7), STATUS_PEDIDO.SOLICITADO);
+		Pedido pedido = new Pedido(dto.dataSolicitacao(), dto.dataSolicitacao().plusDays(7), STATUS_PEDIDO.SOLICITADO);
 
-        Set<EquipamentoPedido> equipamentos = dto.equipamentos().stream()
-            .map(equipDTO -> paraEntidadeEquipamentoPedido(equipDTO, pedido))
-            .collect(Collectors.toSet());
+		Set<EquipamentoPedido> equipamentos = dto.equipamentos().stream()
+				.map(equipDTO -> paraEntidadeEquipamentoPedido(equipDTO, pedido)).collect(Collectors.toSet());
 
-        pedido.setEquipamentos(equipamentos);
-        return pedido;
-    }
-
-    public EquipamentoPedido paraEntidadeEquipamentoPedido(EquipamentoPedidoDTO equipDTO, Pedido pedido) {
-        TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorNome(equipDTO.tipoEquipamento());
-
-        EquipamentoPedido equipamentoPedido = new EquipamentoPedido(pedido, equipDTO.marca(), equipDTO.modelo(), tipoEquipamento);
-
-        Set<EquipamentoPedidoEspecificacao> especificacoes = equipDTO.especificacoes().stream()
-            .map(especDTO -> mapearEspecificacao(especDTO, equipamentoPedido))
-            .collect(Collectors.toSet());
-
-        equipamentoPedido.setEspecificacoes(especificacoes);
-
-        return equipamentoPedido;
-    }	
-	
-	public PedidoRespostaDTO paraPedidoRespostaDTO(Pedido pedido) {
-		List<EquipamentoPedidoDTO> equipamentosDTO = pedido.getEquipamentos()
-				.stream()
-				.map(this::paraEquipamentoPedidoDTO)
-				.collect(Collectors.toList());
-		
-		return new PedidoRespostaDTO(
-				pedido.getId(),
-				pedido.getDataSolicitacao(),
-				pedido.getDataPrevisaoEntrega(),
-				pedido.getDataEntrega(),
-				pedido.getStatus().name(),
-				equipamentosDTO
-			);
+		pedido.setEquipamentos(equipamentos);
+		return pedido;
 	}
-	
+
+	public EquipamentoPedido paraEntidadeEquipamentoPedido(EquipamentoPedidoDTO equipDTO, Pedido pedido) {
+		TipoEquipamento tipoEquipamento = auxiliarTipoEquipamentoService.buscarTipoPorNome(equipDTO.tipoEquipamento());
+
+		EquipamentoPedido equipamentoPedido = new EquipamentoPedido(pedido, equipDTO.marca(), equipDTO.modelo(),
+				tipoEquipamento);
+
+		Set<EquipamentoPedidoEspecificacao> especificacoes = equipDTO.especificacoes().stream()
+				.map(especDTO -> mapearEspecificacao(especDTO, equipamentoPedido)).collect(Collectors.toSet());
+
+		equipamentoPedido.setEspecificacoes(especificacoes);
+
+		return equipamentoPedido;
+	}
+
+	public PedidoRespostaDTO paraPedidoRespostaDTO(Pedido pedido) {
+		List<EquipamentoPedidoDTO> equipamentosDTO = pedido.getEquipamentos().stream()
+				.map(this::paraEquipamentoPedidoDTO).collect(Collectors.toList());
+
+		return new PedidoRespostaDTO(pedido.getId(), pedido.getDataSolicitacao(), pedido.getDataPrevisaoEntrega(),
+				pedido.getDataEntrega(), pedido.getStatus().name(), equipamentosDTO);
+	}
+
 	public EquipamentoPedidoDTO paraEquipamentoPedidoDTO(EquipamentoPedido equipamento) {
-        List<EquipamentoPedidoEspecificacaoDTO> especificacoesDTO = equipamento.getEspecificacoes().stream()
-            .	map(this::paraEquipamentoPedidoEspecificacaoDTO)
-            	.collect(Collectors.toList());
+		List<EquipamentoPedidoEspecificacaoDTO> especificacoesDTO = equipamento.getEspecificacoes().stream()
+				.map(this::paraEquipamentoPedidoEspecificacaoDTO).collect(Collectors.toList());
 
-        return new EquipamentoPedidoDTO(
-        		equipamento.getId(),
-        		equipamento.getModelo(),
-        		equipamento.getMarca(),
-        		equipamento.getTipoEquipamento().getNome(),
-        		equipamento.isEntregue(),
-	            especificacoesDTO
-    		);
-    }
+		return new EquipamentoPedidoDTO(equipamento.getId(), equipamento.getModelo(), equipamento.getMarca(),
+				equipamento.getTipoEquipamento().getNome(), equipamento.isEntregue(), especificacoesDTO);
+	}
 
-    public EquipamentoPedidoEspecificacaoDTO paraEquipamentoPedidoEspecificacaoDTO(EquipamentoPedidoEspecificacao espec) {
-        return new EquipamentoPedidoEspecificacaoDTO(
-	            espec.getDescricao(),
-	            espec.getValor()
-    		);
-    }
-    
-    private EquipamentoPedidoEspecificacao mapearEspecificacao(EquipamentoPedidoEspecificacaoDTO especDTO, EquipamentoPedido equipamentoPedido) {
-        Especificacao espec = auxiliarEspecificacaoService.buscarEspecificacaoPorDescricaoEValor(especDTO.descricao(), especDTO.valor());
-        return new EquipamentoPedidoEspecificacao(espec.getDescricao(), espec.getValor(), equipamentoPedido);
-    }
+	public EquipamentoPedidoEspecificacaoDTO paraEquipamentoPedidoEspecificacaoDTO(
+			EquipamentoPedidoEspecificacao espec) {
+		return new EquipamentoPedidoEspecificacaoDTO(espec.getDescricao(), espec.getValor());
+	}
+
+	private EquipamentoPedidoEspecificacao mapearEspecificacao(EquipamentoPedidoEspecificacaoDTO especDTO,
+			EquipamentoPedido equipamentoPedido) {
+		Especificacao espec = auxiliarEspecificacaoService.buscarEspecificacaoPorDescricaoEValor(especDTO.descricao(),
+				especDTO.valor());
+		return new EquipamentoPedidoEspecificacao(espec.getDescricao(), espec.getValor(), equipamentoPedido);
+	}
 }

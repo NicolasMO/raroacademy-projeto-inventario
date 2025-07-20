@@ -5,10 +5,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 
-public interface EquipamentoRepository extends JpaRepository<Equipamento, String>{
-    long countByTipoEquipamentoId(Long tipoEquipamentoId);
+public interface EquipamentoRepository extends JpaRepository<Equipamento, String> {
+	long countByTipoEquipamentoId(Long tipoEquipamentoId);
 
-    long countByTipoEquipamentoIdAndStatus(Long tipoEquipamentoId, STATUS_EQUIPAMENTO status);
-
+	long countByTipoEquipamentoIdAndStatus(Long tipoEquipamentoId, STATUS_EQUIPAMENTO status);
 
 }

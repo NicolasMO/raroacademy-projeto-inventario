@@ -2,8 +2,6 @@ package br.com.raroacademy.projetofinal.controller.alocacao;
 
 import java.time.LocalDate;
 
-import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoConfirmacaoColaboradorDTO;
-import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoDevolucaoDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -17,14 +15,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.raroacademy.projetofinal.dto.alocacao.AlocacaoConfirmacaoColaboradorDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRecebimentoDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRelatorioDTO;
 import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoAlocadoRespostaDTO;
+import br.com.raroacademy.projetofinal.dto.alocacaoEquipamento.EquipamentoDevolucaoDTO;
 import br.com.raroacademy.projetofinal.service.alocacao.EquipamentoAlocadoService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/alocacoes/equipamentos")
+@RequestMapping("/alocacao/equipamentos")
 public class EquipamentoAlocadoController {
 
 	@Autowired
@@ -63,19 +63,15 @@ public class EquipamentoAlocadoController {
 	}
 
 	@PutMapping("/{id}/confirmacao/colaborador")
-	public ResponseEntity<EquipamentoAlocadoRespostaDTO> confirmarAlocacaoColaborador(
-			@PathVariable Long id,
-			@RequestBody @Valid AlocacaoConfirmacaoColaboradorDTO dto
-	) {
+	public ResponseEntity<EquipamentoAlocadoRespostaDTO> confirmarAlocacaoColaborador(@PathVariable Long id,
+			@RequestBody @Valid AlocacaoConfirmacaoColaboradorDTO dto) {
 		EquipamentoAlocadoRespostaDTO resposta = equipamentoAlocadoService.confirmarAlocacaoPorColaborador(id, dto);
 		return ResponseEntity.ok(resposta);
 	}
 
 	@PutMapping("/{id}/devolucao/colaborador")
-	public ResponseEntity<EquipamentoAlocadoRespostaDTO> registrarDevolucao(
-			@PathVariable Long id,
-			@RequestBody @Valid EquipamentoDevolucaoDTO dto
-	) {
+	public ResponseEntity<EquipamentoAlocadoRespostaDTO> registrarDevolucao(@PathVariable Long id,
+			@RequestBody @Valid EquipamentoDevolucaoDTO dto) {
 		EquipamentoAlocadoRespostaDTO resposta = equipamentoAlocadoService.registrarDevolucao(id, dto);
 		return ResponseEntity.ok(resposta);
 	}

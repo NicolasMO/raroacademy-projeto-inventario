@@ -43,7 +43,7 @@ public class PedidoService {
 		pedido.setEquipamentos(equipamentos);
 
 		auxiliarPedidoService.salvarPedido(pedido);
-		
+
 		return mapeadorDePedidos.paraPedidoRespostaDTO(pedido);
 	}
 
@@ -96,7 +96,8 @@ public class PedidoService {
 		EquipamentoPedido equipamentoPedido = auxiliarPedidoService.buscarEquipamentoEntregaPorId(dto.idEquipamento());
 		auxiliarPedidoService.validacaoEquipamentoConfirmado(dto, equipamentoPedido);
 
-		Equipamento equipamento = mapeadorDePedidos.paraEntidadeEquipamento(equipamentoPedido, dto.numeroSerie(), dto.dataEntrega());
+		Equipamento equipamento = mapeadorDePedidos.paraEntidadeEquipamento(equipamentoPedido, dto.numeroSerie(),
+				dto.dataEntrega());
 		auxiliarPedidoService.confirmarEntregaEquipamento(equipamento);
 
 		auxiliarPedidoService.verificacaoEquipamentosEntreguesDoPedido(equipamentoPedido, dto.dataEntrega());

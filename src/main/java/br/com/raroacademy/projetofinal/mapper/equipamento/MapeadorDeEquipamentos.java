@@ -15,34 +15,19 @@ import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
 @Component
 public class MapeadorDeEquipamentos {
 
-    public static EquipamentoRespostaDTO paraEquipamentoRespostaDTO(Equipamento equipamento) {
-        List<EspecificacaoRespostaDTO> especificacoes = equipamento.getEspecificacoes()
-            .stream()
-            .map(espec -> new EspecificacaoRespostaDTO(espec.getId(), espec.getDescricao(), espec.getValor()))
-            .toList();
+	public static EquipamentoRespostaDTO paraEquipamentoRespostaDTO(Equipamento equipamento) {
+		List<EspecificacaoRespostaDTO> especificacoes = equipamento.getEspecificacoes().stream()
+				.map(espec -> new EspecificacaoRespostaDTO(espec.getId(), espec.getDescricao(), espec.getValor()))
+				.toList();
 
-        return new EquipamentoRespostaDTO(
-            equipamento.getNumeroSerie(),
-            equipamento.getModelo(),
-            equipamento.getMarca(),
-            equipamento.getDataAquisicao(),
-            equipamento.getTempoUso(),
-            equipamento.getStatus(),
-            equipamento.getTipoEquipamento().getNome(),
-            especificacoes
-        );
-    }
-    
-    public static Equipamento paraEntidadeEquipamento(EquipamentoRequisicaoDTO dto, TipoEquipamento tipo, Set<Especificacao> especificacoes) {
-        return new Equipamento(
-            dto.numeroSerie(),
-            dto.modelo(),
-            dto.marca(),
-            dto.dataAquisicao(),
-            0,
-            dto.statusEquipamento(),
-            tipo,
-            especificacoes
-        );
-    }
+		return new EquipamentoRespostaDTO(equipamento.getNumeroSerie(), equipamento.getModelo(), equipamento.getMarca(),
+				equipamento.getDataAquisicao(), equipamento.getTempoUso(), equipamento.getStatus(),
+				equipamento.getTipoEquipamento().getNome(), especificacoes);
+	}
+
+	public static Equipamento paraEntidadeEquipamento(EquipamentoRequisicaoDTO dto, TipoEquipamento tipo,
+			Set<Especificacao> especificacoes) {
+		return new Equipamento(dto.numeroSerie(), dto.modelo(), dto.marca(), dto.dataAquisicao(), 0,
+				dto.statusEquipamento(), tipo, especificacoes);
+	}
 }
