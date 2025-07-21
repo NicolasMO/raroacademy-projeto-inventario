@@ -63,7 +63,8 @@ F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\enums\STATUS_EQUI
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\enums\STATUS_PEDIDO.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\enums\TipoToken.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\exception\alocacao\equipamento\EquipamentoAlocadoNaoEncontradoException.java
-F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\exception\colaborador\ColaboradorHandler.java
+F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\exception\colaborador\CpfDuplicadoException.java
+F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\exception\colaborador\EmailDuplicadoException.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\exception\enums\StatusEquipamentoInvalidoException.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\exception\equipamento\equipamento\EquipamentoNaoEncontradoException.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\exception\equipamento\equipamento\NumeroSerieDuplicadoException.java
@@ -112,11 +113,11 @@ F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\equipa
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\equipamento\EspecificacaoRepository.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\equipamento\TipoEquipamentoRepository.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\estoque\EstoqueRepository.java
-F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\parametro\ParametroRepositorio.java
-F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\parametro\TempoEnvioPorRegiaoRepositorio.java
+F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\parametro\ParametroRepository.java
+F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\parametro\TempoEnvioPorRegiaoRepository.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\pedido\PedidoRepository.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\usuario\TokenUsuarioRepository.java
-F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\usuario\UsuarioRepositorio.java
+F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\repository\usuario\UsuarioRepository.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\security\FiltroAutenticacaoJwt.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\security\JwtService.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\service\alocacao\AlocacaoService.java
@@ -135,7 +136,7 @@ F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\service\estoque\E
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\service\parametro\ParametroService.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\service\pedido\auxiliar\AuxiliarPedidoService.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\service\pedido\PedidoService.java
-F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\service\usuario\EmailServico.java
-F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\service\usuario\UsuarioServico.java
+F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\service\usuario\EmailService.java
+F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\service\usuario\UsuarioService.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\validation\usuario\SenhaForte.java
 F:\projeto-final\src\main\java\br\com\raroacademy\projetofinal\validation\usuario\SenhaForteValidator.java

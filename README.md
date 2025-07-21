@@ -317,25 +317,13 @@ Gera relatório com JaCoCo
 ./mvn clean verify
 ```
 
----
+Documento inicial para organizar o projeto com as documentações de cada parte.
 
-## 🧑‍💻 Equipe
-
-| Membros da equipe            |
-|------------------------------|
-| Maicon Pacheco de Queiroz    |
-| Joice Gonçalves Rosa Rezende |
-| Nicolas Martins de Oliveira  |
-| Mateus Rocha Gonçalves       |
-
----
-
-## 📌 Observações
-
-- E-mail criado exclusivamente para testes de envio para api
-- E-mail: projetofinalacademy@gmail.com
-- Senha: java123456*
-- Swagger disponível localmente em: `http://localhost:8080/swagger-ui/index.html#/`, com a aplicação rodando.
-
-
----
+- Configuração do Docker: [DOCKER](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/blob/develop/CONFIG_DOCKER.md)
+- Repository: [REPOSITORY](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/blob/develop/REPOSITORY.md)
+- Models: [MODELS](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/model)
+- Services: [SERVICES](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/service)
+- Controllers: [CONTROLLERS](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/controller)
+- Configurations: [CONFIG](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/config)
+- Data Transfer Objects: [DTO](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/dto)
+- Enums: [ENUM](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/enums)
