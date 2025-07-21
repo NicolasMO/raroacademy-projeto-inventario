@@ -59,10 +59,10 @@ public class ColaboradorController {
     @ApiResponse(responseCode = "400", description = "Nenhum colaborador cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<ColaboradorRespostaDTO>> buscarTodosColaboradores(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanho
     ) {
-        Pageable paginacao = PageRequest.of(page, size);
+        Pageable paginacao = PageRequest.of(pagina, tamanho);
         Page<ColaboradorRespostaDTO> paginaResultado = service.buscarTodosColaboradoresPaginados(paginacao);
 
         return ResponseEntity.ok(paginaResultado);
@@ -104,10 +104,10 @@ public class ColaboradorController {
     @ApiResponse(responseCode = "400", description = "Nenhum colaborador inativado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<ColaboradorRespostaDTO>> listarInativos(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanho
     ) {
-        Pageable paginacao = PageRequest.of(page, size);
+        Pageable paginacao = PageRequest.of(pagina, tamanho);
         Page<ColaboradorRespostaDTO> paginaResultado =  service.buscarColaboradoresInativos(paginacao);
         return ResponseEntity.ok(paginaResultado);
     }
@@ -138,10 +138,10 @@ public class ColaboradorController {
     @ApiResponse(responseCode = "400", description = "Nenhum colaborador novo")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<ColaboradorRespostaDTO>> buscarNovasContratacoes(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanho
     ) {
-        Pageable paginacao = PageRequest.of(page, size, Sort.by("dataAdmissao").ascending());
+        Pageable paginacao = PageRequest.of(pagina, tamanho, Sort.by("dataAdmissao").ascending());
 
         Page<ColaboradorRespostaDTO> paginaResultado = service.buscarNovasContratacoesPaginadas(paginacao);
 

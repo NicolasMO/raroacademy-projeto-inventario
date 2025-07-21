@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class EnderecoMapper {
 
-    // 🔹 Criação completa
     public EnderecoColaborador toEntity(EnderecoRequisicaoDTO viaCepDTO, EnderecoRequisicaoDTO dto, String cepLimpo) {
         EnderecoColaborador endereco = new EnderecoColaborador();
         endereco.setCep(cepLimpo);
@@ -22,7 +21,6 @@ public class EnderecoMapper {
         return endereco;
     }
 
-    // 🔹 Conversão para DTO de resposta
     public EnderecoRespostaDTO toRespostaDTO(EnderecoColaborador entity) {
         return new EnderecoRespostaDTO(
                 entity.getLogradouro(),
@@ -34,7 +32,6 @@ public class EnderecoMapper {
         );
     }
 
-    // 🔹 Atualização completa (em atualizações PUT)
     public void atualizar(EnderecoColaborador endereco, EnderecoRequisicaoDTO viaCepDTO, EnderecoRequisicaoDTO dto, String cepLimpo) {
         endereco.setCep(cepLimpo);
         endereco.setUf(viaCepDTO.uf());
@@ -45,7 +42,6 @@ public class EnderecoMapper {
         endereco.setRegiao(viaCepDTO.regiao());
     }
 
-    // 🔹 Atualização parcial (PATCH)
     public void atualizarParcial(EnderecoColaborador endereco, EnderecoRequisicaoDTO viaCepDTO, EnderecoParcialDTO dto, String cepLimpo) {
         if (dto.cep() != null) endereco.setCep(cepLimpo);
         if (dto.tipo_endereco() != null) endereco.setTipoEndereco(dto.tipo_endereco());
