@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import br.com.raroacademy.projetofinal.TestMocks;
 import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
@@ -51,23 +52,12 @@ class ColaboradorServiceTest {
 
     @Test
     void deveSalvarColaboradorComSucesso() {
-        EnderecoRequisicaoDTO enderecoViaCep = new EnderecoRequisicaoDTO(
-                "70200-001", "Residencial", "SQN 204 Bloco A", "Asa Norte", "DF", "Distrito Federal", "Centro-Oeste"
-        );
-
-        ColaboradorRequisicaoDTO dto = new ColaboradorRequisicaoDTO(
-                "Maicon Oliveira",
-                "maicon.oliveira@email.com",
-                "12345678901",
-                "Desenvolvedor Back-End",
-                "(61) 99999-1234",
-                enderecoViaCep,
-                Date.valueOf("2024-07-15"),
-                Date.valueOf("2025-07-15")
-        );
+        EnderecoRequisicaoDTO enderecoViaCep = TestMocks.enderecoRequisicaoDTO();
+        ColaboradorRequisicaoDTO dto = TestMocks.novaRequisicaoColaborador();
 
         EnderecoColaborador enderecoEntity = new EnderecoColaborador();
         Colaborador colaboradorEntity = new Colaborador();
+
 
         when(colaboradorRepository.existsByCpf(dto.cpf())).thenReturn(false);
         when(colaboradorRepository.existsByEmail(dto.email())).thenReturn(false);
@@ -75,7 +65,9 @@ class ColaboradorServiceTest {
         when(enderecoMapper.toEntity(enderecoViaCep, dto.endereco(), "70200001")).thenReturn(enderecoEntity);
         when(colaboradorMapper.toEntity(dto, enderecoEntity)).thenReturn(colaboradorEntity);
 
+
         assertDoesNotThrow(() -> colaboradorService.salvarColaborador(dto));
+
 
         verify(colaboradorRepository).save(colaboradorEntity);
     }
@@ -108,7 +100,7 @@ class ColaboradorServiceTest {
 
     @Test
     void deveLancarExcecaoCpfDuplicadoAoSalvar() {
-        ColaboradorRequisicaoDTO dto = buildColaboradorDTO();
+        ColaboradorRequisicaoDTO dto = TestMocks.novaRequisicaoColaborador();
 
         when(colaboradorRepository.existsByCpf(dto.cpf())).thenReturn(true);
 
@@ -116,9 +108,10 @@ class ColaboradorServiceTest {
         verify(colaboradorRepository).existsByCpf(dto.cpf());
     }
 
+
     @Test
     void deveLancarExcecaoEmailDuplicadoAoSalvar() {
-        ColaboradorRequisicaoDTO dto = buildColaboradorDTO();
+        ColaboradorRequisicaoDTO dto = TestMocks.novaRequisicaoColaborador();
         when(colaboradorRepository.existsByCpf(dto.cpf())).thenReturn(false);
         when(colaboradorRepository.existsByEmail(dto.email())).thenReturn(true);
 
@@ -126,20 +119,14 @@ class ColaboradorServiceTest {
         verify(colaboradorRepository).existsByEmail(dto.email());
     }
 
+
+
+
     @Test
     void deveBuscarColaboradorPorIdComSucesso() {
         Long id = 5L;
         Colaborador colaborador = new Colaborador();
-        ColaboradorRespostaDTO resposta = new ColaboradorRespostaDTO(
-                id,
-                "Maicon",
-                "maicon@email.com",
-                "123",
-                "Dev",
-                "6199",
-                Date.valueOf("2025-07-15"),
-                Date.valueOf("2025-08-15"),
-                null);
+        ColaboradorRespostaDTO resposta = TestMocks.novaRespostaDTO();
 
         when(colaboradorRepository.findById(id)).thenReturn(Optional.of(colaborador));
         when(colaboradorMapper.toRespostaDTO(colaborador)).thenReturn(resposta);
@@ -148,6 +135,7 @@ class ColaboradorServiceTest {
         assertEquals("Maicon", resultado.nome());
     }
 
+
     @Test
     void deveLancarExcecaoAoBuscarIdInexistente() {
         Long id = 99L;
@@ -155,6 +143,7 @@ class ColaboradorServiceTest {
 
         assertThrows(EntityNotFoundException.class, () -> colaboradorService.buscarPorId(id));
     }
+
 
     @Test
     void deveDesativarColaboradorComSucesso() {
@@ -172,7 +161,7 @@ class ColaboradorServiceTest {
     @Test
     void deveLancarExcecaoQuandoIdNaoExisteAoAtualizar(){
         Long id = 100L;
-        ColaboradorRequisicaoDTO dto = buildColaboradorDTO();
+        ColaboradorRequisicaoDTO dto = TestMocks.novaRequisicaoColaborador();
 
         when(colaboradorRepository.findById(id)).thenReturn(Optional.empty());
         assertThrows(EntityNotFoundException.class, ()-> colaboradorService.atualizarPorId(id,dto));
@@ -182,9 +171,9 @@ class ColaboradorServiceTest {
     void deveLancarExcecaoCpfDuplicadoAoAtualizar() {
         Long id = 1L;
         Colaborador colaboradorExistente = new Colaborador();
-        ColaboradorRequisicaoDTO dto = buildColaboradorDTO();
+        ColaboradorRequisicaoDTO dto = TestMocks.novaRequisicaoColaborador();
 
-        EnderecoRequisicaoDTO enderecoViaCep = buildEnderecoDTO();
+        EnderecoRequisicaoDTO enderecoViaCep = TestMocks.enderecoRequisicaoDTO();
         when(viaCepClient.getEndereco("70200001")).thenReturn(enderecoViaCep);
 
         when(colaboradorRepository.findById(id)).thenReturn(Optional.of(colaboradorExistente));
@@ -199,9 +188,9 @@ class ColaboradorServiceTest {
         Long id = 2L;
 
         Colaborador colaborador = new Colaborador();
-        ColaboradorRequisicaoDTO dto = buildColaboradorDTO();
+        ColaboradorRequisicaoDTO dto = TestMocks.novaRequisicaoColaborador();
 
-        EnderecoRequisicaoDTO enderecoViaCep = buildEnderecoDTO();
+        EnderecoRequisicaoDTO enderecoViaCep = TestMocks.enderecoRequisicaoDTO();
         when(viaCepClient.getEndereco("70200001")).thenReturn(enderecoViaCep);
 
         when(colaboradorRepository.findById(id)).thenReturn(Optional.of(colaborador));
@@ -214,10 +203,9 @@ class ColaboradorServiceTest {
     @Test
     void deveLancarEcecaoEnderecoInvalidoAoAtualizar() {
         Long id = 3L;
-        Colaborador colaborador = new Colaborador();
-        ColaboradorRequisicaoDTO dto = buildColaboradorDTO();
-        EnderecoRequisicaoDTO viaCep = buildEnderecoDTO();
-        EnderecoColaborador endereco = new EnderecoColaborador();
+        Colaborador colaborador = new Colaborador(); // sem endereço
+        ColaboradorRequisicaoDTO dto = TestMocks.novaRequisicaoColaborador();
+        EnderecoRequisicaoDTO viaCep = TestMocks.enderecoRequisicaoDTO();
 
         when(colaboradorRepository.findById(id)).thenReturn(Optional.of(colaborador));
         when(colaboradorRepository.cpfDuplicadoParaOutro(id, dto.cpf())).thenReturn(false);
@@ -237,8 +225,8 @@ class ColaboradorServiceTest {
         EnderecoColaborador endereco = new EnderecoColaborador();
         colaborador.setEndereco(endereco);
 
-        ColaboradorRequisicaoDTO dto = buildColaboradorDTO();
-        EnderecoRequisicaoDTO viaCep = buildEnderecoDTO();
+        ColaboradorRequisicaoDTO dto = TestMocks.novaRequisicaoColaborador();
+        EnderecoRequisicaoDTO viaCep = TestMocks.enderecoRequisicaoDTO();
 
         when(colaboradorRepository.findById(id)).thenReturn(Optional.of(colaborador));
         when(colaboradorRepository.cpfDuplicadoParaOutro(id, dto.cpf())).thenReturn(false);
@@ -255,30 +243,19 @@ class ColaboradorServiceTest {
     @Test
     void deveAtualizarParcialComSucesso() {
         Long id = 10L;
+        EnderecoRequisicaoDTO enderecoViaCep = TestMocks.enderecoRequisicaoDTO();
+        ColaboradorAtualizacaoParcialDTO dto = TestMocks.novaRequisicaoAtualizaParcial();
 
-        EnderecoRequisicaoDTO enderecoViaCep = new EnderecoRequisicaoDTO(
-                "70200-001", "Residencial", "SQN 204 Bloco A", "Asa Norte", "DF", "Distrito Federal", "Centro-Oeste"
-        );
-
-        ColaboradorAtualizacaoParcialDTO dto = new ColaboradorAtualizacaoParcialDTO(
-                "Maicon Oliveira",
-                "maicon.oliveira@email.com",
-                "12345678901",
-                "Desenvolvedor Back-End",
-                "(61) 99999-1234",
-                Date.valueOf("2024-07-15"),
-                Date.valueOf("2025-07-15"),
-                new EnderecoParcialDTO("70200-001", "Residencial")
-        );
-
-        Colaborador colaborador = new Colaborador();
+                Colaborador colaborador = new Colaborador();
         EnderecoColaborador endereco = new EnderecoColaborador();
         colaborador.setEndereco(endereco);
+
 
         when(colaboradorRepository.findById(id)).thenReturn(Optional.of(colaborador));
         when(colaboradorRepository.cpfDuplicadoParaOutro(id, dto.cpf())).thenReturn(false);
         when(colaboradorRepository.emailDuplicadoParaOutro(id, dto.email())).thenReturn(false);
         when(viaCepClient.getEndereco("70200001")).thenReturn(enderecoViaCep);
+
 
         doAnswer(inv -> {
             Colaborador c = inv.getArgument(0);
@@ -294,6 +271,7 @@ class ColaboradorServiceTest {
         }).when(colaboradorMapper).atualizarParcial(any(), any());
 
         doNothing().when(enderecoMapper).atualizarParcial(endereco, enderecoViaCep, dto.endereco(), "70200001");
+
 
         assertDoesNotThrow(() -> colaboradorService.atualizarParcial(id, dto));
 
@@ -315,7 +293,7 @@ class ColaboradorServiceTest {
     void deveBuscarTodosColaboradoresPaginados() {
         Pageable pageable = PageRequest.of(0, 10);
         Colaborador colaborador = new Colaborador();
-        ColaboradorRespostaDTO resposta = new ColaboradorRespostaDTO(1L, "Maicon", "maicon@email.com", "123", "Dev", "61",Date.valueOf("2025-07-15"), null, null);
+        ColaboradorRespostaDTO resposta = TestMocks.novaRespostaDTO2();
         Page<Colaborador> page = new PageImpl<>(List.of(colaborador));
 
         when(colaboradorRepository.findByStatusAtivoTrue(pageable)).thenReturn(page);
@@ -331,7 +309,7 @@ class ColaboradorServiceTest {
     void deveBuscarColaboradoresInativos() {
         Pageable pageable = PageRequest.of(0, 10);
         Colaborador colaborador = new Colaborador();
-        ColaboradorRespostaDTO resposta = new ColaboradorRespostaDTO(2L, "Inativo", "inativo@email.com", "321", "Tester", "62", Date.valueOf("2025-07-15"), null, null);
+        ColaboradorRespostaDTO resposta = TestMocks.novaRespostaDTO3();
         Page<Colaborador> page = new PageImpl<>(List.of(colaborador));
 
         when(colaboradorRepository.findByStatusAtivoFalse(pageable)).thenReturn(page);
@@ -346,21 +324,10 @@ class ColaboradorServiceTest {
     @Test
     void deveBuscarNovasContratacoesPaginadas() {
         Pageable pageable = PageRequest.of(0, 10);
-        Date hoje = Date.valueOf(LocalDate.now());
         Date admissaoFutura = Date.valueOf(LocalDate.now().plusDays(1));
         Colaborador colaborador = new Colaborador();
         colaborador.setDataAdmissao(Date.valueOf(LocalDate.now().plusDays(1)));
-        ColaboradorRespostaDTO resposta = new ColaboradorRespostaDTO(
-                3L,
-                "Novo",
-                "novo@email.com",
-                "999",
-                "Analista",
-                "63",
-                admissaoFutura,
-                null,
-                null
-        );
+        ColaboradorRespostaDTO resposta = TestMocks.novaRespostaDTO4(admissaoFutura);
         Page<Colaborador> page = new PageImpl<>(List.of(colaborador));
 
         when(colaboradorRepository.findByDataAdmissaoGreaterThanEqual(LocalDate.now(), pageable)).thenReturn(page);
