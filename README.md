@@ -26,7 +26,7 @@ Este sistema realiza:
 - Lombok
 - JWT (jjwt-api, impl, jackson)
 - OpenFeign (para integração com ViaCEP)
-- Swagger (⚠deve ser incluído: springdoc-openapi)
+- Swagger (deve ser incluído: springdoc-openapi)
 - Spring Validation (Bean Validation API)
 - Spring Web (para criação da API REST)
 - Postman (ferramenta de testes)
@@ -152,7 +152,7 @@ Essa notificação informa:
 
 ---
 
-## ⚙️ Módulo de Parâmetros
+## ⚙️ FUncionalidade de Parâmetros
 > O módulo de parâmetros reúne indicadores operacionais essenciais para cada tipo de equipamento, como:
 - Tempo médio de envio por região.
 - Tempo médio de consumo de estoque.
@@ -317,13 +317,25 @@ Gera relatório com JaCoCo
 ./mvn clean verify
 ```
 
-Documento inicial para organizar o projeto com as documentações de cada parte.
+---
 
-- Configuração do Docker: [DOCKER](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/blob/develop/CONFIG_DOCKER.md)
-- Repository: [REPOSITORY](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/blob/develop/REPOSITORY.md)
-- Models: [MODELS](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/model)
-- Services: [SERVICES](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/service)
-- Controllers: [CONTROLLERS](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/controller)
-- Configurations: [CONFIG](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/config)
-- Data Transfer Objects: [DTO](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/dto)
-- Enums: [ENUM](https://git.raroacademy.com.br/nicolas.oliveira/projeto-final/-/tree/develop/src/main/java/br/com/raroacademy/projetofinal/enums)
+## 🧑‍💻 Equipe
+
+| Membros da equipe            |
+|------------------------------|
+| Maicon Pacheco de Queiroz    |
+| Joice Gonçalves Rosa Rezende |
+| Nicolas Martins de Oliveira  |
+| Mateus Rocha Gonçalves       |
+
+---
+
+## 📌 Observações
+
+- E-mail criado exclusivamente para testes de envio para api
+- E-mail: projetofinalacademy@gmail.com
+- Senha: java123456*
+- Swagger disponível localmente em: `http://localhost:8080/swagger-ui/index.html#/`, com a aplicação rodando.
+
+
+---
