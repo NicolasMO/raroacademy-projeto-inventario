@@ -575,4 +575,50 @@ public class UsuarioControllerTest {
             .andExpect(jsonPath("$.erro").value("Senha inválida"))
             .andExpect(jsonPath("$.detalhes").value("Escolha uma senha diferente da anterior."));
     }
+
+    @Test
+    void deveReenviarConfirmacaoQuandoUsuarioNaoConfirmado() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("naoconfirmado@email.com");
+        usuario.setNome("Usuário Não Confirmado");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(false);
+        usuarioRepository.save(usuario);
+
+        String json = """
+        {
+            "email": "naoconfirmado@email.com"
+        }
+    """;
+
+        mockMvc.perform(post("/usuarios/reenvio-confirmacao")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Novo e-mail de confirmação enviado com sucesso."));
+    }
+
+    @Test
+    void deveRetornar400QuandoUsuarioJaEstiverConfirmado() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setEmail("confirmado@email.com");
+        usuario.setNome("Usuário Confirmado");
+        usuario.setSenha(passwordEncoder.encode("SenhaForte1"));
+        usuario.setAtivo(true);
+        usuarioRepository.save(usuario);
+
+        String json = """
+        {
+            "email": "confirmado@email.com"
+        }
+    """;
+
+        mockMvc.perform(post("/usuarios/reenvio-confirmacao")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detalhes").value("Este usuário já está com o cadastro confirmado."));
+    }
 }
