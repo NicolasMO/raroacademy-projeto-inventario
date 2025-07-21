@@ -1,4 +1,3 @@
-
 # 🖥️ Projeto Final - Controle de Inventário Raro Academy
 
 ## 💡 Sobre o Projeto
@@ -249,7 +248,7 @@ Essa notificação informa:
 
 - `GET /estoque/geral` – Consultar o estoque geral por tipo de equipamento (filtros opcionais: tipoEquipamento, status)
 - `GET /estoque/geral?tipoEquipamento=` – Filtrar por tipo de equipamento
-- `GET /estoque/geral?tipoEquipamento=notebook&status=DISPONIVEL&status=` – Filtrar por tipo e múltiplos status
+- `GET /estoque/geral?tipoEquipamento=notebook&status=DISPONIVEL&status=ALOCADO` – Filtrar por tipo e múltiplos status
 - `GET /estoque/detalhado` – Consultar estoque detalhado por tipo de equipamento
 - `GET /estoque/detalhado?tipoEquipamento=` – Detalhar por tipo
 - `GET /estoque/detalhado?tipoEquipamento=NOTEBOOK&status=ALOCADO&status=DISPONIVEL&pagina=0&tamanho=10` – Estoque detalhado com múltiplos status e paginação
