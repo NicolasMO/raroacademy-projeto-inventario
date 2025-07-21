@@ -58,22 +58,57 @@ public class TestMocks {
 
     public static ColaboradorRespostaDTO novaRespostaDTO() {
         return new ColaboradorRespostaDTO(
+                5L,
+                "Maicon",
+                "maicon@email.com",
+                "123",
+                "Dev",
+                "6199",
+                Date.valueOf("2025-07-15"),
+                Date.valueOf("2025-08-15"),
+                null
+        );
+    }
+
+    public static ColaboradorRespostaDTO novaRespostaDTO2() {
+        return new ColaboradorRespostaDTO(
                 1L,
-                "Teste",
-                "testemail@gmail.com",
-                "12345678910",
-                "Dev Junior",
-                "31987651234",
-                Date.valueOf("2025-08-01"),
-                Date.valueOf("2026-08-01"),
-                new EnderecoRespostaDTO(
-                        "Rua teste",
-                        "Bairro teste",
-                        "MG",
-                        "Minas Gerais",
-                        "32000-123",
-                        "Sudeste"
-                )
+                "Maicon",
+                "maicon@email.com",
+                "123",
+                "Dev",
+                "61",
+                Date.valueOf("2025-07-15"),
+                null,
+                null
+        );
+    }
+
+    public static ColaboradorRespostaDTO novaRespostaDTO3() {
+        return new ColaboradorRespostaDTO(
+                2L,
+                "Inativo",
+                "inativo@email.com",
+                "321",
+                "Tester",
+                "62",
+                Date.valueOf("2025-07-15"),
+                null,
+                null
+        );
+    }
+
+    public static ColaboradorRespostaDTO novaRespostaDTO4(Date data) {
+        return new ColaboradorRespostaDTO(
+                3L,
+                "Novo",
+                "novo@email.com",
+                "999",
+                "Analista",
+                "63",
+                data,
+                null,
+                null
         );
     }
 
@@ -107,34 +142,26 @@ public class TestMocks {
 
     public static EnderecoRequisicaoDTO enderecoRequisicaoDTO() {
         return new EnderecoRequisicaoDTO(
-                "32809-232",
-                "Tipo teste",
-                "Rua Teste",
-                "Bairro Teste",
-                "MG",
-                "Minas Gerais",
-                "Sudeste"
+                "70200-001",
+                "Residencial",
+                "SQN 204 Bloco A",
+                "Asa Norte",
+                "DF",
+                "Distrito Federal",
+                "Centro-Oeste"
         );
     }
 
     public static ColaboradorRequisicaoDTO novaRequisicaoColaborador() {
         return new ColaboradorRequisicaoDTO(
-                "João",
-                "joaoteste@gmail.com",
-                "32165498701",
-                "Dev Junior",
-                "(31) 988881111",
-                new EnderecoRequisicaoDTO(
-                        "32809-232",
-                        null,
-                        null,
-                        null,
-                        null,
-                        null,
-                        null
-                ),
-                Date.valueOf("2025-08-01"),
-                Date.valueOf("2026-08-01")
+                "Maicon Oliveira",
+                "maicon.oliveira@email.com",
+                "12345678901",
+                "Desenvolvedor Back-End",
+                "(61) 99999-1234",
+                enderecoRequisicaoDTO(),
+                Date.valueOf("2024-07-15"),
+                Date.valueOf("2025-07-15")
         );
     }
 
@@ -161,16 +188,16 @@ public class TestMocks {
 
     public static ColaboradorAtualizacaoParcialDTO novaRequisicaoAtualizaParcial() {
         return new ColaboradorAtualizacaoParcialDTO(
-                "João Segundo",
-                "joaoteste@gmail.com",
-                "32165498701",
-                "Dev Junior",
-                "(31) 988881111",
-                Date.valueOf("2025-08-01"),
-                Date.valueOf("2026-08-01"),
+                "Maicon Oliveira",
+                "maicon.oliveira@email.com",
+                "12345678901",
+                "Desenvolvedor Back-End",
+                "(61) 99999-1234",
+                Date.valueOf("2024-07-15"),
+                Date.valueOf("2025-07-15"),
                 new EnderecoParcialDTO(
-                        "32809-232",
-                        null
+                        "70200-001",
+                        "Residencial"
                 )
         );
     }
