@@ -26,40 +26,37 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/equipamentos")
 @RequiredArgsConstructor
 public class EquipamentoController {
-	
-	@Autowired
-    private final EquipamentoService equipamentoService;
 
-    @GetMapping
-    public ResponseEntity<Page<EquipamentoRespostaDTO>> listarTodos(
-    		@RequestParam(defaultValue = "0") int pagina,
-    	    @RequestParam(defaultValue = "10") int tamanho,
-    	    Pageable paginacao
-    		) 
-    {
-        return ResponseEntity.ok(equipamentoService.listarTodos(paginacao));
-    }
-    
-    @PostMapping
-    public ResponseEntity<EquipamentoRespostaDTO> cadastrar(@Valid @RequestBody EquipamentoRequisicaoDTO dto) {
-    	EquipamentoRespostaDTO criado = equipamentoService.criar(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(criado);
-    }
-    
-    @GetMapping("/{numeroSerie}")
-    public ResponseEntity<EquipamentoRespostaDTO> buscarPorNumeroSerie(@PathVariable String numeroSerie) {
-        return ResponseEntity.ok(equipamentoService.buscarPorNumeroSerie(numeroSerie));
-    }
-    
-    @PutMapping("/{numeroSerie}")
-    public ResponseEntity<EquipamentoRespostaDTO> atualizar(@PathVariable String numeroSerie, @Valid @RequestBody EquipamentoAtualizarDTO dto) {
-        return ResponseEntity.ok(equipamentoService.atualizarEquipamento(numeroSerie, dto));
-    }
-    
-    @DeleteMapping("/{numeroSerie}")
-    public ResponseEntity<String> deletar(@PathVariable String numeroSerie) {
-        equipamentoService.deletarEquipamento(numeroSerie);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Equipamento excluído com sucesso!");
-    }
-    
+	@Autowired
+	private final EquipamentoService equipamentoService;
+
+	@GetMapping
+	public ResponseEntity<Page<EquipamentoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
+			@RequestParam(defaultValue = "10") int tamanho, Pageable paginacao) {
+		return ResponseEntity.ok(equipamentoService.listarTodos(paginacao));
+	}
+
+	@PostMapping
+	public ResponseEntity<EquipamentoRespostaDTO> cadastrar(@Valid @RequestBody EquipamentoRequisicaoDTO dto) {
+		EquipamentoRespostaDTO criado = equipamentoService.criar(dto);
+		return ResponseEntity.status(HttpStatus.CREATED).body(criado);
+	}
+
+	@GetMapping("/{numeroSerie}")
+	public ResponseEntity<EquipamentoRespostaDTO> buscarPorNumeroSerie(@PathVariable String numeroSerie) {
+		return ResponseEntity.ok(equipamentoService.buscarPorNumeroSerie(numeroSerie));
+	}
+
+	@PutMapping("/{numeroSerie}")
+	public ResponseEntity<EquipamentoRespostaDTO> atualizar(@PathVariable String numeroSerie,
+			@Valid @RequestBody EquipamentoAtualizarDTO dto) {
+		return ResponseEntity.ok(equipamentoService.atualizarEquipamento(numeroSerie, dto));
+	}
+
+	@DeleteMapping("/{numeroSerie}")
+	public ResponseEntity<String> deletar(@PathVariable String numeroSerie) {
+		equipamentoService.deletarEquipamento(numeroSerie);
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Equipamento excluído com sucesso!");
+	}
+
 }

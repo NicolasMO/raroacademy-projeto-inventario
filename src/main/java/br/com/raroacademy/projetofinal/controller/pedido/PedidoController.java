@@ -64,7 +64,7 @@ public class PedidoController {
 			@RequestParam("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
 			@RequestParam("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
 			@RequestParam(defaultValue = "0") int pagina, @RequestParam(defaultValue = "10") int tamanho) {
-		
+
 		Pageable paginacao = PageRequest.of(pagina, tamanho);
 		return ResponseEntity.ok(pedidoService.listarEquipamentosEntregues(inicio, fim, paginacao));
 	}

@@ -14,9 +14,7 @@ import br.com.raroacademy.projetofinal.mapper.equipamento.MapeadorDeEquipamentos
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 import br.com.raroacademy.projetofinal.model.equipamento.TipoEquipamento;
-import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
-import br.com.raroacademy.projetofinal.service.estoque.EstoqueService;
 import br.com.raroacademy.projetofinal.service.estoque.auxiliar.AuxiliarEstoqueService;
 import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
 
@@ -29,14 +27,8 @@ public class EquipamentoService {
 	@Autowired
 	private AuxiliarEstoqueService auxiliarEstoqueService;
 
-    @Autowired
-    private EstoqueService estoqueService;
-
-    @Autowired
-    private ParametroService parametroService;
-
-    @Autowired
-    private EquipamentoRepository equipamentoRepository;
+	@Autowired
+	private ParametroService parametroService;
 
 
 	public EquipamentoRespostaDTO criar(EquipamentoRequisicaoDTO dto) {
@@ -50,7 +42,7 @@ public class EquipamentoService {
 				especificacoes);
 		auxiliarEquipamentoService.salvarEquipamento(novoEquipamento);
 		auxiliarEstoqueService.verificarEstoquePorTipo(tipoEquipamento.getId());
-        parametroService.atualizarTaxaMediaDefeituosos(novoEquipamento.getTipoEquipamento().getId());
+		parametroService.atualizarTaxaMediaDefeituosos(novoEquipamento.getTipoEquipamento().getId());
 
 		return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(novoEquipamento);
 	}
@@ -71,7 +63,7 @@ public class EquipamentoService {
 		Set<Especificacao> especificacoes = auxiliarEquipamentoService
 				.buscarEspecificacoesValidas(dto.especificacoesIds());
 		equipamento.atualizarComDTO(dto, tipoEquipamento, especificacoes);
-        parametroService.atualizarTaxaMediaDefeituosos(tipoEquipamento.getId());
+		parametroService.atualizarTaxaMediaDefeituosos(tipoEquipamento.getId());
 
 		return MapeadorDeEquipamentos.paraEquipamentoRespostaDTO(equipamento);
 	}

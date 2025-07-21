@@ -97,17 +97,17 @@ public class AuxiliarPedidoService {
 		}
 	}
 
-		public void validacaoEquipamentoConfirmado(PedidoConfirmarEquipamentoDTO dto, EquipamentoPedido equipamentoPedido) {
-			if (equipamentoPedido.isEntregue()) {
-				throw new EquipamentoJaEntregueException("Esse equipamento já foi dado baixa.");
-			}
-	
-			if (equipamentoRepository.existsById(dto.numeroSerie())) {
-				throw new NumeroSerieDuplicadoException("Já existe um equipamento com o número de série informado.");
-			}
-	
-			equipamentoPedido.setEntregue(true);
+	public void validacaoEquipamentoConfirmado(PedidoConfirmarEquipamentoDTO dto, EquipamentoPedido equipamentoPedido) {
+		if (equipamentoPedido.isEntregue()) {
+			throw new EquipamentoJaEntregueException("Esse equipamento já foi dado baixa.");
 		}
+
+		if (equipamentoRepository.existsById(dto.numeroSerie())) {
+			throw new NumeroSerieDuplicadoException("Já existe um equipamento com o número de série informado.");
+		}
+
+		equipamentoPedido.setEntregue(true);
+	}
 
 	public Pedido buscarPedidoPorId(Long id) {
 		return pedidoRepository.findById(id)

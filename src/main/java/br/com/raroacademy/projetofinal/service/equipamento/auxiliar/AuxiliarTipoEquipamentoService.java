@@ -49,10 +49,10 @@ public class AuxiliarTipoEquipamentoService {
 			throw new TipoEquipamentoDuplicadoException(nome);
 		}
 	}
-	
+
 	public void validarEstoque(int estoque) {
 		if (estoque < 0) {
-	        throw new IllegalArgumentException("Estoque mínimo não pode ser menor que zero");
-	    }
+			throw new IllegalArgumentException("Estoque mínimo não pode ser menor que zero");
+		}
 	}
 }

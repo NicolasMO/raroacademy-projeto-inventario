@@ -23,7 +23,7 @@ public class EstoqueService {
 
 	@Autowired
 	private AuxiliarEstoqueService auxiliarEstoqueService;
-	
+
 	@Autowired
 	private EstoqueRepository estoqueRepository;
 
@@ -56,12 +56,12 @@ public class EstoqueService {
 
 		Map<Long, List<Equipamento>> agrupadoPorTipo = auxiliarEstoqueService
 				.agruparPorTipo(estoquePagina.getContent());
-		
+
 		Map<Long, Long> totalPorTipo = new HashMap<>();
 		for (Long tipoId : agrupadoPorTipo.keySet()) {
-		    totalPorTipo.put(tipoId, estoqueRepository.countByTipoEquipamentoId(tipoId));
+			totalPorTipo.put(tipoId, estoqueRepository.countByTipoEquipamentoId(tipoId));
 		}
-		
+
 		List<EstoqueDetalhadoRespostaDTO> estoqueEquipamentos = MapeadorDeEstoque
 				.mapearPaginaEstoqueDetalhado(agrupadoPorTipo, status, totalPorTipo);
 

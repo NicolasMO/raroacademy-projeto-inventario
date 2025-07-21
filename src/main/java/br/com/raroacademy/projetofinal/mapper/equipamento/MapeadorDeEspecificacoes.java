@@ -9,10 +9,7 @@ import br.com.raroacademy.projetofinal.model.equipamento.Especificacao;
 public class MapeadorDeEspecificacoes {
 
 	public static EspecificacaoRespostaDTO paraEspecificacaoRespostaDTO(Especificacao especificacao) {
-		return new EspecificacaoRespostaDTO(
-				especificacao.getId(),
-				especificacao.getDescricao(),
-				especificacao.getValor()
-			);
+		return new EspecificacaoRespostaDTO(especificacao.getId(), especificacao.getDescricao(),
+				especificacao.getValor());
 	}
 }

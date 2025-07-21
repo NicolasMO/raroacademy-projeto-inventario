@@ -269,12 +269,12 @@ Essa notificação informa:
 
 ## 🔄 Endpoints de Equipamentos Alocados
 
-- `GET /alocacoes/equipamentos` – Listar todos os equipamentos alocados (paginado)
-- `GET /alocacoes/equipamentos/relatorio?inicio=...&fim=...` – Listar equipamentos com devolução prevista por período
-- `GET /alocacoes/equipamentos/colaborador/{id}?inicio=...&fim=...` – Listar equipamentos alocados por colaborador dentro de um período
-- `PUT /alocacoes/equipamentos/confirmar-recebimento` - Confirma devolução do equipamento e atualiza seu status 
-- `PUT /alocacoes/equipamentos/{id}/confirmacao/colaborador` - Confirma o recebimento da alocação pelo colaborador
-- `PUT /alocacoes/equipamentos/{id}/devolucao/colaborador` - Registra a devolução de um equipamento feita pelo colaborador
+- `GET /alocacao/equipamentos` – Listar todos os equipamentos alocados (paginado)
+- `GET /alocacao/equipamentos/relatorio?inicio=...&fim=...` – Listar equipamentos com devolução prevista por período
+- `GET /alocacao/equipamentos/colaborador/{id}?inicio=...&fim=...` – Listar equipamentos alocados por colaborador dentro de um período
+- `PUT /alocacao/equipamentos/confirmar-recebimento` - Confirma devolução do equipamento e atualiza seu status 
+- `PUT /alocacao/equipamentos/{id}/confirmacao/colaborador` - Confirma o recebimento da alocação pelo colaborador
+- `PUT /alocacao/equipamentos/{id}/devolucao/colaborador` - Registra a devolução de um equipamento feita pelo colaborador
 
 ---
 

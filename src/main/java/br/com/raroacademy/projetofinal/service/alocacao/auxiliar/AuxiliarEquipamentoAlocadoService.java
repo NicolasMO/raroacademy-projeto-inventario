@@ -45,19 +45,17 @@ public class AuxiliarEquipamentoAlocadoService {
 
 		equipamentoAlocado.atualizarRecebimento(dto.statusEquipamento(), dto.observacao(), dto.dataDevolucao());
 		equipamentoAlocadoRepository.save(equipamentoAlocado);
-		
+
 		salvarDataDeDevolucaoEmAlocacao(dto, equipamentoAlocado);
 	}
 
 	private void salvarDataDeDevolucaoEmAlocacao(EquipamentoAlocadoRecebimentoDTO dto,
 			EquipamentoAlocado equipamentoAlocado) {
-		alocacaoRepository.findByColaboradorIdAndEquipamentoNumeroSerie(
-		        equipamentoAlocado.getColaborador().getId(),
-		        equipamentoAlocado.getEquipamento().getNumeroSerie()		
-		    ).ifPresent(alocacao -> {
-		        alocacao.setDataDevolucao(dto.dataDevolucao());
-		        alocacaoRepository.save(alocacao);
-		    });
+		alocacaoRepository.findByColaboradorIdAndEquipamentoNumeroSerie(equipamentoAlocado.getColaborador().getId(),
+				equipamentoAlocado.getEquipamento().getNumeroSerie()).ifPresent(alocacao -> {
+					alocacao.setDataDevolucao(dto.dataDevolucao());
+					alocacaoRepository.save(alocacao);
+				});
 	}
 
 	public Page<EquipamentoAlocadoRespostaDTO> listarTodos(Pageable paginacao) {
