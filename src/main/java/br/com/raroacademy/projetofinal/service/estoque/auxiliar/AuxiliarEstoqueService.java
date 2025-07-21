@@ -96,9 +96,6 @@ public class AuxiliarEstoqueService {
 
 	private void verificarEEnviarAlertaEstoqueBaixo(String tipoEquipamento, Long quantidadeAtual,
 			Integer estoqueMinimo) {
-		System.out.println(tipoEquipamento);
-		System.out.println(quantidadeAtual);
-		System.out.println(estoqueMinimo);
 		if (quantidadeAtual <= estoqueMinimo) {
 			String assunto = "Alerta de Estoque Baixo";
 			String corpo = "<p>O estoque do equipamento <strong>" + tipoEquipamento

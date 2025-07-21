@@ -47,7 +47,6 @@ public class FiltroAutenticacaoJwt implements Filter {
                             Collections.emptyList()
                         );
                         SecurityContextHolder.getContext().setAuthentication(authToken);
-                        System.out.println("Usuário autenticado via JWT: " + email);
                     });
                 }
             }

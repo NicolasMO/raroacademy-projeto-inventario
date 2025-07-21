@@ -143,7 +143,6 @@ public class AlocacaoTests {
 
         AlocacaoRequisicaoDTO dto = TestMocks.novaRequisicaoAlocacao();
 
-        System.out.println("Ok com colaborador");
 
         when(equipamentoRepository.findById(dto.numeroSerie()))
                 .thenReturn(Optional.of(equipamento));
