@@ -12,7 +12,6 @@ public class ColaboradorMapper {
     @Autowired
     private EnderecoMapper enderecoMapper;
 
-    // 🔹 Criação de entidade
     public Colaborador toEntity(ColaboradorRequisicaoDTO dto, EnderecoColaborador endereco) {
         Colaborador colaborador = new Colaborador();
         colaborador.setNome(dto.nome());
@@ -28,7 +27,6 @@ public class ColaboradorMapper {
         return colaborador;
     }
 
-    // 🔹 Conversão para resposta
     public ColaboradorRespostaDTO toRespostaDTO(Colaborador entity) {
         EnderecoRespostaDTO enderecoDTO = null;
         if (entity.getEndereco() != null) {
@@ -48,7 +46,6 @@ public class ColaboradorMapper {
         );
     }
 
-    // 🔹 Atualização total (PUT)
     public void atualizarEntidade(Colaborador colaborador, ColaboradorRequisicaoDTO dto) {
         colaborador.setNome(dto.nome());
         colaborador.setEmail(dto.email());
@@ -59,7 +56,6 @@ public class ColaboradorMapper {
         colaborador.setDataDemissao(dto.data_demissao());
     }
 
-    // 🔹 Atualização parcial (PATCH)
     public void atualizarParcial(Colaborador colaborador, ColaboradorAtualizacaoParcialDTO dto) {
         if (dto.nome() != null && !dto.nome().isBlank()) colaborador.setNome(dto.nome());
         if (dto.email() != null && !dto.email().isBlank()) colaborador.setEmail(dto.email());
