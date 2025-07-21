@@ -2,11 +2,6 @@ package br.com.raroacademy.projetofinal.controller.pedido;
 
 import java.time.LocalDate;
 
-import br.com.raroacademy.projetofinal.config.usuario.ConfiguracaoSeguranca;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,12 +17,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.raroacademy.projetofinal.config.usuario.ConfiguracaoSeguranca;
 import br.com.raroacademy.projetofinal.dto.equipamento.equipamento.EquipamentoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoConfirmarEquipamentoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoRespostaDTO;
 import br.com.raroacademy.projetofinal.dto.pedido.PedidoRespostaPaginaDTO;
 import br.com.raroacademy.projetofinal.service.pedido.PedidoService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
@@ -67,8 +67,8 @@ public class PedidoController {
 	public ResponseEntity<PedidoRespostaPaginaDTO> listarEntregasPorPeriodo(
 			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
 			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
-			@RequestParam(defaultValue = "0") int pagina, @RequestParam(defaultValue = "10") int tamanho,
-			Pageable paginacao) {
+			@RequestParam(defaultValue = "0") int pagina, @RequestParam(defaultValue = "10") int tamanho) {
+		Pageable paginacao = PageRequest.of(pagina, tamanho);
 		return ResponseEntity.ok(pedidoService.listarPedidosPorPeriodo(inicio, fim, paginacao));
 	}
 
@@ -78,7 +78,8 @@ public class PedidoController {
 	@ApiResponse(responseCode = "400", description = "Nenhum pedido para chegar")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<PedidoRespostaPaginaDTO> listarPendentesPorDataPrevisaoEntrega(@RequestParam LocalDate inicio,
-			@RequestParam LocalDate fim, Pageable paginacao) {
+			@RequestParam LocalDate fim, @RequestParam(defaultValue = "0") int pagina, @RequestParam(defaultValue = "10") int tamanho) {
+		Pageable paginacao = PageRequest.of(pagina, tamanho);
 		return ResponseEntity.ok(pedidoService.listarPrevisaoPedidosPendente(inicio, fim, paginacao));
 	}
 
@@ -91,7 +92,6 @@ public class PedidoController {
 			@RequestParam("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
 			@RequestParam("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
 			@RequestParam(defaultValue = "0") int pagina, @RequestParam(defaultValue = "10") int tamanho) {
-
 		Pageable paginacao = PageRequest.of(pagina, tamanho);
 		return ResponseEntity.ok(pedidoService.listarEquipamentosEntregues(inicio, fim, paginacao));
 	}
