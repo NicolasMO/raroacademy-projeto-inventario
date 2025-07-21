@@ -110,4 +110,9 @@ public class UsuarioController {
         usuarioService.deletar(id);
         return ResponseEntity.ok("Usuário excluído com sucesso.");
     }
+    @PostMapping("/reenvio-confirmacao")
+    public ResponseEntity<String> reenviarConfirmacao(@Valid @RequestBody ReenvioConfirmacaoDTO dto) {
+        usuarioService.reenviarConfirmacaoCadastro(dto.email());
+        return ResponseEntity.ok("Novo e-mail de confirmação enviado com sucesso.");
+    }
 }

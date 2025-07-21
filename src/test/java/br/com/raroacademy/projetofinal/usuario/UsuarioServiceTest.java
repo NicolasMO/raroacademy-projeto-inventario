@@ -373,4 +373,41 @@ class UsuarioServiceTest {
 
         verify(emailService, never()).enviarEmail(any(), any(), any());
     }
+
+    @Test
+    void deveLancarExcecaoQuandoUsuarioNaoEncontradoNoReenvioConfirmacao() {
+        String email = "naoexiste@email.com";
+
+        when(usuarioRepository.findByEmail(email)).thenReturn(Optional.empty());
+
+        assertThrows(UsuarioNaoEncontradoException.class, () -> {
+            usuarioService.reenviarConfirmacaoCadastro(email);
+        });
+
+        verify(tokenUsuarioRepository, never()).save(any());
+        verify(emailService, never()).enviarEmail(any(), any(), any());
+    }
+
+    @Test
+    void deveLancarExcecaoQuandoTokenRedefinicaoExpiradoOuUtilizado() {
+        Usuario usuario = new Usuario();
+        usuario.setSenha("senhaAntigaCriptografada");
+
+        TokenUsuario token = new TokenUsuario(
+                "token123",
+                LocalDateTime.now().minusHours(1),
+                TipoToken.RECUPERACAO_SENHA,
+                usuario
+        );
+        token.setUtilizado(false);
+
+        when(tokenUsuarioRepository.findByToken("token123")).thenReturn(Optional.of(token));
+
+        assertThrows(TokenExpiradoOuUtilizadoException.class, () -> {
+            usuarioService.redefinirSenha("token123", "NovaSenha123");
+        });
+
+        verify(usuarioRepository, never()).save(any());
+        verify(tokenUsuarioRepository, never()).save(any());
+    }
 }

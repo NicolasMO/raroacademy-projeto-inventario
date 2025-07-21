@@ -9,6 +9,7 @@ import br.com.raroacademy.projetofinal.exception.colaborador.CpfDuplicadoExcepti
 import br.com.raroacademy.projetofinal.exception.colaborador.EmailDuplicadoException;
 
 import br.com.raroacademy.projetofinal.dto.response.ApiErroResposta;
+import br.com.raroacademy.projetofinal.exception.usuario.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -28,11 +29,6 @@ import br.com.raroacademy.projetofinal.exception.equipamento.tipoEquipamento.Tip
 import br.com.raroacademy.projetofinal.exception.estoque.EstoqueNaoEncontradoException;
 import br.com.raroacademy.projetofinal.exception.pedido.EquipamentoJaEntregueException;
 import br.com.raroacademy.projetofinal.exception.pedido.NenhumPedidoEncontradoException;
-import br.com.raroacademy.projetofinal.exception.usuario.EmailJaCadastradoException;
-import br.com.raroacademy.projetofinal.exception.usuario.SenhaRepetidaException;
-import br.com.raroacademy.projetofinal.exception.usuario.TokenExpiradoOuUtilizadoException;
-import br.com.raroacademy.projetofinal.exception.usuario.TokenInvalidoException;
-import br.com.raroacademy.projetofinal.exception.usuario.UsuarioNaoEncontradoException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -302,5 +298,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(EmailDuplicadoException.class)
     public ResponseEntity<String> handleEmail(EmailDuplicadoException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(UsuarioJaConfirmadoException.class)
+    public ResponseEntity<ApiErroResposta> tratarUsuarioJaConfirmado(UsuarioJaConfirmadoException ex) {
+        ApiErroResposta resposta = new ApiErroResposta(
+                HttpStatus.BAD_REQUEST.value(),
+                "Cadastro já confirmado",
+                ex.getMessage(),
+                List.of("Este usuário já está com o cadastro confirmado.")
+        );
+        return ResponseEntity.badRequest().body(resposta);
     }
 }

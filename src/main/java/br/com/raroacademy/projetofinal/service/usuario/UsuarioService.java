@@ -169,4 +169,37 @@ public class UsuarioService {
     public Usuario buscarPorId(Long id) {
         return usuarioRepository.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado."));
     }
+
+    public void reenviarConfirmacaoCadastro(String email) {
+        Usuario usuario = usuarioRepository.findByEmail(email.toLowerCase())
+                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário com este e-mail não foi encontrado."));
+
+        if (usuario.isAtivo()) {
+            throw new UsuarioJaConfirmadoException("Este usuário já está com o cadastro confirmado.");
+        }
+
+        TokenUsuario novoToken = new TokenUsuario(
+                UUID.randomUUID().toString(),
+                LocalDateTime.now().plusHours(2),
+                TipoToken.CONFIRMACAO_CADASTRO,
+                usuario
+        );
+
+        tokenUsuarioRepository.save(novoToken);
+
+        String link = "http://localhost:8080/usuarios/confirmar?token=" + novoToken.getToken();
+        String corpo = String.format("""
+        <html>
+        <body>
+            <h2>Novo Link de Confirmação</h2>
+            <p>Olá, %s!</p>
+            <p>Este é seu novo link para confirmar o cadastro:</p>
+            <p><a href="%s">Confirmar Cadastro</a></p>
+            <p><em>Este link expira em 2 horas.</em></p>
+        </body>
+        </html>
+    """, usuario.getNome(), link);
+
+        emailService.enviarEmail(usuario.getEmail(), "Novo link de confirmação", corpo);
+    }
 }

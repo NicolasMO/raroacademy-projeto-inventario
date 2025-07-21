@@ -23,7 +23,8 @@ public class ConfiguracaoSeguranca {
         "/usuarios",
         "/usuarios/confirmar",
         "/usuarios/esqueci-senha",
-        "/usuarios/redefinir-senha"
+        "/usuarios/redefinir-senha",
+        "/usuarios/reenvio-confirmacao"
     };
 
     public static final String SECURITY = "bearerAuth";
