@@ -70,6 +70,7 @@ POST /autenticacao/logout
 > O módulo de **Usuário** permite o controle seguro de autenticação e gerenciamento de contas na plataforma.
 - O cadastro é realizado via Postman ou Swagger com a aplicação rodando, com os campos: nome, email e senha. A senha deve conter no mínimo 8 caracteres, com pelo menos uma letra maiúscula e um número. Após o cadastro, a senha é criptografada antes de ser armazenada no banco de dados.
 - Um e-mail de confirmação é enviado com um token único e válido por 2 horas. Ao clicar no link ou utilizar o token manualmente (caso deseje copiar direto do banco), o usuário ativa a conta e passa a ter acesso completo à API.
+- Caso necessário o usuário consegue reenviar o token. 
 - O login é feito com e-mail e senha. Se válido, um JWT Token é gerado e deve ser utilizado nas requisições privadas da API. Basta copiá-lo e enviá-lo no header Authorization como Bearer {token}.
 - Para recuperar senha, o usuário informa o e-mail e recebe um token por e-mail. Esse token também expira em 2 horas e só pode ser usado uma única vez. Basta enviá-lo junto à nova senha para redefinição.
 - Há três tipos de tokens:
@@ -189,6 +190,7 @@ Essa notificação informa:
 - `GET /usuarios/confirmar?token=...` – Confirmação de cadastro
 - `POST /usuarios/esqueci-senha` – Recuperação de senha
 - `POST /usuarios/redefinir-senha` – Redefinir senha
+- `POST /usuarios/reenvio-confirmacao` - Reenviar e-mail de confirmação
 - `GET /usuarios/{id}` – Buscar usuário por ID
 - `PUT /usuarios/{id}` – Atualizar usuário
 - `DELETE /usuarios/{id}` – Deletar usuário
@@ -207,8 +209,8 @@ Essa notificação informa:
 - `PATCH /colaborador/{id}/ativar` – Reativar colaborador anteriormente desativado
 - `GET /colaborador/inativos` – Listar colaboradores inativos (paginado)
 - `GET /colaborador/novas-contratacoes` – Listar contratações futuras por data (paginado)
-- `PUT /alocacoes/equipamentos/{id}/confirmacao/colaborador` – Confirma entrega do equipamento para colaborador
-- `PUT /alocacoes/equipamentos/{id}/devolucao/colaborador` – Confirma devolução do equipamento
+- `PUT /alocacoes/equipamentos/{idAlocacao}/confirmacao/colaborador` – Confirma entrega do equipamento para colaborador
+- `PUT /alocacoes/equipamentos/{idAlocacao}/devolucao/colaborador` – Confirma devolução do equipamento
 
 ---
 
