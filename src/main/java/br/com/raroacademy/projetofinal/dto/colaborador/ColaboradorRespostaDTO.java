@@ -23,7 +23,7 @@ public record ColaboradorRespostaDTO(
         @Schema(description = "Data de demissão do colaborador cadastrado")
         Date data_demissao,
         @Schema(description = "Endereço do colaborador cadastrado")
-        EnderecoRespostaDTO enderecos
+        EnderecoRespostaDTO endereco
 
 ) {
 }

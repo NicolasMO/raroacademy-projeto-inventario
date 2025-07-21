@@ -151,7 +151,7 @@ Essa notificação informa:
 
 ---
 
-## ⚙️ FUncionalidade de Parâmetros
+## ⚙️ Funcionalidade de Parâmetros
 > O módulo de parâmetros reúne indicadores operacionais essenciais para cada tipo de equipamento, como:
 - Tempo médio de envio por região.
 - Tempo médio de consumo de estoque.
@@ -180,6 +180,9 @@ Essa notificação informa:
 - `equipamento_pedido_especificacao`: id, descrição, valor, equipamento_pedido
 - `equipamento_alocado`: id, numero_serie (FK), colaborador_id (FK), datas de entrega/devolução e previstas de entrega/devolução, devolvido, status equipamento, observação
 - `alocação:` id, numero_serie, colaborador_id, datas de envio/entrega/devolução e previstas de entrega/devolução
+
+
+![img_2.png](img_2.png)
 
 ---
 
@@ -311,6 +314,26 @@ Essa notificação informa:
 
 ## 🧪 Testes
 
+Antes de executar os testes, é necessário reiniciar os containers Docker e limpar os volumes (para resetar o banco de dados e garantir um ambiente limpo de testes).
+
+Para usuários Linux / WSL / macOS:
+Execute os comandos abaixo com sudo, pois o Docker pode exigir permissões administrativas:
+
+- `sudo docker compose down -v`
+- `sudo docker compose up -d`
+
+---
+
+Para usuários Windows (Docker Desktop):
+Você pode executar os mesmos comandos sem sudo:
+
+- `docker compose down -v`
+- `docker compose up -d`
+
+Esses comandos garantem que o banco de dados será reconfigurado corretamente antes dos testes.
+Se não forem executados, os testes podem falhar devido a dados persistentes ou estado inconsistente.
+
+---
 Gera relatório com JaCoCo
 ```bash
 ./mvn clean verify
