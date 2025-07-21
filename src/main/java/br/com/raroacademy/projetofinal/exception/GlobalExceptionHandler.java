@@ -118,9 +118,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(resposta);
     }
 
-    
-    // Exceptions de Equipamentos
-    
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiErroResposta> tratarParametroInvalido(MethodArgumentTypeMismatchException ex) {
         String nome = ex.getName();
@@ -220,7 +217,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(resposta);
     }
     
-    // Exceptions de pedidos
     @ExceptionHandler(NenhumPedidoEncontradoException.class)
     public ResponseEntity<ApiErroResposta> tratarNenhumPedido(NenhumPedidoEncontradoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(
@@ -243,7 +239,6 @@ public class GlobalExceptionHandler {
     	return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
 
-    // Exceptions de estoque
     @ExceptionHandler(EstoqueNaoEncontradoException.class)
     public ResponseEntity<ApiErroResposta> tratarEstoqueNaoEncontrado(EstoqueNaoEncontradoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(
@@ -255,7 +250,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
 
-    // Exception de Alocação de Equipamentos
     @ExceptionHandler(EquipamentoAlocadoNaoEncontradoException.class)
     public ResponseEntity<ApiErroResposta> tratarEquipamentoAlocadoNaoEncontrado(EquipamentoAlocadoNaoEncontradoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(
@@ -267,7 +261,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resposta);
     }
 
-    // Exceptions de status
     @ExceptionHandler(StatusEquipamentoInvalidoException.class)
     public ResponseEntity<ApiErroResposta> tratarStatusEquipamentoInvalido(StatusEquipamentoInvalidoException ex) {
         ApiErroResposta resposta = new ApiErroResposta(

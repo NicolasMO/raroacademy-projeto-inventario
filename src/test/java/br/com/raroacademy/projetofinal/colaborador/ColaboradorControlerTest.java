@@ -1,26 +1,28 @@
 package br.com.raroacademy.projetofinal.colaborador;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.sql.Date;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+//import org.junit.jupiter.api.extension.MediaType;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import br.com.raroacademy.projetofinal.dto.colaborador.ColaboradorRequisicaoDTO;
 import br.com.raroacademy.projetofinal.dto.colaborador.EnderecoRequisicaoDTO;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;
-import org.junit.jupiter.api.Test;
-//import org.junit.jupiter.api.extension.MediaType;
-import org.springframework.http.MediaType;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.MvcResult;
-
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
-
-import java.sql.Date;
 
 
 @SpringBootTest
@@ -75,14 +77,13 @@ class ColaboradorControllerTests {
 
     @Test
     void deveRetornarColaboradoresPaginados() throws Exception {
-        mockMvc.perform(get("/colaborador?page=0&size=10"))
+        mockMvc.perform(get("/colaborador?pagina=0&tamanho=10"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").exists());
     }
 
     @Test
     void deveDeletarColaboradorPorId() throws Exception {
-        // 🔧 Cria colaborador diretamente via repository
         Colaborador colaborador = new Colaborador();
         colaborador.setNome("Maicon Oliveira");
         colaborador.setCpf("12345678901");
@@ -93,11 +94,10 @@ class ColaboradorControllerTests {
         colaborador.setDataDemissao(Date.valueOf("2025-07-15"));
         colaborador.setStatusAtivo(true);
 
-        colaboradorRepository.save(colaborador); // salva no banco
+        colaboradorRepository.save(colaborador);
 
-        Long idGerado = colaborador.getId(); // pega o ID correto
+        Long idGerado = colaborador.getId();
 
-        // 🧪 Executa o DELETE com o ID real
         mockMvc.perform(delete("/colaborador/{id}", idGerado))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.mensagem").value("Colaborador excluído com sucesso!"));
@@ -126,14 +126,14 @@ class ColaboradorControllerTests {
 
     @Test
     void deveRetornarColaboradoresInativos() throws Exception {
-        mockMvc.perform(get("/colaborador/inativos?page=0&size=10"))
+        mockMvc.perform(get("/colaborador/inativos?pagina=0&tamanho=10"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").exists());
     }
 
     @Test
     void deveRetornarNovasContratacoes() throws Exception {
-        mockMvc.perform(get("/colaborador/novas-contratacoes?page=0&size=10"))
+        mockMvc.perform(get("/colaborador/novas-contratacoes?pagina=0&tamanho=10"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").exists());
     }
