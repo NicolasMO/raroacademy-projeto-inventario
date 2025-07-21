@@ -39,7 +39,7 @@ public class TipoEquipamentoController {
 
 	@GetMapping("/{id}")
     @Operation(summary = "Busca um tipo de equipamento", description = "Método para retornar um tipo de equipamento do sistema")
-    @ApiResponse(responseCode = "201", description = "Tipo retornado com sucesso")
+    @ApiResponse(responseCode = "200", description = "Tipo retornado com sucesso")
     @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<TipoEquipamentoRespostaDTO> buscarPorId(@PathVariable Long id) {
@@ -48,7 +48,7 @@ public class TipoEquipamentoController {
 
 	@GetMapping
     @Operation(summary = "Busca tipos de equipamento de forma paginada", description = "Método para retornar um tipo de equipamento do sistema com paginação")
-    @ApiResponse(responseCode = "201", description = "Tipos retornados com sucesso")
+    @ApiResponse(responseCode = "200", description = "Tipos retornados com sucesso")
     @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<Page<TipoEquipamentoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
@@ -58,7 +58,7 @@ public class TipoEquipamentoController {
 	}
 
 	@PostMapping
-    @Operation(summary = "Busca tipos de equipamento", description = "Método para retornar um tipo de equipamento do sistema")
+    @Operation(summary = "Cadastra tipo de equipamento", description = "Método para cadastrar um tipo de equipamento no sistema")
     @ApiResponse(responseCode = "201", description = "Tipo cadastrado com sucesso")
     @ApiResponse(responseCode = "400", description = "Tipo já cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
@@ -91,7 +91,7 @@ public class TipoEquipamentoController {
 
 	@DeleteMapping("/{id}")
     @Operation(summary = "Deleta um tipo de equipamento", description = "Método para deletar um tipo de equipamento no sistema")
-    @ApiResponse(responseCode = "201", description = "Tipo deletado com sucesso")
+    @ApiResponse(responseCode = "200", description = "Tipo deletado com sucesso")
     @ApiResponse(responseCode = "400", description = "Tipo não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<String> deletar(@PathVariable Long id) {

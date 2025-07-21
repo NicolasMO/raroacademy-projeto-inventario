@@ -16,14 +16,8 @@ import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRep
 import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
 import br.com.raroacademy.projetofinal.repository.colaborador.ColaboradorRepository;
 import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
-import br.com.raroacademy.projetofinal.repository.equipamento.EspecificacaoRepository;
-import br.com.raroacademy.projetofinal.repository.equipamento.TipoEquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.alocacao.auxiliar.AuxiliarAlocacaoService;
-import br.com.raroacademy.projetofinal.service.colaborador.ColaboradorService;
 import br.com.raroacademy.projetofinal.service.equipamento.EquipamentoService;
-import br.com.raroacademy.projetofinal.service.equipamento.EspecificacaoService;
-import br.com.raroacademy.projetofinal.service.equipamento.TipoEquipamentoService;
-import br.com.raroacademy.projetofinal.service.parametro.ParametroService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -56,30 +50,10 @@ public class AlocacaoTests {
     private EquipamentoRepository equipamentoRepository;
 
     @Mock
-    private TipoEquipamentoService tipoEquipamentoService;
-
-    @Mock
-    private TipoEquipamentoRepository tipoEquipamentoRepository;
-
-    @Mock
-    private EspecificacaoService especificacaoService;
-
-    @Mock
-    private EspecificacaoRepository especificacaoRepository;
-
-
-    @Mock
     private AlocacaoRepository alocacaoRepository;
 
     @Mock
     private EquipamentoAlocadoRepository equipamentoAlocadoRepository;
-
-    @Mock
-    private ParametroService parametroService;
-
-    @Mock
-    private ColaboradorService colaboradorService;
-
 
     private AlocacaoService alocacaoService;
 

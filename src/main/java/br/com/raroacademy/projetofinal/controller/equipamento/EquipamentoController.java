@@ -40,7 +40,7 @@ public class EquipamentoController {
 
 	@GetMapping
     @Operation(summary = "Lista os equipamentos de forma paginada", description = "Método para retornar os equipamentos com paginação")
-    @ApiResponse(responseCode = "201", description = "Equipamentos retornados com sucesso")
+    @ApiResponse(responseCode = "200", description = "Equipamentos retornados com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamentos não encontrados")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<Page<EquipamentoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
@@ -50,7 +50,7 @@ public class EquipamentoController {
 	}
 
 	@PostMapping
-    @Operation(summary = "Cadastra os equipamentos", description = "Método para cadastrar os equipamentos")
+    @Operation(summary = "Cadastra o equipamento", description = "Método para cadastrar os equipamentos")
     @ApiResponse(responseCode = "201", description = "Equipamento cadastrado com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamento já cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
@@ -61,7 +61,7 @@ public class EquipamentoController {
 
 	@GetMapping("/{numeroSerie}")
     @Operation(summary = "Busca um equipamento", description = "Método para retornar um equipamento do sistema")
-    @ApiResponse(responseCode = "201", description = "Equipamento retornado com sucesso")
+    @ApiResponse(responseCode = "200", description = "Equipamento retornado com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamento não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<EquipamentoRespostaDTO> buscarPorNumeroSerie(@PathVariable String numeroSerie) {
@@ -80,7 +80,7 @@ public class EquipamentoController {
 
 	@DeleteMapping("/{numeroSerie}")
     @Operation(summary = "Deleta um equipamento", description = "Método para deletar um equipamento do sistema")
-    @ApiResponse(responseCode = "201", description = "Equipamento deletado com sucesso")
+    @ApiResponse(responseCode = "200", description = "Equipamento deletado com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamento não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<String> deletar(@PathVariable String numeroSerie) {

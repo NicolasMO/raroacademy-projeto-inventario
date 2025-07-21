@@ -40,17 +40,18 @@ public class EquipamentoAlocadoController {
 
 	@GetMapping
 	@Operation(summary = "Lista alocações", description = "Método para retornar as alocações de forma paginada")
-	@ApiResponse(responseCode = "201", description = "Alocações retornadas com sucesso")
+	@ApiResponse(responseCode = "200", description = "Alocações retornadas com sucesso")
 	@ApiResponse(responseCode = "400", description = "Nenhuma alocação encontrada")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<Page<EquipamentoAlocadoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
-			@RequestParam(defaultValue = "10") int tamanho, Pageable paginacao) {
+			@RequestParam(defaultValue = "10") int tamanho) {
+		Pageable paginacao = PageRequest.of(pagina, tamanho);
 		return ResponseEntity.ok(equipamentoAlocadoService.listarTodos(paginacao));
 	}
 
 	@GetMapping("/relatorio")
 	@Operation(summary = "Gera relatório", description = "Método para gerar um relatório sobre os equipamentos alocados em um período")
-	@ApiResponse(responseCode = "201", description = "Relatório gerado com sucesso")
+	@ApiResponse(responseCode = "200", description = "Relatório gerado com sucesso")
 	@ApiResponse(responseCode = "400", description = "Nenhuma alocação nesse período")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<EquipamentoAlocadoRelatorioDTO> gerarRelatorioDeEquipamentosAlocados(
@@ -64,7 +65,7 @@ public class EquipamentoAlocadoController {
 
 	@GetMapping("/colaborador/{id}")
 	@Operation(summary = "Busca certas alocações", description = "Método para listar alocações por colaborador")
-	@ApiResponse(responseCode = "201", description = "Alocações retornadas com sucesso")
+	@ApiResponse(responseCode = "200", description = "Alocações retornadas com sucesso")
 	@ApiResponse(responseCode = "400", description = "Nenhuma alocação para este colaborador")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<EquipamentoAlocadoRelatorioDTO> listarEquipamentosPorColaborador(@PathVariable Long id,

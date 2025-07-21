@@ -45,7 +45,7 @@ public class ColaboradorController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Busca um colaborador", description = "Método para retornar os dados de uma colaborador")
-    @ApiResponse(responseCode = "201", description = "Colaborador retornado com sucesso")
+    @ApiResponse(responseCode = "200", description = "Colaborador retornado com sucesso")
     @ApiResponse(responseCode = "400", description = "Colaborador não cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<?> buscaPorId(@PathVariable Long id) {
@@ -55,7 +55,7 @@ public class ColaboradorController {
 
     @GetMapping
     @Operation(summary = "Lista os colaboradores", description = "Método para listar os colaboradores de forma paginada")
-    @ApiResponse(responseCode = "201", description = "Colaboradores retornados com sucesso")
+    @ApiResponse(responseCode = "200", description = "Colaboradores retornados com sucesso")
     @ApiResponse(responseCode = "400", description = "Nenhum colaborador cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<ColaboradorRespostaDTO>> buscarTodosColaboradores(
@@ -80,7 +80,7 @@ public class ColaboradorController {
 
     @PutMapping("/{id}")
     @Operation(summary = "Altera um colaborador", description = "Método para alterar os dados de um colaborador")
-    @ApiResponse(responseCode = "200", description = "Colaborador atualizado com sucesso!")
+    @ApiResponse(responseCode = "201", description = "Colaborador atualizado com sucesso!")
     @ApiResponse(responseCode = "400", description = "Colaborador não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Map<String, String>> atualizar(@PathVariable Long id, @RequestBody @Valid ColaboradorRequisicaoDTO dto) {
@@ -90,7 +90,7 @@ public class ColaboradorController {
 
     @PatchMapping("/{id}")
     @Operation(summary = "Altera parcialmente um colaborador", description = "Método para alterar uma informação de um colaborador")
-    @ApiResponse(responseCode = "200", description = "Atualização parcial concluída com sucesso!")
+    @ApiResponse(responseCode = "201", description = "Atualização parcial concluída com sucesso!")
     @ApiResponse(responseCode = "400", description = "Colaborador não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Map<String, String>> atualizarParcial(@PathVariable Long id, @Valid @RequestBody ColaboradorAtualizacaoParcialDTO dto) {
@@ -99,8 +99,8 @@ public class ColaboradorController {
     }
 
     @GetMapping("/inativos")
-    @Operation(summary = "Lista os inativos", description = "Método para listar os colaboradores inativos de forma paginada")
-    @ApiResponse(responseCode = "201", description = "Colaboradores retornados com sucesso")
+    @Operation(summary = "Lista os colaboradores inativos", description = "Método para listar os colaboradores inativos de forma paginada")
+    @ApiResponse(responseCode = "200", description = "Colaboradores retornados com sucesso")
     @ApiResponse(responseCode = "400", description = "Nenhum colaborador inativado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<ColaboradorRespostaDTO>> listarInativos(
@@ -114,7 +114,7 @@ public class ColaboradorController {
 
     @PatchMapping("/{id}/desativar")
     @Operation(summary = "Desativa um colaborador", description = "Método para desativar um colaborador da empresa")
-    @ApiResponse(responseCode = "200", description = "Colaborador desativado com sucesso!")
+    @ApiResponse(responseCode = "201", description = "Colaborador desativado com sucesso!")
     @ApiResponse(responseCode = "400", description = "Colaborador não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Map<String, String>> desativar(@PathVariable Long id) {
@@ -124,7 +124,7 @@ public class ColaboradorController {
 
     @PatchMapping("/{id}/ativar")
     @Operation(summary = "Ativa um colaborador", description = "Método para reativar um colaborador da empresa")
-    @ApiResponse(responseCode = "200", description = "Colaborador reativado com sucesso!")
+    @ApiResponse(responseCode = "201", description = "Colaborador reativado com sucesso!")
     @ApiResponse(responseCode = "400", description = "Colaborador não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Map<String, String>> ativar(@PathVariable Long id) {
@@ -134,7 +134,7 @@ public class ColaboradorController {
 
     @GetMapping("/novas-contratacoes")
     @Operation(summary = "Lista os colaboradores novos", description = "Método para listar os colaboradores que serão admitidos na empresa")
-    @ApiResponse(responseCode = "201", description = "Novos colaboradores retornados com sucesso")
+    @ApiResponse(responseCode = "200", description = "Novos colaboradores retornados com sucesso")
     @ApiResponse(responseCode = "400", description = "Nenhum colaborador novo")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<ColaboradorRespostaDTO>> buscarNovasContratacoes(

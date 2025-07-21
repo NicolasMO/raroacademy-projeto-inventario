@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -34,22 +35,22 @@ public class AlocacaoController {
     private final AlocacaoService alocacaoService;
 
     @GetMapping
-    @Operation(summary = "Lista as movimentações paginadas", description = "Método para listar as movimentações de forma paginada")
-    @ApiResponse(responseCode = "201", description = "Movimentações retornadas com sucesso")
-    @ApiResponse(responseCode = "400", description = "Nenhuma movimentação cadastrada")
+    @Operation(summary = "Lista as alocações paginadas", description = "Método para listar as alocações de forma paginada")
+    @ApiResponse(responseCode = "200", description = "Alocações retornadas com sucesso")
+    @ApiResponse(responseCode = "400", description = "Nenhuma alocação cadastrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<Page<AlocacaoRespostaDTO>> listarPaginado(
             @RequestParam(defaultValue = "0") int pagina,
-            @RequestParam(defaultValue = "10") int tamanho,
-            Pageable paginacao
+            @RequestParam(defaultValue = "10") int tamanho
     ) {
+        Pageable paginacao = PageRequest.of(pagina, tamanho);
         return ResponseEntity.ok(alocacaoService.listarTodas(paginacao));
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Busca uma movimentação", description = "Método para retornar uma movimentação")
-    @ApiResponse(responseCode = "201", description = "Movimentação retornada com sucesso")
-    @ApiResponse(responseCode = "400", description = "Movimentação não cadastrada")
+    @Operation(summary = "Busca uma alocação", description = "Método para retornar uma alocação")
+    @ApiResponse(responseCode = "200", description = "Alocação retornada com sucesso")
+    @ApiResponse(responseCode = "400", description = "Alocação não cadastrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<AlocacaoRespostaDTO> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(alocacaoService.buscarPorId(id));
@@ -57,7 +58,7 @@ public class AlocacaoController {
 
     @PostMapping
     @Operation(summary = "Cadastra a alocação", description = "Método para alocar um equipamento para um colaborador")
-    @ApiResponse(responseCode = "201", description = "Movimentação criada com sucesso")
+    @ApiResponse(responseCode = "201", description = "Alocação criada com sucesso")
     @ApiResponse(responseCode = "400", description = "Equipamento já alocado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<AlocacaoRespostaDTO> cadastrar(@Valid @RequestBody AlocacaoRequisicaoDTO dto) {
@@ -66,8 +67,8 @@ public class AlocacaoController {
 
     @PutMapping("/{id}/data-envio")
     @Operation(summary = "Altera data de envio", description = "Método para alterar a data de envio de uma movimentação")
-    @ApiResponse(responseCode = "200", description = "Movimentação alterada com sucesso")
-    @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
+    @ApiResponse(responseCode = "201", description = "Alocação alterada com sucesso")
+    @ApiResponse(responseCode = "400", description = "Alocação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<AlocacaoRespostaDTO> atualizarDataEnvio(@PathVariable Long id, @Valid @RequestBody AlocacaoAtualizarDatasDTO dto) {
 
@@ -75,27 +76,27 @@ public class AlocacaoController {
     }
 
     @PutMapping("/{id}/data-entrega")
-    @Operation(summary = "Altera data de entrega", description = "Método para alterar a data de entrega de uma movimentação")
-    @ApiResponse(responseCode = "200", description = "Movimentação alterada com sucesso")
-    @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
+    @Operation(summary = "Altera data de entrega", description = "Método para alterar a data de entrega de uma alocação")
+    @ApiResponse(responseCode = "201", description = "Alocação alterada com sucesso")
+    @ApiResponse(responseCode = "400", description = "Alocação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<AlocacaoRespostaDTO> atualizarDataEntrega(@PathVariable Long id, @Valid @RequestBody AlocacaoAtualizarDatasDTO dto) {
         return ResponseEntity.ok(alocacaoService.atualizaDataEntrega(id, dto));
     }
 
     @PutMapping("/{id}/data-devolucao")
-    @Operation(summary = "Altera data de devolução", description = "Método para alterar a data de devolução de uma movimentação")
-    @ApiResponse(responseCode = "200", description = "Movimentação alterada com sucesso")
-    @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
+    @Operation(summary = "Altera data de devolução", description = "Método para alterar a data de devolução de uma alocação")
+    @ApiResponse(responseCode = "201", description = "Alocação alterada com sucesso")
+    @ApiResponse(responseCode = "400", description = "Alocação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<AlocacaoRespostaDTO> atualizarDataDevolucao(@PathVariable Long id, @Valid @RequestBody AlocacaoAtualizarDatasDTO dto) {
         return ResponseEntity.ok(alocacaoService.atualizaDataDevolucao(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Deleta uma movimentação", description = "Método para deletar uma movimentação")
-    @ApiResponse(responseCode = "200", description = "Movimentação deletada com sucesso")
-    @ApiResponse(responseCode = "400", description = "Movimentação não encontrada")
+    @Operation(summary = "Deleta uma alocação", description = "Método para deletar uma alocação")
+    @ApiResponse(responseCode = "200", description = "Alocação deletada com sucesso")
+    @ApiResponse(responseCode = "400", description = "Alocação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> deletar(@PathVariable Long id) {
         alocacaoService.deletar(id);

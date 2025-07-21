@@ -42,7 +42,7 @@ public class UsuarioController {
 
     @GetMapping("/confirmar")
     @Operation(summary = "Confirma o cadastro do usuário", description = "Método para confirmar o cadastro do usuário no sistema")
-    @ApiResponse(responseCode = "201", description = "Cadastro confirmado")
+    @ApiResponse(responseCode = "200", description = "Cadastro confirmado")
     @ApiResponse(responseCode = "400", description = "Link já utilizado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> confirmarCadastro(@RequestParam String token) {
@@ -72,7 +72,7 @@ public class UsuarioController {
 
     @GetMapping
     @Operation(summary = "Lista os usuários", description = "Método para retornar todos os usuários cadastrados")
-    @ApiResponse(responseCode = "201", description = "Usuários retornados")
+    @ApiResponse(responseCode = "200", description = "Usuários retornados")
     @ApiResponse(responseCode = "400", description = "Tabela não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<List<UsuarioRespostaDTO>> listarTodos() {
@@ -83,7 +83,7 @@ public class UsuarioController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Busca um usuário", description = "Método para retornar os dados de um usuário")
-    @ApiResponse(responseCode = "201", description = "Usuário retornado")
+    @ApiResponse(responseCode = "200", description = "Usuário retornado")
     @ApiResponse(responseCode = "400", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<UsuarioRespostaDTO> buscarPorId(@PathVariable Long id) {
@@ -103,7 +103,7 @@ public class UsuarioController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Deleta um usuário", description = "Método para deletar um usuário")
-    @ApiResponse(responseCode = "201", description = "Usuário deletado")
+    @ApiResponse(responseCode = "200", description = "Usuário deletado")
     @ApiResponse(responseCode = "400", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> deletar(@PathVariable Long id) {
@@ -111,6 +111,10 @@ public class UsuarioController {
         return ResponseEntity.ok("Usuário excluído com sucesso.");
     }
     @PostMapping("/reenvio-confirmacao")
+    @Operation(summary = "Reenvia e-mail de confirmação", description = "Método para reenviar e-mail para confirmação de cadastro")
+    @ApiResponse(responseCode = "201", description = "Novo e-mail de confirmação enviado com sucesso.")
+    @ApiResponse(responseCode = "400", description = "E-mail já confirmado")
+    @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> reenviarConfirmacao(@Valid @RequestBody ReenvioConfirmacaoDTO dto) {
         usuarioService.reenviarConfirmacaoCadastro(dto.email());
         return ResponseEntity.ok("Novo e-mail de confirmação enviado com sucesso.");

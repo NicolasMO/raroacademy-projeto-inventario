@@ -26,7 +26,7 @@ public class ParametroController {
 
     @PostMapping
     @Operation(summary = "Cadastra o parâmetro", description = "Método para cadastrar um parâmetro")
-    @ApiResponse(responseCode = "201", description = "Parâmetro criado com sucesso")
+    @ApiResponse(responseCode = "201", description = "Parâmetro criado com sucesso.")
     @ApiResponse(responseCode = "400", description = "Parâmetro já criado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> criar(@Valid @RequestBody ParametroDTO dto) {
@@ -36,7 +36,7 @@ public class ParametroController {
 
     @GetMapping
     @Operation(summary = "Lista os parâmetros", description = "Método para listar os parâmetros dos equipamentos")
-    @ApiResponse(responseCode = "201", description = "Parâmetros retornados com sucesso")
+    @ApiResponse(responseCode = "200", description = "Parâmetros retornados com sucesso")
     @ApiResponse(responseCode = "400", description = "Nenhum parâmetro cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<List<Parametro>> listar() {
@@ -45,7 +45,7 @@ public class ParametroController {
 
     @PutMapping("/{id}")
     @Operation(summary = "Altera um parâmetro", description = "Método para alterar as informações de um parâmetro")
-    @ApiResponse(responseCode = "200", description = "Parâmetro atualizado com sucesso")
+    @ApiResponse(responseCode = "201", description = "Parâmetro atualizado com sucesso.")
     @ApiResponse(responseCode = "400", description = "Parâmetro não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> atualizar(@PathVariable Long id, @Valid @RequestBody ParametroDTO dto) {
@@ -55,7 +55,7 @@ public class ParametroController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Deleta parâmetro", description = "Método para deletar um parâmetro")
-    @ApiResponse(responseCode = "200", description = "Parâmetro removido com sucesso")
+    @ApiResponse(responseCode = "200", description = "Parâmetro removido com sucesso.")
     @ApiResponse(responseCode = "400", description = "Parâmetro não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<String> deletar(@PathVariable Long id) {

@@ -40,9 +40,9 @@ public class AutenticacaoController {
     }
 
     @PostMapping("/login")
-    @Operation(summary = "Realiza o login", description = "Método para realizar o login")
-    @ApiResponse(responseCode = "201", description = "Usuário logado com sucesso")
-    @ApiResponse(responseCode = "400", description = "Usuário já logado")
+    @Operation(summary = "Realiza o login", description = "Método para realizar o login do usuário")
+    @ApiResponse(responseCode = "200", description = "Usuário logado com sucesso")
+    @ApiResponse(responseCode = "400", description = "Email ou senha inválidos")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<LoginRespostaDTO> login(@RequestBody LoginRequisicaoDTO dadosLogin) {
         Optional<Usuario> usuarioOptional = usuarioRepository.findByEmail(dadosLogin.email());
@@ -64,8 +64,8 @@ public class AutenticacaoController {
 
     @PostMapping("/logout")
     @Operation(summary = "Realiza o logout", description = "Método para realizar o logout")
-    @ApiResponse(responseCode = "201", description = "Usuário deslogado com sucesso")
-    @ApiResponse(responseCode = "400", description = "Usuário já deslogado")
+    @ApiResponse(responseCode = "200", description = "Usuário deslogado com sucesso")
+    @ApiResponse(responseCode = "400", description = "Usuário não autenticado")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
     public ResponseEntity<LoginRespostaDTO> fazerLogout(HttpServletRequest requisicao) throws ServletException {
         requisicao.logout();

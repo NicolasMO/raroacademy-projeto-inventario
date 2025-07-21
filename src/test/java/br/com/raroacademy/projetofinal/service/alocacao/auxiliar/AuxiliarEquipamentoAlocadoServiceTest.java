@@ -10,7 +10,6 @@ import br.com.raroacademy.projetofinal.model.alocacao.EquipamentoAlocado;
 import br.com.raroacademy.projetofinal.model.equipamento.Equipamento;
 import br.com.raroacademy.projetofinal.repository.alocacao.AlocacaoRepository;
 import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
-import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -33,9 +32,6 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class AuxiliarEquipamentoAlocadoServiceTest {
-
-    @Mock
-    private EquipamentoRepository equipamentoRepository;
 
     @Mock
     private AlocacaoRepository alocacaoRepository;

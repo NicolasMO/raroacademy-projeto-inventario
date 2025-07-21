@@ -37,7 +37,7 @@ public class EspecificacaoController {
 
 	@GetMapping
 	@Operation(summary = "Lista as especificações de forma paginada", description = "Método para retornar as especificações do sistema com paginação")
-	@ApiResponse(responseCode = "201", description = "Especificação retornada com sucesso")
+	@ApiResponse(responseCode = "200", description = "Especificação retornada com sucesso")
 	@ApiResponse(responseCode = "400", description = "Especificação não encontrada")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<Page<EspecificacaoRespostaDTO>> listarTodos(@RequestParam(defaultValue = "0") int pagina,
@@ -48,7 +48,7 @@ public class EspecificacaoController {
 
 	@GetMapping("/{id}")
 	@Operation(summary = "Busca uma especificação", description = "Método para retornar uma especificação do sistema")
-	@ApiResponse(responseCode = "201", description = "Especificação retornada com sucesso")
+	@ApiResponse(responseCode = "200", description = "Especificação retornada com sucesso")
 	@ApiResponse(responseCode = "400", description = "Especificação não encontrada")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<EspecificacaoRespostaDTO> buscarPorId(@PathVariable Long id) {
@@ -77,7 +77,7 @@ public class EspecificacaoController {
 
 	@DeleteMapping("/{id}")
     @Operation(summary = "Deleta uma especificação", description = "Método para deletar uma especificação no sistema")
-    @ApiResponse(responseCode = "201", description = "Especificação deletada com sucesso")
+    @ApiResponse(responseCode = "200", description = "Especificação deletada com sucesso")
     @ApiResponse(responseCode = "400", description = "Especificação não encontrada")
     @ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<String> deletar(@PathVariable Long id) {

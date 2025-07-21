@@ -41,7 +41,7 @@ public class PedidoController {
 
 	@GetMapping("/{id}")
 	@Operation(summary = "Busca um pedido", description = "Método para retornar um pedido")
-	@ApiResponse(responseCode = "201", description = "Pedido retornado com sucesso")
+	@ApiResponse(responseCode = "200", description = "Pedido retornado com sucesso")
 	@ApiResponse(responseCode = "400", description = "Pedido não cadastrado")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<PedidoRespostaDTO> buscarPorId(@PathVariable Long id) {
@@ -61,7 +61,7 @@ public class PedidoController {
 
 	@GetMapping("/periodo")
 	@Operation(summary = "Lista pedidos", description = "Método para retornar pedidos dentro de um período de tempo")
-	@ApiResponse(responseCode = "201", description = "Pedidos retornados com sucesso")
+	@ApiResponse(responseCode = "200", description = "Pedidos retornados com sucesso")
 	@ApiResponse(responseCode = "400", description = "Nenhum pedido no período")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<PedidoRespostaPaginaDTO> listarEntregasPorPeriodo(
@@ -74,7 +74,7 @@ public class PedidoController {
 
 	@GetMapping("/previsao/pendente")
 	@Operation(summary = "Lista pedidos pendentes", description = "Método para retornar pedidos que ainda estão para chegar")
-	@ApiResponse(responseCode = "201", description = "Pedidos retornados com sucesso")
+	@ApiResponse(responseCode = "200", description = "Pedidos retornados com sucesso")
 	@ApiResponse(responseCode = "400", description = "Nenhum pedido para chegar")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<PedidoRespostaPaginaDTO> listarPendentesPorDataPrevisaoEntrega(@RequestParam LocalDate inicio,
@@ -85,7 +85,7 @@ public class PedidoController {
 
 	@GetMapping("/entregues")
 	@Operation(summary = "Lista pedidos entregues", description = "Método para retornar pedidos que já foram entregues para a Raro")
-	@ApiResponse(responseCode = "201", description = "Pedidos retornados com sucesso")
+	@ApiResponse(responseCode = "200", description = "Pedidos retornados com sucesso")
 	@ApiResponse(responseCode = "400", description = "Nenhum pedido entregue")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<PedidoRespostaPaginaDTO> listarEntregues(

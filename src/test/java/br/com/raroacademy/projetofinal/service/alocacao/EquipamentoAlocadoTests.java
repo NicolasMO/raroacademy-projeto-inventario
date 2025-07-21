@@ -7,9 +7,7 @@ import br.com.raroacademy.projetofinal.enums.STATUS_EQUIPAMENTO;
 import br.com.raroacademy.projetofinal.model.alocacao.EquipamentoAlocado;
 import br.com.raroacademy.projetofinal.model.colaborador.Colaborador;
 import br.com.raroacademy.projetofinal.repository.alocacao.EquipamentoAlocadoRepository;
-import br.com.raroacademy.projetofinal.repository.equipamento.EquipamentoRepository;
 import br.com.raroacademy.projetofinal.service.alocacao.auxiliar.AuxiliarEquipamentoAlocadoService;
-import br.com.raroacademy.projetofinal.service.equipamento.auxiliar.AuxiliarEquipamentoService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -33,7 +31,7 @@ import static org.mockito.Mockito.*;
 
 
 @ExtendWith(MockitoExtension.class)
-public class AlocacaoEquipamentoTests {
+public class EquipamentoAlocadoTests {
 
 
     @Mock
@@ -41,12 +39,6 @@ public class AlocacaoEquipamentoTests {
 
     @Mock
     private EquipamentoAlocadoRepository equipamentoAlocadoRepository;
-
-    @Mock
-    private AuxiliarEquipamentoService auxiliarEquipamentoService;
-
-    @Mock
-    private EquipamentoRepository equipamentoRepository;
 
     @InjectMocks
     private EquipamentoAlocadoService equipamentoAlocadoService;
@@ -153,35 +145,5 @@ public class AlocacaoEquipamentoTests {
 
         assertNotNull(respostaDTO);
         assertEquals("Teste", respostaDTO.observacao());
-    }
-
-    // Verificar novamente
-    @Test
-    void deveConfirmarRecebimentoEquipamento() {
-//        Equipamento equipamento = TestMocks.novoEquipamento();
-//        EquipamentoAlocado equipamentoAlocado = TestMocks.novoEquipamentoAlocado();
-//        EquipamentoAlocadoRecebimentoDTO recebimentoDTO = TestMocks.novoRecebimento();
-//
-//        equipamento.setNumeroSerie(recebimentoDTO.numeroSerie());
-//        equipamentoAlocado.getEquipamento().setNumeroSerie(recebimentoDTO.numeroSerie());
-//
-//        when(auxiliarEquipamentoService.buscarEquipamentoPorNumSerie(recebimentoDTO.numeroSerie()))
-//                .thenReturn(equipamento);
-//
-//        when(equipamentoAlocadoRepository.findById(1L))
-//                .thenReturn(Optional.of(equipamentoAlocado));
-//
-//        when(auxiliarEquipamentoService.salvarEquipamento(equipamento))
-//                .thenReturn(equipamento);
-//
-//        when(equipamentoAlocadoRepository.save(equipamentoAlocado))
-//                .thenReturn(equipamentoAlocado);
-//
-//        equipamentoAlocadoService.confirmarRecebimentoEquipamento(recebimentoDTO);
-//
-//        verify(auxiliarEquipamentoService).buscarEquipamentoPorNumSerie(recebimentoDTO.numeroSerie());
-//        verify(auxiliarEquipamentoService).salvarEquipamento(equipamento);
-//        verify(equipamentoAlocadoRepository).findById(1L);
-//        verify(equipamentoAlocadoRepository).save(equipamentoAlocado);
     }
 }

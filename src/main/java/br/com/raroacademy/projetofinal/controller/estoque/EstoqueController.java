@@ -32,8 +32,8 @@ public class EstoqueController {
 	private EstoqueService estoqueService;
 
 	@GetMapping("/geral")
-	@Operation(summary = "Lista informando estoque", description = "Método para retornar os estoques atual e mínimo de um tipo do sistema")
-	@ApiResponse(responseCode = "201", description = "Estoque retornado com sucesso")
+	@Operation(summary = "Lista informando estoque geral", description = "Método para retornar os estoques atual e mínimo de um tipo do sistema")
+	@ApiResponse(responseCode = "200", description = "Estoque retornado com sucesso")
 	@ApiResponse(responseCode = "400", description = "Tipo de equipamento não encontrado")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<Page<EstoqueGeralRespostaDTO>> listarEstoqueGeral(
@@ -46,8 +46,8 @@ public class EstoqueController {
 	}
 
 	@GetMapping("/detalhado")
-	@Operation(summary = "Lista informando estoque de forma paginada", description = "Método para retornar os estoques atual e mínimo de um tipo do sistema")
-	@ApiResponse(responseCode = "201", description = "Estoque paginado retornado com sucesso")
+	@Operation(summary = "Lista informando estoque com detalhes", description = "Método para retornar os estoques atual e mínimo de um tipo do sistema")
+	@ApiResponse(responseCode = "200", description = "Estoque paginado retornado com sucesso")
 	@ApiResponse(responseCode = "400", description = "Tipo de equipamento não encontrado")
 	@ApiResponse(responseCode = "500", description = "Erro no servidor")
 	public ResponseEntity<EstoqueDetalhadoPaginaDTO> listarEstoqueDetalhado(
