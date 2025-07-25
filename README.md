@@ -354,9 +354,8 @@ Gera relatório com JaCoCo
 
 ## 📌 Observações
 
-- E-mail criado exclusivamente para testes de envio para api
-- E-mail: projetofinalacademy@gmail.com
-- Senha: java123456*
+- E-mail criado exclusivamente para testes de envio para api( usar seu email proprio para execultar o envio de e-mails pela api no propeties)
+
 - Swagger disponível localmente em: `http://localhost:8080/swagger-ui/index.html#/`, com a aplicação rodando.
 
 
